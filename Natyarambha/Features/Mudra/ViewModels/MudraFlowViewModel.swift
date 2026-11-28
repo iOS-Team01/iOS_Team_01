@@ -1,0 +1,552 @@
+//
+//  MudraFlowViewModel.swift
+//  Natyarambha
+//
+
+import SwiftUI
+import QuartzCore
+import Observation
+
+@Observable
+final class MudraFlowViewModel {
+    let families: [MudraFamily]
+
+    var familyIndex: Int = 0
+    var selectedIndices: [Int] = [0, 0]
+    var currentViniyogaIndex: Int = 0
+
+    // Search
+    var searchQuery: String = ""
+    var isSearchFocused: Bool = false
+
+    // 3D Hand Model
+    var handYaw: Double = 0
+    var handPitch: Double = 0
+    private var lastHandInteraction: Double = 0
+
+    // Viniyoga reading & celebration
+    var isBurstVisible: Bool = false
+
+    // Camera Practice Simulation
+    var cameraAccuracy: Double = 0
+    var cameraHoldSeconds: Double = 0
+    var isCameraPracticeSuccess: Bool = false
+    var isCameraPermissionVisible: Bool = false
+    var hasCameraPermission: Bool = false
+    private var cameraTask: Task<Void, Never>?
+
+    // Live detection (MediaPipe landmarks + Core ML). Mudras the models don't cover use the simulation above.
+    private var detector: MudraPracticeDetector?
+    private var isLiveDetection: Bool = false
+    private var detectionTip: String?
+    private var lastDetectionTime: Double?
+
+    private weak var navigator: MudraNavigating?
+    private let progress: ProgressStore
+    private let toasts: ToastCenter
+    private let sheets: SheetCenter
+    private let sound: SoundPlaying
+    private let haptics: HapticPlaying
+
+    // Globe Physics
+    struct Vec3 { var x: Double, y: Double, z: Double }
+    typealias Mat3 = ((Double, Double, Double), (Double, Double, Double), (Double, Double, Double))
+
+    var rotationMatrices: [Mat3]
+    var globePositions: [[Vec3]]
+    private var globeTween: GlobeTween?
+    private var globeTicker: FrameTicker?
+    var globeVelocity: CGPoint = .zero
+    var isInertia: Bool = false
+
+    init(
+        families: [MudraFamily],
+        navigator: MudraNavigating,
+        progress: ProgressStore,
+        toasts: ToastCenter,
+        sheets: SheetCenter,
+        sound: SoundPlaying,
+        haptics: HapticPlaying
+    ) {
+        self.families = families
+        self.navigator = navigator
+        self.progress = progress
+        self.toasts = toasts
+        self.sheets = sheets
+        self.sound = sound
+        self.haptics = haptics
+
+        // Precompute sphere positions
+        self.globePositions = families.map { fam in
+            let n = fam.mudras.count
+            return (0..<n).map { i -> Vec3 in
+                let y = 0.86 * (1.0 - 2.0 * (Double(i) + 0.5) / Double(n))
+                let r = sqrt(max(0, 1.0 - y * y))
+                let t = Double(i) * 2.399963
+                return Vec3(x: cos(t) * r, y: y, z: sin(t) * r)
+            }
+        }
+
+        let identity: Mat3 = (
+            (1, 0, 0),
+            (0, 1, 0),
+            (0, 0, 1)
+        )
+        self.rotationMatrices = [identity, identity]
+
+        // Initial orientation towards first mudra
+        for f in 0..<families.count {
+            if let firstPos = self.globePositions[safe: f]?.first {
+                self.rotationMatrices[f] = Self.rotateTo(identity, target: firstPos)
+            }
+        }
+    }
+
+    var mode: LearningMode { navigator?.mode ?? .learn }
+    var isLearn: Bool { mode == .learn }
+
+    var currentFamily: MudraFamily {
+        families[min(familyIndex, families.count - 1)]
+    }
+
+    var selectedIndex: Int {
+        get { selectedIndices[min(familyIndex, selectedIndices.count - 1)] }
+        set { selectedIndices[min(familyIndex, selectedIndices.count - 1)] = newValue }
+    }
+
+    var currentMudra: Mudra {
+        currentFamily.mudras[selectedIndex]
+    }
+
+    var currentKey: MudraKey {
+        MudraKey(family: familyIndex, index: selectedIndex)
+    }
+
+    var currentViniyoga: Viniyoga {
+        let v = currentMudra.viniyogas
+        return v[min(currentViniyogaIndex, v.count - 1)]
+    }
+
+    var isReadSetForCurrentMudra: Set<Int> {
+        progress.readSet(for: currentKey)
+    }
+
+    var isAllViniyogasRead: Bool {
+        isReadSetForCurrentMudra.count == currentMudra.viniyogas.count
+    }
+
+    func isMudraCompletedOrPracticed(family: Int, index: Int) -> Bool {
+        progress.isLearnedOrPracticed(MudraKey(family: family, index: index))
+    }
+
+    var searchHits: [(Int, Mudra)] {
+        let q = searchQuery.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        if q.isEmpty { return [] }
+        return currentFamily.mudras.enumerated()
+            .filter { $0.element.name.lowercased().contains(q) || $0.element.meaning.lowercased().contains(q) }
+            .prefix(8)
+            .map { ($0.offset, $0.element) }
+    }
+
+    // MARK: - Navigation
+
+    func toggleMode() {
+        navigator?.toggleMode()
+    }
+
+    func back() {
+        navigator?.popMudra()
+    }
+
+    func openFamily(_ index: Int) {
+        haptics.tap()
+        familyIndex = index
+        searchQuery = ""
+        isSearchFocused = false
+        navigator?.pushMudra(.globe)
+    }
+
+    func openSelectedMudra() {
+        if isLearn {
+            handYaw = 0
+            handPitch = 0
+            lastHandInteraction = CACurrentMediaTime()
+            navigator?.pushMudra(.detail)
+        } else {
+            openCamera()
+        }
+    }
+
+    func openViniyoga(_ index: Int) {
+        currentViniyogaIndex = index
+        sheets.dismiss()
+        navigator?.pushMudra(.viniyoga(index))
+    }
+
+    func openCamera() {
+        sheets.dismiss()
+        cameraHoldSeconds = 0
+        cameraAccuracy = 0
+        isCameraPracticeSuccess = false
+        isCameraPermissionVisible = !hasCameraPermission
+        navigator?.presentMudraCamera()
+        if hasCameraPermission {
+            startCameraSimulation()
+        }
+    }
+
+    func allowCamera() {
+        hasCameraPermission = true
+        isCameraPermissionVisible = false
+        startCameraSimulation()
+    }
+
+    func denyCamera() {
+        isCameraPermissionVisible = false
+        navigator?.dismissCover()
+        toasts.show("Camera is off. Turn it on in Settings to practice.")
+    }
+
+    func closeCamera() {
+        stopCameraSimulation()
+        navigator?.dismissCover()
+    }
+
+    // MARK: - Viniyoga Actions
+
+    func toggleCurrentViniyogaRead() {
+        let currentlyRead = isReadSetForCurrentMudra.contains(currentViniyogaIndex)
+        progress.setRead(!currentlyRead, viniyoga: currentViniyogaIndex, of: currentKey)
+
+        if !currentlyRead {
+            haptics.success()
+            if isAllViniyogasRead {
+                sound.chime()
+                withAnimation(.easeIn(duration: 0.3)) {
+                    isBurstVisible = true
+                }
+            } else {
+                toasts.show("Marked as read")
+            }
+        } else {
+            toasts.show("Marked as unread")
+        }
+    }
+
+    func completeLesson() {
+        progress.completeLesson(currentKey, name: currentMudra.name)
+        navigator?.popToMudraGlobe()
+        toasts.show("\(currentMudra.name) lesson complete")
+    }
+
+    // MARK: - Sheets
+
+    func showMudraList() {
+        let completed = Set(currentFamily.mudras.indices.filter {
+            isMudraCompletedOrPracticed(family: familyIndex, index: $0)
+        })
+        sheets.present("\(currentFamily.key) mudras") {
+            MudraListSheet(
+                family: currentFamily,
+                selectedIndex: selectedIndex,
+                completedIndices: completed
+            ) { [weak self] i in
+                self?.selectMudra(i)
+                self?.sheets.dismiss()
+            }
+        }
+    }
+
+    func showViniyogaList() {
+        sheets.present("\(currentMudra.name) · Viniyogas") {
+            ViniyogaListSheet(
+                mudra: currentMudra,
+                familyIndex: familyIndex,
+                readIndices: isReadSetForCurrentMudra
+            ) { [weak self] j in
+                self?.openViniyoga(j)
+            }
+        }
+    }
+
+    func showReferenceSheet() {
+        sheets.present(currentMudra.name) {
+            MudraReferenceSheet(mudra: currentMudra, isDoubleHand: currentFamily.isDoubleHand)
+        }
+    }
+
+    // MARK: - Selection
+
+    func selectMudra(_ index: Int, animated: Bool = true) {
+        guard index >= 0, index < currentFamily.mudras.count else { return }
+        if index != selectedIndex {
+            haptics.tick()
+        }
+        selectedIndex = index
+        let targetPos = globePositions[familyIndex][index]
+        rotateGlobeTo(targetPos, animated: animated)
+    }
+
+    func selectNextMudra() {
+        selectMudra(selectedIndex + 1)
+    }
+
+    func selectPreviousMudra() {
+        selectMudra(selectedIndex - 1)
+    }
+
+    // MARK: - Camera Practice
+
+    var cameraCoachingText: String {
+        if isLiveDetection, let tip = detectionTip {
+            return cameraAccuracy >= 90 ? "Hold it…" : tip
+        }
+        if cameraAccuracy < 5 {
+            return "Show your hand to the camera"
+        } else if cameraAccuracy < 45 {
+            return "Straighten your fingers"
+        } else if cameraAccuracy < 80 {
+            return "Bend your index finger a little"
+        } else if cameraAccuracy < 90 {
+            return "Almost there. Hold still"
+        } else {
+            return "Hold it…"
+        }
+    }
+
+    func startCameraSimulation() {
+        stopCameraSimulation()
+        if let targetID = MudraPracticeDetector.taxonomyID(forMudraNamed: currentMudra.name) {
+            startLiveDetection(targetID: targetID)
+            return
+        }
+        cameraTask = Task { @MainActor [weak self] in
+            while !Task.isCancelled {
+                try? await Task.sleep(for: .milliseconds(100))
+                guard let self, !Task.isCancelled else { return }
+
+                if !self.isCameraPracticeSuccess {
+                    if self.cameraAccuracy < 96 {
+                        self.cameraAccuracy += Double.random(in: 1.2...2.6)
+                    } else {
+                        self.cameraAccuracy = 96
+                        self.cameraHoldSeconds += 0.1
+                        if self.cameraHoldSeconds >= 1.0 {
+                            self.triggerPracticeSuccess()
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    func stopCameraSimulation() {
+        cameraTask?.cancel()
+        cameraTask = nil
+        stopLiveDetection()
+    }
+
+    // MARK: - Live Detection
+
+    private func startLiveDetection(targetID: String) {
+        let detector = self.detector ?? MudraPracticeDetector()
+        self.detector = detector
+        isLiveDetection = true
+        detectionTip = nil
+        lastDetectionTime = nil
+
+        detector.start(
+            targetID: targetID,
+            onUpdate: { [weak self] update in
+                Task { @MainActor in self?.applyDetection(update) }
+            },
+            onUnavailable: { [weak self] in
+                Task { @MainActor in self?.handleCameraUnavailable() }
+            }
+        )
+    }
+
+    private func stopLiveDetection() {
+        isLiveDetection = false
+        detectionTip = nil
+        lastDetectionTime = nil
+        detector?.stop()
+    }
+
+    private func applyDetection(_ update: MudraDetectionUpdate) {
+        guard isLiveDetection, !isCameraPracticeSuccess else { return }
+
+        let now = CACurrentMediaTime()
+        let elapsed = lastDetectionTime.map { min(now - $0, 0.25) } ?? 0
+        lastDetectionTime = now
+
+        cameraAccuracy = update.accuracy
+        detectionTip = update.tip
+
+        // The mudra counts once it has stayed matched for a full second.
+        if update.isMatch {
+            cameraHoldSeconds += elapsed
+            if cameraHoldSeconds >= 1.0 {
+                triggerPracticeSuccess()
+            }
+        } else {
+            cameraHoldSeconds = 0
+        }
+    }
+
+    private func handleCameraUnavailable() {
+        guard isLiveDetection else { return }
+        stopLiveDetection()
+        hasCameraPermission = false
+        navigator?.dismissCover()
+        toasts.show("Camera is off. Turn it on in Settings to practice.")
+    }
+
+    private func triggerPracticeSuccess() {
+        stopLiveDetection()
+        isCameraPracticeSuccess = true
+        sound.chime()
+        haptics.success()
+        progress.markPracticed(currentKey, name: currentMudra.name)
+    }
+
+    func retakePractice() {
+        cameraAccuracy = 0
+        cameraHoldSeconds = 0
+        isCameraPracticeSuccess = false
+        startCameraSimulation()
+    }
+
+    func practiceNextMudra() {
+        if selectedIndex < currentFamily.mudras.count - 1 {
+            selectMudra(selectedIndex + 1, animated: false)
+            retakePractice()
+        } else {
+            closeCamera()
+        }
+    }
+
+    func finishPractice() {
+        closeCamera()
+        toasts.show("\(currentMudra.name) done")
+    }
+
+    // MARK: - 3D Hand Model Sway
+
+    func updateHandSway(time: Double) {
+        if CACurrentMediaTime() - lastHandInteraction > 2.2 {
+            let targetYaw = sin(time * 0.9) * 38.0
+            handYaw += (targetYaw - handYaw) * 0.05
+            handPitch += (0 - handPitch) * 0.05
+        }
+    }
+
+    func onHandDrag(translation: CGSize) {
+        lastHandInteraction = CACurrentMediaTime()
+        handYaw += translation.width * 0.7
+        handPitch = max(-45, min(45, handPitch - translation.height * 0.4))
+    }
+
+    func resetHandRotation() {
+        handYaw = 0
+        handPitch = 0
+        lastHandInteraction = CACurrentMediaTime()
+    }
+
+    // MARK: - Globe Math
+
+    static func rotateTo(_ m: Mat3, target: Vec3) -> Mat3 {
+        let q = apply(m, p: target)
+        let ax = (q.y, -q.x, 0.0)
+        let s = hypot(ax.0, ax.1)
+        let ang = atan2(s, q.z)
+        if s < 1e-6 { return m }
+        return mul(rotAxis(x: ax.0 / s, y: ax.1 / s, z: 0, angle: ang), m)
+    }
+
+    func rotateGlobeTo(_ target: Vec3, animated: Bool) {
+        let currentM = rotationMatrices[familyIndex]
+        let q = Self.apply(currentM, p: target)
+        let ax = (q.y, -q.x)
+        let s = hypot(ax.0, ax.1)
+        let ang = atan2(s, q.z)
+        if s < 1e-5 || ang < 0.002 { return }
+
+        if animated {
+            globeTween = GlobeTween(
+                r0: currentM,
+                axis: (ax.0 / s, ax.1 / s),
+                angle: ang,
+                start: CACurrentMediaTime(),
+                duration: 0.52
+            )
+            startGlobeTicker()
+        } else {
+            rotationMatrices[familyIndex] = Self.mul(Self.rotAxis(x: ax.0 / s, y: ax.1 / s, z: 0, angle: ang), currentM)
+        }
+    }
+
+    private func startGlobeTicker() {
+        if globeTicker == nil {
+            globeTicker = FrameTicker { [weak self] _, now in
+                self?.tickGlobe(now)
+            }
+        }
+        globeTicker?.start()
+    }
+
+    private func tickGlobe(_ now: Double) {
+        guard let t = globeTween else {
+            globeTicker?.stop()
+            return
+        }
+        let u = min(1.0, (now - t.start) / t.duration)
+        let e = 1.0 - pow(1.0 - u, 3.0)
+        let rot = Self.rotAxis(x: t.axis.0, y: t.axis.1, z: 0, angle: t.angle * e)
+        rotationMatrices[familyIndex] = Self.mul(rot, t.r0)
+
+        if u >= 1.0 {
+            globeTween = nil
+            globeTicker?.stop()
+        }
+    }
+
+    static func apply(_ m: Mat3, p: Vec3) -> Vec3 {
+        Vec3(
+            x: m.0.0 * p.x + m.0.1 * p.y + m.0.2 * p.z,
+            y: m.1.0 * p.x + m.1.1 * p.y + m.1.2 * p.z,
+            z: m.2.0 * p.x + m.2.1 * p.y + m.2.2 * p.z
+        )
+    }
+
+    static func mul(_ a: Mat3, _ b: Mat3) -> Mat3 {
+        (
+            (a.0.0 * b.0.0 + a.0.1 * b.1.0 + a.0.2 * b.2.0, a.0.0 * b.0.1 + a.0.1 * b.1.1 + a.0.2 * b.2.1, a.0.0 * b.0.2 + a.0.1 * b.1.2 + a.0.2 * b.2.2),
+            (a.1.0 * b.0.0 + a.1.1 * b.1.0 + a.1.2 * b.2.0, a.1.0 * b.0.1 + a.1.1 * b.1.1 + a.1.2 * b.2.1, a.1.0 * b.0.2 + a.1.1 * b.1.2 + a.1.2 * b.2.2),
+            (a.2.0 * b.0.0 + a.2.1 * b.1.0 + a.2.2 * b.2.0, a.2.0 * b.0.1 + a.2.1 * b.1.1 + a.2.2 * b.2.1, a.2.0 * b.0.2 + a.2.1 * b.1.2 + a.2.2 * b.2.2)
+        )
+    }
+
+    static func rotAxis(x: Double, y: Double, z: Double, angle: Double) -> Mat3 {
+        let c = cos(angle), s = sin(angle), t = 1.0 - c
+        return (
+            (t * x * x + c,     t * x * y - s * z, t * x * z + s * y),
+            (t * x * y + s * z, t * y * y + c,     t * y * z - s * x),
+            (t * x * z - s * y, t * y * z + s * x, t * z * z + c)
+        )
+    }
+
+    struct GlobeTween {
+        var r0: Mat3
+        var axis: (Double, Double)
+        var angle: Double
+        var start: Double
+        var duration: Double
+    }
+}
+
+private extension Collection {
+    subscript(safe index: Index) -> Element? {
+        indices.contains(index) ? self[index] : nil
+    }
+}

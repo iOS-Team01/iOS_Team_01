@@ -1,0 +1,983 @@
+{
+  "all_mudras": [
+    "pataka",
+    "tripataka",
+    "ardhapataka",
+    "kartarimukha",
+    "mayura",
+    "ardhachandra",
+    "arala",
+    "shukatunda",
+    "mushti",
+    "shikhara",
+    "kapitha",
+    "katakamukha",
+    "suchi",
+    "chandrakala",
+    "padmakosha",
+    "sarpashirsha",
+    "mrigashirsha",
+    "simhamukha",
+    "kangula",
+    "alapadma",
+    "chatura",
+    "bhramara",
+    "hamsasya",
+    "hamsapaksha",
+    "sandamsha",
+    "mukula",
+    "tamrachuda",
+    "trishula",
+    "anjali",
+    "kapotham",
+    "karkatta",
+    "swastikam",
+    "katakavardhana",
+    "kartariswastika",
+    "sakata",
+    "shanka",
+    "chakra",
+    "samputa",
+    "pasha",
+    "kilaka",
+    "matsya",
+    "kurma",
+    "varaha",
+    "garuda",
+    "nagabandha",
+    "khatva",
+    "berunda",
+    "pushpaputa",
+    "shivalinga",
+    "no_mudra"
+  ],
+  "asamyukta_mudras": [
+    "pataka",
+    "tripataka",
+    "ardhapataka",
+    "kartarimukha",
+    "mayura",
+    "ardhachandra",
+    "arala",
+    "shukatunda",
+    "mushti",
+    "shikhara",
+    "kapitha",
+    "katakamukha",
+    "suchi",
+    "chandrakala",
+    "padmakosha",
+    "sarpashirsha",
+    "mrigashirsha",
+    "simhamukha",
+    "kangula",
+    "alapadma",
+    "chatura",
+    "bhramara",
+    "hamsasya",
+    "hamsapaksha",
+    "sandamsha",
+    "mukula",
+    "tamrachuda",
+    "trishula"
+  ],
+  "samyukta_mudras": [
+    "anjali",
+    "kapotham",
+    "karkatta",
+    "swastikam",
+    "katakavardhana",
+    "kartariswastika",
+    "sakata",
+    "shanka",
+    "chakra",
+    "samputa",
+    "pasha",
+    "kilaka",
+    "matsya",
+    "kurma",
+    "varaha",
+    "garuda",
+    "nagabandha",
+    "khatva",
+    "berunda",
+    "pushpaputa",
+    "shivalinga"
+  ],
+  "mudra_info": {
+    "pataka": {
+      "sanskrit": "पताक",
+      "description": "All five fingers straight, extended and close together; thumb bent touching base of index.",
+      "confused_with": [
+        "tripataka",
+        "ardhapataka",
+        "sarpashirsha"
+      ]
+    },
+    "tripataka": {
+      "sanskrit": "त्रिपताक",
+      "description": "Pataka hand with the ring finger bent down at the middle joint.",
+      "confused_with": [
+        "pataka",
+        "ardhapataka"
+      ]
+    },
+    "ardhapataka": {
+      "sanskrit": "अर्धपताक",
+      "description": "Pataka hand with ring finger and little finger both bent down.",
+      "confused_with": [
+        "tripataka",
+        "kartarimukha"
+      ]
+    },
+    "kartarimukha": {
+      "sanskrit": "कर्तरीमुख",
+      "description": "Scissors gesture: index and middle fingers open and separated like scissors, ring and little finger bent touching thumb.",
+      "confused_with": [
+        "mayura",
+        "suchi"
+      ]
+    },
+    "mayura": {
+      "sanskrit": "मयूर",
+      "description": "Peacock: tip of ring finger touches tip of thumb, other fingers extended upright.",
+      "confused_with": [
+        "kartarimukha",
+        "hamsasya",
+        "tripataka"
+      ]
+    },
+    "ardhachandra": {
+      "sanskrit": "अर्धचन्द्र",
+      "description": "Half moon: all four fingers extended together, thumb stretched outward at right angle to palm.",
+      "confused_with": [
+        "pataka",
+        "chandrakala"
+      ]
+    },
+    "arala": {
+      "sanskrit": "अराल",
+      "description": "Pataka hand with index finger bent inward at the base and middle joint.",
+      "confused_with": [
+        "pataka",
+        "shukatunda"
+      ]
+    },
+    "shukatunda": {
+      "sanskrit": "शुकतुण्ड",
+      "description": "Parrot's beak: Arala hand with ring finger also bent.",
+      "confused_with": [
+        "arala",
+        "tripataka"
+      ]
+    },
+    "mushti": {
+      "sanskrit": "मुष्टि",
+      "description": "Fist: all four fingers curled tightly into palm, thumb placed firmly over them.",
+      "confused_with": [
+        "shikhara",
+        "kapitha"
+      ]
+    },
+    "shikhara": {
+      "sanskrit": "शिखर",
+      "description": "Peak: Mushti fist with thumb extended vertically upright.",
+      "confused_with": [
+        "mushti",
+        "chandrakala"
+      ]
+    },
+    "kapitha": {
+      "sanskrit": "कपित्थ",
+      "description": "Wood apple: Shikhara hand with index finger bent over the tip of thumb.",
+      "confused_with": [
+        "shikhara",
+        "katakamukha",
+        "mushti"
+      ]
+    },
+    "katakamukha": {
+      "sanskrit": "कटकामुख",
+      "description": "Bracelet opening: index and middle finger tips join thumb tip, ring and pinky raised.",
+      "confused_with": [
+        "kapitha",
+        "simhamukha",
+        "hamsasya"
+      ]
+    },
+    "suchi": {
+      "sanskrit": "सूची",
+      "description": "Needle: index finger extended vertically upright, other fingers curled into palm with thumb.",
+      "confused_with": [
+        "chandrakala",
+        "shikhara"
+      ]
+    },
+    "chandrakala": {
+      "sanskrit": "चन्द्रकला",
+      "description": "Crescent moon: index finger extended upright, thumb extended horizontally at 90 deg.",
+      "confused_with": [
+        "suchi",
+        "ardhachandra"
+      ]
+    },
+    "padmakosha": {
+      "sanskrit": "पद्मकोश",
+      "description": "Lotus bud: fingers curved slightly inwards like a cup/bud, not touching.",
+      "confused_with": [
+        "sarpashirsha",
+        "mukula"
+      ]
+    },
+    "sarpashirsha": {
+      "sanskrit": "सर्पशीर्ष",
+      "description": "Serpent hood: Pataka hand with fingers hollowed and slightly bent forward at knuckle.",
+      "confused_with": [
+        "pataka",
+        "padmakosha"
+      ]
+    },
+    "mrigashirsha": {
+      "sanskrit": "मृगशीर्ष",
+      "description": "Deer head: thumb and pinky extended upright, middle three fingers bent forward.",
+      "confused_with": [
+        "simhamukha",
+        "trishula"
+      ]
+    },
+    "simhamukha": {
+      "sanskrit": "सिंहमुख",
+      "description": "Lion face: middle and ring fingertips touch thumb tip; index and pinky extended upward.",
+      "confused_with": [
+        "mrigashirsha",
+        "katakamukha",
+        "kangula"
+      ]
+    },
+    "kangula": {
+      "sanskrit": "काङ्गुल",
+      "description": "Bell/tail: Padmakosha hand with ring finger curled into palm.",
+      "confused_with": [
+        "alapadma",
+        "padmakosha"
+      ]
+    },
+    "alapadma": {
+      "sanskrit": "अलपद्म",
+      "description": "Full bloomed lotus: fingers separated, curved outward gracefully starting from little finger.",
+      "confused_with": [
+        "padmakosha",
+        "kangula"
+      ]
+    },
+    "chatura": {
+      "sanskrit": "चतुर",
+      "description": "Four-sided / clever: thumb bent under middle three fingers, pinky extended.",
+      "confused_with": [
+        "pataka",
+        "hamsapaksha"
+      ]
+    },
+    "bhramara": {
+      "sanskrit": "भ्रमर",
+      "description": "Bee: index finger curled touching base of thumb, middle finger and thumb tips touch, others extended.",
+      "confused_with": [
+        "hamsasya",
+        "sandamsha"
+      ]
+    },
+    "hamsasya": {
+      "sanskrit": "हंसास्य",
+      "description": "Swan beak: tips of index finger and thumb touch; middle, ring, pinky extended outward.",
+      "confused_with": [
+        "bhramara",
+        "sandamsha",
+        "mukula"
+      ]
+    },
+    "hamsapaksha": {
+      "sanskrit": "हंसपक्ष",
+      "description": "Swan wing: Sarpashirsha with little finger raised slightly away.",
+      "confused_with": [
+        "chatura",
+        "sarpashirsha",
+        "pataka"
+      ]
+    },
+    "sandamsha": {
+      "sanskrit": "सन्दंश",
+      "description": "Pincers: fingers open and close repeatedly like pincers (Padmakosha with index/thumb pulsing).",
+      "confused_with": [
+        "mukula",
+        "padmakosha",
+        "hamsasya"
+      ]
+    },
+    "mukula": {
+      "sanskrit": "मुकुल",
+      "description": "Flower bud: all five fingertips brought together tightly to a single point.",
+      "confused_with": [
+        "sandamsha",
+        "padmakosha"
+      ]
+    },
+    "tamrachuda": {
+      "sanskrit": "ताम्रचूड",
+      "description": "Rooster crest: Mukula or Mushti hand with index finger bent into a hook.",
+      "confused_with": [
+        "suchi",
+        "mushti"
+      ]
+    },
+    "trishula": {
+      "sanskrit": "त्रिशूल",
+      "description": "Trident: thumb holds little finger down against palm; index, middle, and ring fingers extended upright.",
+      "confused_with": [
+        "tripataka",
+        "kartarimukha"
+      ]
+    },
+    "anjali": {
+      "sanskrit": "अञ्जलि",
+      "description": "Offering / Salutation: Two Pataka hands joined palm-to-palm facing each other with fingers aligned.",
+      "confused_with": [
+        "kapotham",
+        "pushpaputa"
+      ]
+    },
+    "kapotham": {
+      "sanskrit": "कपोत",
+      "description": "Dove / Pigeon: Anjali hands hollowed at the center of palms; wrists and fingertips remain in contact.",
+      "confused_with": [
+        "anjali",
+        "samputa"
+      ]
+    },
+    "karkatta": {
+      "sanskrit": "कर्कट",
+      "description": "Crab: Fingers of both hands interlocked together inward or outward, knuckles flexed.",
+      "confused_with": [
+        "samputa",
+        "kilaka"
+      ]
+    },
+    "swastikam": {
+      "sanskrit": "स्वस्तिक",
+      "description": "Auspicious Cross: Two Pataka hands crossed firmly at the wrists, palms facing the performer or upward.",
+      "confused_with": [
+        "kartariswastika",
+        "katakavardhana"
+      ]
+    },
+    "katakavardhana": {
+      "sanskrit": "कटकवर्धन",
+      "description": "Linked Bracelets: Two Katakamukha hands crossed at the wrists in coronation or worship.",
+      "confused_with": [
+        "swastikam",
+        "kartariswastika"
+      ]
+    },
+    "kartariswastika": {
+      "sanskrit": "कर्तरीस्वस्तिक",
+      "description": "Crossed Scissors: Two Kartarimukha hands crossed at wrists or palms.",
+      "confused_with": [
+        "swastikam",
+        "katakavardhana"
+      ]
+    },
+    "sakata": {
+      "sanskrit": "शकट",
+      "description": "Chariot / Cart: Two Bhramara hands held with middle fingers and thumbs touching, extended forward.",
+      "confused_with": [
+        "berunda",
+        "shivalinga"
+      ]
+    },
+    "shanka": {
+      "sanskrit": "शङ्ख",
+      "description": "Conch Shell: Thumb of one hand clasped in the fist of the other; outer thumb touches the extended index finger.",
+      "confused_with": [
+        "samputa",
+        "chakra"
+      ]
+    },
+    "chakra": {
+      "sanskrit": "चक्र",
+      "description": "Sacred Discus / Wheel: Palms of two Ardhachandra hands placed flat and perpendicular across each other.",
+      "confused_with": [
+        "matsya",
+        "samputa"
+      ]
+    },
+    "samputa": {
+      "sanskrit": "सम्पुट",
+      "description": "Sacred Casket / Box: Fingers of Chakra or Pataka hollowed into a dome/casket concealing divine items.",
+      "confused_with": [
+        "kapotham",
+        "chakra"
+      ]
+    },
+    "pasha": {
+      "sanskrit": "पाश",
+      "description": "Noose / Conflict: Forefingers of two Suchi hands curved and hooked securely together in opposition.",
+      "confused_with": [
+        "kilaka",
+        "suchi"
+      ]
+    },
+    "kilaka": {
+      "sanskrit": "कीलक",
+      "description": "Link / Intimacy: Little fingers of both hands hooked securely into each other.",
+      "confused_with": [
+        "pasha",
+        "karkatta"
+      ]
+    },
+    "matsya": {
+      "sanskrit": "मत्स्य",
+      "description": "Fish: One hand placed flat upon the back of the other; thumbs extended laterally as swimming fins.",
+      "confused_with": [
+        "kurma",
+        "chakra"
+      ]
+    },
+    "kurma": {
+      "sanskrit": "कूर्म",
+      "description": "Tortoise: Fingers bent inward into hollowed palms, thumbs and pinkies extended outward as legs/head.",
+      "confused_with": [
+        "matsya",
+        "chakra"
+      ]
+    },
+    "varaha": {
+      "sanskrit": "वराह",
+      "description": "Boar Avatar: Two Mrigashirsha hands held together, one resting on or facing the other.",
+      "confused_with": [
+        "mrigashirsha",
+        "simhamukha"
+      ]
+    },
+    "garuda": {
+      "sanskrit": "गरुड",
+      "description": "Sacred Eagle: Two Ardhachandra hands crossed at wrists with thumbs interlinked like spreading wings.",
+      "confused_with": [
+        "swastikam",
+        "ardhachandra"
+      ]
+    },
+    "nagabandha": {
+      "sanskrit": "नागबन्ध",
+      "description": "Serpent Coil: Two Sarpashirsha hands intertwined or crossed at wrists symbolizing paired serpents.",
+      "confused_with": [
+        "swastikam",
+        "sarpashirsha"
+      ]
+    },
+    "khatva": {
+      "sanskrit": "खट्वा",
+      "description": "Cot / Bedframe: Middle fingers and thumbs of two hands joined forming a rectangular frame.",
+      "confused_with": [
+        "katakavardhana",
+        "sakata"
+      ]
+    },
+    "berunda": {
+      "sanskrit": "भेरुण्ड",
+      "description": "Two-Headed Bird: Two Kapitha hands crossed at the wrists facing outward.",
+      "confused_with": [
+        "sakata",
+        "kapitha"
+      ]
+    },
+    "pushpaputa": {
+      "sanskrit": "पुष्पपुट",
+      "description": "Flower Basket / Offering: Two Sarpashirsha hands held side-by-side with palms cupped together.",
+      "confused_with": [
+        "anjali",
+        "kapotham"
+      ]
+    },
+    "shivalinga": {
+      "sanskrit": "शिवलिङ्ग",
+      "description": "Sacred Emblem of Shiva: Right hand in Shikhara mudra placed vertically upright upon the flat left Ardhachandra palm.",
+      "confused_with": [
+        "shikhara",
+        "ardhachandra"
+      ]
+    },
+    "no_mudra": {
+      "sanskrit": "अमुद्रा",
+      "description": "Neutral hand posture, relaxed hand, resting position, or transition movement without formed mudra.",
+      "confused_with": [
+        "pataka",
+        "alapadma"
+      ]
+    }
+  },
+  "samyukta_components": {
+    "anjali": {
+      "primary_left": "pataka",
+      "primary_right": "pataka",
+      "left_allowed": [
+        "pataka",
+        "sarpashirsha",
+        "ardhachandra"
+      ],
+      "right_allowed": [
+        "pataka",
+        "sarpashirsha",
+        "ardhachandra"
+      ],
+      "coupling_type": "palms_facing",
+      "symmetric": true,
+      "description": "Two Pataka hands joined palm-to-palm facing each other."
+    },
+    "kapotham": {
+      "primary_left": "pataka",
+      "primary_right": "pataka",
+      "left_allowed": [
+        "pataka",
+        "sarpashirsha",
+        "ardhachandra"
+      ],
+      "right_allowed": [
+        "pataka",
+        "sarpashirsha",
+        "ardhachandra"
+      ],
+      "coupling_type": "hollow_palms_touching_edges",
+      "symmetric": true,
+      "description": "Two Pataka hands touching at wrists and fingertips with center hollowed."
+    },
+    "karkatta": {
+      "primary_left": "pataka",
+      "primary_right": "pataka",
+      "left_allowed": [
+        "pataka",
+        "ardhapataka",
+        "sarpashirsha",
+        "kapitha",
+        "mushti"
+      ],
+      "right_allowed": [
+        "pataka",
+        "ardhapataka",
+        "sarpashirsha",
+        "kapitha",
+        "mushti"
+      ],
+      "coupling_type": "interlocked_fingers",
+      "symmetric": true,
+      "description": "Fingers of both hands interlocked together."
+    },
+    "swastikam": {
+      "primary_left": "pataka",
+      "primary_right": "pataka",
+      "left_allowed": [
+        "pataka",
+        "sarpashirsha",
+        "ardhachandra"
+      ],
+      "right_allowed": [
+        "pataka",
+        "sarpashirsha",
+        "ardhachandra"
+      ],
+      "coupling_type": "wrists_crossed",
+      "symmetric": true,
+      "description": "Two Pataka hands crossed firmly at the wrists."
+    },
+    "katakavardhana": {
+      "primary_left": "katakamukha",
+      "primary_right": "katakamukha",
+      "left_allowed": [
+        "katakamukha",
+        "kapitha",
+        "hamsasya"
+      ],
+      "right_allowed": [
+        "katakamukha",
+        "kapitha",
+        "hamsasya"
+      ],
+      "coupling_type": "wrists_crossed",
+      "symmetric": true,
+      "description": "Two Katakamukha hands crossed at the wrists."
+    },
+    "kartariswastika": {
+      "primary_left": "kartarimukha",
+      "primary_right": "kartarimukha",
+      "left_allowed": [
+        "kartarimukha",
+        "tripataka"
+      ],
+      "right_allowed": [
+        "kartarimukha",
+        "tripataka"
+      ],
+      "coupling_type": "wrists_crossed",
+      "symmetric": true,
+      "description": "Two Kartarimukha hands crossed at the wrists or palms."
+    },
+    "sakata": {
+      "primary_left": "bhramara",
+      "primary_right": "bhramara",
+      "left_allowed": [
+        "bhramara",
+        "arala",
+        "hamsasya"
+      ],
+      "right_allowed": [
+        "bhramara",
+        "arala",
+        "hamsasya"
+      ],
+      "coupling_type": "fingers_touching_extended",
+      "symmetric": true,
+      "description": "Two Bhramara hands held with middle fingers and thumbs touching."
+    },
+    "shanka": {
+      "primary_left": "ardhachandra",
+      "primary_right": "shikhara",
+      "left_allowed": [
+        "ardhachandra",
+        "pataka",
+        "chandrakala"
+      ],
+      "right_allowed": [
+        "shikhara",
+        "mushti"
+      ],
+      "coupling_type": "thumb_clasped_in_fist",
+      "symmetric": true,
+      "description": "Thumb of one hand clasped in the fist of the other; outer thumb touches index finger."
+    },
+    "chakra": {
+      "primary_left": "ardhachandra",
+      "primary_right": "ardhachandra",
+      "left_allowed": [
+        "ardhachandra",
+        "pataka",
+        "tripataka"
+      ],
+      "right_allowed": [
+        "ardhachandra",
+        "pataka",
+        "tripataka"
+      ],
+      "coupling_type": "palms_perpendicular",
+      "symmetric": true,
+      "description": "Two Ardhachandra hands placed flat and perpendicular across each other."
+    },
+    "samputa": {
+      "primary_left": "pataka",
+      "primary_right": "pataka",
+      "left_allowed": [
+        "pataka",
+        "sarpashirsha",
+        "ardhachandra"
+      ],
+      "right_allowed": [
+        "pataka",
+        "sarpashirsha",
+        "ardhachandra"
+      ],
+      "coupling_type": "cupped_box",
+      "symmetric": true,
+      "description": "Fingers of both hands curved together forming a hollow casket."
+    },
+    "pasha": {
+      "primary_left": "suchi",
+      "primary_right": "suchi",
+      "left_allowed": [
+        "suchi",
+        "tamrachuda",
+        "chandrakala"
+      ],
+      "right_allowed": [
+        "suchi",
+        "tamrachuda",
+        "chandrakala"
+      ],
+      "coupling_type": "index_fingers_hooked",
+      "symmetric": true,
+      "description": "Forefingers of two Suchi hands curved and hooked together."
+    },
+    "kilaka": {
+      "primary_left": "mrigashirsha",
+      "primary_right": "mrigashirsha",
+      "left_allowed": [
+        "mrigashirsha",
+        "suchi",
+        "chatura"
+      ],
+      "right_allowed": [
+        "mrigashirsha",
+        "suchi",
+        "chatura"
+      ],
+      "coupling_type": "pinkies_hooked",
+      "symmetric": true,
+      "description": "Little fingers of both hands hooked securely into each other."
+    },
+    "matsya": {
+      "primary_left": "pataka",
+      "primary_right": "pataka",
+      "left_allowed": [
+        "pataka",
+        "sarpashirsha",
+        "ardhachandra",
+        "tripataka",
+        "mayura"
+      ],
+      "right_allowed": [
+        "pataka",
+        "sarpashirsha",
+        "ardhachandra",
+        "tripataka",
+        "mayura"
+      ],
+      "coupling_type": "stacked_flat_thumbs_extended",
+      "symmetric": true,
+      "description": "One hand placed flat upon the back of the other with thumbs extended as fins."
+    },
+    "kurma": {
+      "primary_left": "chakra",
+      "primary_right": "chakra",
+      "left_allowed": [
+        "chakra",
+        "pataka",
+        "ardhachandra"
+      ],
+      "right_allowed": [
+        "chakra",
+        "pataka",
+        "ardhachandra"
+      ],
+      "coupling_type": "tortoise_dome",
+      "symmetric": true,
+      "description": "Fingers curved inward forming a tortoise dome, thumbs extended outward."
+    },
+    "varaha": {
+      "primary_left": "mrigashirsha",
+      "primary_right": "mrigashirsha",
+      "left_allowed": [
+        "mrigashirsha",
+        "simhamukha"
+      ],
+      "right_allowed": [
+        "mrigashirsha",
+        "simhamukha"
+      ],
+      "coupling_type": "paired_boar",
+      "symmetric": true,
+      "description": "Two Mrigashirsha hands held together, one resting on or facing the other."
+    },
+    "garuda": {
+      "primary_left": "ardhachandra",
+      "primary_right": "ardhachandra",
+      "left_allowed": [
+        "ardhachandra",
+        "pataka"
+      ],
+      "right_allowed": [
+        "ardhachandra",
+        "pataka"
+      ],
+      "coupling_type": "thumbs_interlinked_wings",
+      "symmetric": true,
+      "description": "Two Ardhachandra hands crossed at wrists with thumbs interlinked like spreading wings."
+    },
+    "nagabandha": {
+      "primary_left": "sarpashirsha",
+      "primary_right": "sarpashirsha",
+      "left_allowed": [
+        "sarpashirsha",
+        "pataka"
+      ],
+      "right_allowed": [
+        "sarpashirsha",
+        "pataka"
+      ],
+      "coupling_type": "wrists_crossed_coiled",
+      "symmetric": true,
+      "description": "Two Sarpashirsha hands intertwined or crossed at wrists symbolizing paired serpents."
+    },
+    "khatva": {
+      "primary_left": "chatura",
+      "primary_right": "chatura",
+      "left_allowed": [
+        "chatura",
+        "pataka"
+      ],
+      "right_allowed": [
+        "chatura",
+        "pataka"
+      ],
+      "coupling_type": "thumbs_middle_joined",
+      "symmetric": true,
+      "description": "Middle fingers and thumbs of two hands joined forming a bedframe."
+    },
+    "berunda": {
+      "primary_left": "kapitha",
+      "primary_right": "kapitha",
+      "left_allowed": [
+        "kapitha",
+        "shikhara",
+        "mushti"
+      ],
+      "right_allowed": [
+        "kapitha",
+        "shikhara",
+        "mushti"
+      ],
+      "coupling_type": "wrists_crossed_facing_out",
+      "symmetric": true,
+      "description": "Two Kapitha hands crossed at the wrists facing outward."
+    },
+    "pushpaputa": {
+      "primary_left": "sarpashirsha",
+      "primary_right": "sarpashirsha",
+      "left_allowed": [
+        "sarpashirsha",
+        "pataka"
+      ],
+      "right_allowed": [
+        "sarpashirsha",
+        "pataka"
+      ],
+      "coupling_type": "cupped_side_by_side",
+      "symmetric": true,
+      "description": "Two Sarpashirsha hands held side-by-side with palms cupped together to hold flowers."
+    },
+    "shivalinga": {
+      "primary_left": "ardhachandra",
+      "primary_right": "shikhara",
+      "left_allowed": [
+        "ardhachandra",
+        "pataka"
+      ],
+      "right_allowed": [
+        "shikhara",
+        "mushti",
+        "tamrachuda",
+        "kapitha"
+      ],
+      "coupling_type": "upright_shikhara_on_flat_palm",
+      "symmetric": true,
+      "description": "Right hand in Shikhara mudra placed vertically upright upon the flat left Ardhachandra palm."
+    }
+  },
+  "practice_groups": {
+    "group_1_pataka": {
+      "title": "Asamyukta 1: Pataka & Variations",
+      "category": "asamyukta",
+      "mudras": [
+        "pataka",
+        "ardhapataka",
+        "kartarimukha",
+        "mayura",
+        "ardhachandra"
+      ],
+      "accuracy": "88.0%"
+    },
+    "group_2_fist_grip": {
+      "title": "Asamyukta 2: Grip & Fist Mudras",
+      "category": "asamyukta",
+      "mudras": [
+        "arala",
+        "shukatunda",
+        "mushti",
+        "shikhara",
+        "kapitha"
+      ],
+      "accuracy": "95.1%"
+    },
+    "group_3_pointing_flora": {
+      "title": "Asamyukta 3: Pointing & Flora",
+      "category": "asamyukta",
+      "mudras": [
+        "katakamukha",
+        "suchi",
+        "chandrakala",
+        "padmakosha",
+        "sarpashirsha"
+      ],
+      "accuracy": "98.9%"
+    },
+    "group_4_fauna": {
+      "title": "Asamyukta 4: Animal Mimicry (Fauna)",
+      "category": "asamyukta",
+      "mudras": [
+        "mrigashirsha",
+        "simhamukha",
+        "kangula",
+        "alapadma",
+        "chatura"
+      ],
+      "accuracy": "95.2%"
+    },
+    "group_5_sacred_avian": {
+      "title": "Asamyukta 5: Avian & Sacred Mudras",
+      "category": "asamyukta",
+      "mudras": [
+        "bhramara",
+        "hamsasya",
+        "hamsapaksha",
+        "mukula",
+        "tamrachuda",
+        "trishula"
+      ],
+      "accuracy": "95.8%"
+    },
+    "samyukta_1_prayer": {
+      "title": "Samyukta 1: Sacred & Devotional",
+      "category": "samyukta",
+      "mudras": [
+        "anjali",
+        "kapotham",
+        "karkatta",
+        "pushpaputa",
+        "samputa"
+      ],
+      "accuracy": "95.5%"
+    },
+    "samyukta_2_mythical": {
+      "title": "Samyukta 2: Mythical Creatures & Avatars",
+      "category": "samyukta",
+      "mudras": [
+        "matsya",
+        "kurma",
+        "varaha",
+        "garuda",
+        "nagabandha"
+      ],
+      "accuracy": "94.2%"
+    },
+    "samyukta_3_locks": {
+      "title": "Samyukta 3: Crossings & Interlocks",
+      "category": "samyukta",
+      "mudras": [
+        "swastikam",
+        "katakavardhana",
+        "kartariswastika",
+        "pasha",
+        "kilaka"
+      ],
+      "accuracy": "96.0%"
+    },
+    "samyukta_4_emblems": {
+      "title": "Samyukta 4: Sacred Emblems & Chariots",
+      "category": "samyukta",
+      "mudras": [
+        "shanka",
+        "chakra",
+        "shivalinga",
+        "sakata",
+        "khatva",
+        "berunda"
+      ],
+      "accuracy": "94.8%"
+    }
+  }
+}
