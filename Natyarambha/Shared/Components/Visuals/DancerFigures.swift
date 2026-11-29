@@ -7,6 +7,7 @@
 //
 
 import SwiftUI
+import UIKit
 
 nonisolated enum DancerFigure {
     static let viewBox = CGRect(x: 0, y: 0, width: 100, height: 140)
@@ -26,7 +27,30 @@ nonisolated enum DancerFigure {
     }
 }
 
-/// Dancer art for an adavu. The prototype always strokes it in #e8bd7e.
+/// Placement of each adavu's pose photo inside the 100 × 140 figure box
+/// (x, y, width, height), as in the prototype's `PHOTO` table.
+nonisolated enum AdavuPosePhoto {
+    static let frames: [CGRect] = [
+        CGRect(x: 15.1, y: 6, width: 69.8, height: 128),
+        CGRect(x: 0, y: 43, width: 100, height: 91),
+        CGRect(x: 0, y: 35, width: 100, height: 99),
+        CGRect(x: 2.6, y: 6, width: 94.7, height: 128),
+        CGRect(x: 0, y: 13.9, width: 100, height: 120.1),
+        CGRect(x: 16.7, y: 6, width: 66.6, height: 128),
+        CGRect(x: 0, y: 12.4, width: 100, height: 121.6),
+        CGRect(x: 11, y: 6, width: 78.1, height: 128),
+        CGRect(x: 29.8, y: 6, width: 40.3, height: 128),
+        CGRect(x: 0, y: 59, width: 100, height: 75),
+        CGRect(x: 30.3, y: 6, width: 39.4, height: 128),
+        CGRect(x: 15.1, y: 6, width: 69.8, height: 128)
+    ]
+
+    static func imageName(adavu: Int) -> String { "AdavuPose\(adavu % 12)" }
+}
+
+/// Dancer art for an adavu: the pre-rendered pose photo with a transparent
+/// background. Odd steps are mirrored, like the prototype's `fig(i, k)`.
+/// Falls back to the gold line figure if the photo is missing.
 struct DancerFigureView: View {
     let adavu: Int
     var pose: Int = 0
@@ -34,11 +58,31 @@ struct DancerFigureView: View {
     var height: CGFloat
 
     var body: some View {
-        VectorCanvas(
-            viewBox: DancerFigure.viewBox,
-            layers: [.stroke(DancerFigure.path(adavu: adavu, pose: pose), Color(hex: 0xE8BD7E), width: lineWidth)]
-        )
-        .frame(width: height * 100 / 140, height: height)
+        let width = height * 100 / 140
+        let scale = height / 140
+        let frame = AdavuPosePhoto.frames[adavu % 12]
+
+        Group {
+            if UIImage(named: AdavuPosePhoto.imageName(adavu: adavu)) != nil {
+                ZStack(alignment: .topLeading) {
+                    Color.clear
+                    // `preserveAspectRatio="xMidYMax meet"`: fit, centred, bottom-aligned.
+                    Image(AdavuPosePhoto.imageName(adavu: adavu))
+                        .resizable()
+                        .scaledToFit()
+                        .frame(width: frame.width * scale, height: frame.height * scale, alignment: .bottom)
+                        .offset(x: frame.minX * scale, y: frame.minY * scale)
+                }
+                .scaleEffect(x: pose % 2 == 1 ? -1 : 1, y: 1)
+            } else {
+                VectorCanvas(
+                    viewBox: DancerFigure.viewBox,
+                    layers: [.stroke(DancerFigure.path(adavu: adavu, pose: pose), Color(hex: 0xE8BD7E), width: lineWidth)]
+                )
+            }
+        }
+        .frame(width: width, height: height)
+        .accessibilityHidden(true)
     }
 }
 

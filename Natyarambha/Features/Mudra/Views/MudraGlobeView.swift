@@ -206,7 +206,7 @@ struct MudraGlobeView: View {
     private func globeArea(family: MudraFamily, selectedIndex: Int) -> some View {
         GeometryReader { geo in
             let globeCenter = CGPoint(x: geo.size.width / 2, y: geo.size.height / 2 + 4)
-            let sphereRadius: CGFloat = min(138, max(88, min(geo.size.width * 0.36, geo.size.height * 0.42)))
+            let sphereRadius: CGFloat = min(162, max(96, min(geo.size.width * 0.40, geo.size.height * 0.42)))
             let currentM = viewModel.rotationMatrices[viewModel.familyIndex]
             let positions = viewModel.globePositions[viewModel.familyIndex]
             let projected = computeProjectedBells(
@@ -282,12 +282,21 @@ struct MudraGlobeView: View {
 
     private struct ProjectedBell {
         let index: Int
+        /// Centre of the bell body (hit testing, highlight ring, pill).
         let x: CGFloat
         let y: CGFloat
         let z: Double
         let size: CGFloat
         let scale: CGFloat
+        /// Where the bell's loop is tied onto the rope.
+        let anchor: CGPoint
+        /// Rope thickness at the anchor, for the knot.
+        let ropeThickness: CGFloat
     }
+
+    /// The bell image (300 × 355) has its hanging loop near the top edge; this
+    /// fraction of the height sits above the rope so the loop wraps it.
+    private static let loopAboveRope: CGFloat = 0.05
 
     private func computeProjectedBells(
         matrix: MudraFlowViewModel.Mat3,
@@ -300,10 +309,18 @@ struct MudraGlobeView: View {
         return (0..<count).map { i in
             let q = MudraFlowViewModel.apply(matrix, p: positions[i])
             let pf = d / (d - q.z)
-            let x = center.x + CGFloat(q.x) * radius * CGFloat(pf)
-            let y = center.y - CGFloat(q.y) * radius * CGFloat(pf)
+            let anchor = CGPoint(
+                x: center.x + CGFloat(q.x) * radius * CGFloat(pf),
+                y: center.y - CGFloat(q.y) * radius * CGFloat(pf)
+            )
             let size = 40.0 * CGFloat(pf) * CGFloat(0.58 + 0.42 * (q.z + 1.0) / 2.0)
-            return ProjectedBell(index: i, x: x, y: y, z: q.z, size: size, scale: CGFloat(pf))
+            // Hang straight down from the rope, whatever way the globe is turned.
+            let h = size * 1.183
+            let centreY = anchor.y + h * (0.5 - Self.loopAboveRope)
+            return ProjectedBell(
+                index: i, x: anchor.x, y: centreY, z: q.z, size: size, scale: CGFloat(pf),
+                anchor: anchor, ropeThickness: Self.ropeThickness(radius: radius) * CGFloat(pf)
+            )
         }
     }
 
@@ -315,34 +332,31 @@ struct MudraGlobeView: View {
         center: CGPoint,
         radius: CGFloat
     ) {
-        // Draw latitude and longitude rings
-        let lines: [(MudraFlowViewModel.Vec3, MudraFlowViewModel.Vec3)] = generateGridSegments()
-        for (p1, p2) in lines {
-            let q1 = MudraFlowViewModel.apply(matrix, p: p1)
-            let q2 = MudraFlowViewModel.apply(matrix, p: p2)
-            let zMid = (q1.z + q2.z) / 2
-            let pf1 = 3.4 / (3.4 - q1.z)
-            let pf2 = 3.4 / (3.4 - q2.z)
-            let x1 = center.x + CGFloat(q1.x) * radius * CGFloat(pf1)
-            let y1 = center.y - CGFloat(q1.y) * radius * CGFloat(pf1)
-            let x2 = center.x + CGFloat(q2.x) * radius * CGFloat(pf2)
-            let y2 = center.y - CGFloat(q2.y) * radius * CGFloat(pf2)
+        // Braided rope rings (the Home rope's texture). The far half of each
+        // ring is drawn first so near bells and ropes sit on top of it.
+        let runs = ropeRuns(matrix: matrix, center: center, radius: radius)
 
-            var path = Path()
-            path.move(to: CGPoint(x: x1, y: y1))
-            path.addLine(to: CGPoint(x: x2, y: y2))
-
-            let alpha = zMid < 0 ? (0.28 + 0.5 * (zMid + 1) / 2) : 1.0
-            ctx.stroke(
-                path,
-                with: .color(palette.line.opacity(alpha * 0.7)),
-                lineWidth: max(1, 2.5 * CGFloat(pf1))
-            )
+        ctx.withCGContext { cg in
+            for run in runs where !run.isFront {
+                RopeTexture.shared.draw(along: run.points, thickness: run.thickness, alpha: run.alpha, in: cg)
+            }
         }
 
         // Draw bells sorted by depth z
         let sorted = projected.sorted { $0.z < $1.z }
-        for bell in sorted {
+        drawBells(sorted.filter { $0.z < 0 }, ctx: ctx, family: family)
+
+        ctx.withCGContext { cg in
+            for run in runs where run.isFront {
+                RopeTexture.shared.draw(along: run.points, thickness: run.thickness, alpha: run.alpha, in: cg)
+            }
+        }
+
+        drawBells(sorted.filter { $0.z >= 0 }, ctx: ctx, family: family)
+    }
+
+    private func drawBells(_ bells: [ProjectedBell], ctx: GraphicsContext, family: MudraFamily) {
+        for bell in bells {
             let mudra = family.mudras[bell.index]
             let isLearned = viewModel.isMudraCompletedOrPracticed(family: viewModel.familyIndex, index: bell.index)
             let alpha = bell.z < 0 ? (0.22 + 0.6 * (bell.z + 1)) : 1.0
@@ -354,10 +368,11 @@ struct MudraGlobeView: View {
             var bellCtx = ctx
             bellCtx.opacity = alpha
 
-            // Bell base image
+            // Bell base image, then the rope binding over its loop
             if let bellUi = AppAssets.bellUIImage {
                 bellCtx.draw(Image(uiImage: bellUi), in: rect)
             }
+            drawKnot(at: bell.anchor, thickness: bell.ropeThickness, ctx: bellCtx)
 
             // Medallion glyph overlay
             if bell.z > -0.2 {
@@ -437,33 +452,93 @@ struct MudraGlobeView: View {
         }
     }
 
-    private func generateGridSegments() -> [(MudraFlowViewModel.Vec3, MudraFlowViewModel.Vec3)] {
-        var segments: [(MudraFlowViewModel.Vec3, MudraFlowViewModel.Vec3)] = []
-        // Meridians
+    /// Rope thickness on the globe's front face.
+    private static func ropeThickness(radius: CGFloat) -> CGFloat { max(3.5, radius * 0.058) }
+
+    /// A small binding of rope where a bell's loop is tied on.
+    private func drawKnot(at p: CGPoint, thickness t: CGFloat, ctx: GraphicsContext) {
+        let rect = CGRect(x: p.x - t * 0.85, y: p.y - t * 0.7, width: t * 1.7, height: t * 1.4)
+        let knot = Path(roundedRect: rect, cornerRadius: t * 0.6)
+        ctx.fill(knot, with: .linearGradient(
+            Gradient(colors: [Color(hex: 0xC8392C), Color(hex: 0x7A1610)]),
+            startPoint: CGPoint(x: rect.midX, y: rect.minY),
+            endPoint: CGPoint(x: rect.midX, y: rect.maxY)
+        ))
+        // Two wraps of the binding.
+        for k in [0.36, 0.64] {
+            var wrap = Path()
+            let x = rect.minX + rect.width * k
+            wrap.move(to: CGPoint(x: x - t * 0.18, y: rect.minY + 0.5))
+            wrap.addLine(to: CGPoint(x: x + t * 0.18, y: rect.maxY - 0.5))
+            ctx.stroke(wrap, with: .color(.black.opacity(0.35)), lineWidth: max(0.6, t * 0.14))
+        }
+        ctx.stroke(knot, with: .color(.black.opacity(0.4)), lineWidth: 0.6)
+    }
+
+    /// A stretch of one ring that stays on the near or far side of the globe.
+    private struct RopeRun {
+        var points: [CGPoint] = []
+        var thickness: [CGFloat] = []
+        var alpha: [CGFloat] = []
+        var isFront: Bool
+    }
+
+    /// Four meridians and five parallels, as closed loops on the unit sphere.
+    private static let globeRings: [[MudraFlowViewModel.Vec3]] = {
+        let steps = 48
+        var rings: [[MudraFlowViewModel.Vec3]] = []
         for k in 0..<4 {
             let a = Double(k) * .pi / 4.0
-            let steps = 36
-            for j in 0..<steps {
-                let t1 = Double(j) / Double(steps) * 2 * .pi
-                let t2 = Double(j + 1) / Double(steps) * 2 * .pi
-                let p1 = MudraFlowViewModel.Vec3(x: cos(t1) * cos(a), y: sin(t1), z: cos(t1) * sin(a))
-                let p2 = MudraFlowViewModel.Vec3(x: cos(t2) * cos(a), y: sin(t2), z: cos(t2) * sin(a))
-                segments.append((p1, p2))
-            }
+            rings.append((0...steps).map { j in
+                let t = Double(j) / Double(steps) * 2 * .pi
+                return MudraFlowViewModel.Vec3(x: cos(t) * cos(a), y: sin(t), z: cos(t) * sin(a))
+            })
         }
-        // Parallels
-        for deg in [-60.0, -30.0, 0.0, 30.0, 60.0] {
+        for deg in MudraFlowViewModel.ropeLatitudes {
             let lat = deg * .pi / 180.0
-            let steps = 36
-            for j in 0..<steps {
-                let t1 = Double(j) / Double(steps) * 2 * .pi
-                let t2 = Double(j + 1) / Double(steps) * 2 * .pi
-                let p1 = MudraFlowViewModel.Vec3(x: cos(lat) * cos(t1), y: sin(lat), z: cos(lat) * sin(t1))
-                let p2 = MudraFlowViewModel.Vec3(x: cos(lat) * cos(t2), y: sin(lat), z: cos(lat) * sin(t2))
-                segments.append((p1, p2))
-            }
+            rings.append((0...steps).map { j in
+                let t = Double(j) / Double(steps) * 2 * .pi
+                return MudraFlowViewModel.Vec3(x: cos(lat) * cos(t), y: sin(lat), z: cos(lat) * sin(t))
+            })
         }
-        return segments
+        return rings
+    }()
+
+    /// Projects every ring and splits it where it crosses from the far side to
+    /// the near side, so the two halves can be layered around the bells.
+    private func ropeRuns(matrix: MudraFlowViewModel.Mat3, center: CGPoint, radius: CGFloat) -> [RopeRun] {
+        let baseThickness = Self.ropeThickness(radius: radius)
+        var runs: [RopeRun] = []
+        for ring in Self.globeRings {
+            var current: RopeRun?
+            for p in ring {
+                let q = MudraFlowViewModel.apply(matrix, p: p)
+                let pf = 3.4 / (3.4 - q.z)
+                let point = CGPoint(
+                    x: center.x + CGFloat(q.x) * radius * CGFloat(pf),
+                    y: center.y - CGFloat(q.y) * radius * CGFloat(pf)
+                )
+                let front = q.z >= 0
+                let thickness = baseThickness * CGFloat(pf)
+                let alpha = front ? 1 : CGFloat(0.28 + 0.5 * (q.z + 1) / 2)
+
+                if current?.isFront != front {
+                    // Share the crossing vertex so the rope has no gap.
+                    if var run = current {
+                        run.points.append(point)
+                        run.thickness.append(thickness)
+                        run.alpha.append(alpha)
+                        runs.append(run)
+                    }
+                    current = RopeRun(isFront: front)
+                }
+                current?.points.append(point)
+                current?.thickness.append(thickness)
+                current?.alpha.append(alpha)
+            }
+            if let run = current { runs.append(run) }
+        }
+        return runs
     }
 
     // MARK: - Drag Gesture
@@ -632,4 +707,21 @@ struct MudraGlobeView: View {
     private func hideKeyboard() {
         UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
     }
+}
+
+#Preview {
+    let coordinator = AppCoordinator()
+    let viewModel = MudraFlowViewModel(
+        families: DefaultMudraRepository().familiesSync(),
+        navigator: coordinator,
+        progress: ProgressStore(),
+        toasts: ToastCenter(),
+        sheets: SheetCenter(),
+        sound: AudioService(),
+        haptics: HapticService()
+    )
+    MudraGlobeView(viewModel: viewModel)
+        .environment(ToastCenter())
+        .environment(SheetCenter())
+        .preferredColorScheme(.dark)
 }

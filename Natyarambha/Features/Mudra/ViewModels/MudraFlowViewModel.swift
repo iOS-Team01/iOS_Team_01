@@ -76,16 +76,8 @@ final class MudraFlowViewModel {
         self.sound = sound
         self.haptics = haptics
 
-        // Precompute sphere positions
-        self.globePositions = families.map { fam in
-            let n = fam.mudras.count
-            return (0..<n).map { i -> Vec3 in
-                let y = 0.86 * (1.0 - 2.0 * (Double(i) + 0.5) / Double(n))
-                let r = sqrt(max(0, 1.0 - y * y))
-                let t = Double(i) * 2.399963
-                return Vec3(x: cos(t) * r, y: y, z: sin(t) * r)
-            }
-        }
+        // Bells hang from the globe's horizontal rope rings.
+        self.globePositions = families.map { Self.ropePositions(count: $0.mudras.count) }
 
         let identity: Mat3 = (
             (1, 0, 0),
@@ -100,6 +92,37 @@ final class MudraFlowViewModel {
                 self.rotationMatrices[f] = Self.rotateTo(identity, target: firstPos)
             }
         }
+    }
+
+    /// Latitudes (degrees) of the horizontal rope rings bells hang from,
+    /// top to bottom. Must match the parallels drawn by the globe view.
+    static let ropeLatitudes: [Double] = [60, 30, 0, -30, -60]
+
+    /// Spreads `count` bells over the rope rings in proportion to each ring's
+    /// length, staggering the rows so bells don't line up vertically. Order
+    /// runs top ring first, left to right, so neighbours in the list are
+    /// neighbours on the globe.
+    static func ropePositions(count: Int) -> [Vec3] {
+        guard count > 0 else { return [] }
+        let weights = ropeLatitudes.map { cos($0 * .pi / 180) }
+        let total = weights.reduce(0, +)
+        let exact = weights.map { Double(count) * $0 / total }
+        var rows = exact.map { Int($0) }
+        // Largest remainder, so the rows add up to `count`.
+        let order = exact.indices.sorted { exact[$0] - Double(rows[$0]) > exact[$1] - Double(rows[$1]) }
+        for i in order.prefix(count - rows.reduce(0, +)) { rows[i] += 1 }
+
+        var positions: [Vec3] = []
+        for (row, lat) in ropeLatitudes.enumerated() where rows[row] > 0 {
+            let phi = lat * .pi / 180
+            let n = rows[row]
+            let phase = Double(row % 2) * .pi / Double(n)
+            for j in 0..<n {
+                let t = phase + Double(j) / Double(n) * 2 * .pi
+                positions.append(Vec3(x: cos(phi) * sin(t), y: sin(phi), z: cos(phi) * cos(t)))
+            }
+        }
+        return positions
     }
 
     var mode: LearningMode { navigator?.mode ?? .learn }

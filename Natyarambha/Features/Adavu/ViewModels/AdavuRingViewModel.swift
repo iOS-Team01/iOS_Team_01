@@ -45,8 +45,7 @@ final class AdavuRingViewModel {
 
     /// Items grow as they approach the top.
     func scale(of i: Int) -> Double {
-        var df = abs(((angle(of: i).truncatingRemainder(dividingBy: 360)) + 540).truncatingRemainder(dividingBy: 360) - 180)
-        df = abs(180 - df)
+        let df = abs(((angle(of: i).truncatingRemainder(dividingBy: 360)) + 540).truncatingRemainder(dividingBy: 360) - 180)
         let k = max(0, 1 - df / step)
         return 1 + 0.28 * k
     }

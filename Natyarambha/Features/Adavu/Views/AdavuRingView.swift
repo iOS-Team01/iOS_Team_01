@@ -196,7 +196,7 @@ struct AdavuRingView: View {
                     }
                 }
 
-            DancerFigureView(adavu: index, pose: 0, lineWidth: 3, height: 46)
+            DancerFigureView(adavu: index, pose: 0, lineWidth: 3, height: 54)
         }
         .frame(width: 58, height: 58)
     }
@@ -242,4 +242,20 @@ struct AdavuRingView: View {
             }
         }
     }
+}
+
+#Preview {
+    let coordinator = AppCoordinator()
+    let viewModel = AdavuFlowViewModel(
+        adavus: DefaultAdavuRepository().adavusSync(),
+        navigator: coordinator,
+        progress: ProgressStore(),
+        toasts: ToastCenter(),
+        sheets: SheetCenter(),
+        haptics: HapticService()
+    )
+    AdavuRingView(viewModel: viewModel)
+        .environment(ToastCenter())
+        .environment(SheetCenter())
+        .preferredColorScheme(.dark)
 }
