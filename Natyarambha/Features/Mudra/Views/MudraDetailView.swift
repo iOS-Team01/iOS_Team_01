@@ -136,7 +136,7 @@ struct MudraDetailView: View {
                     .allowsHitTesting(false)
 
                     VStack(spacing: 10) {
-                        PrimaryButton("Practice now") {
+                        PrimaryButton(viewModel.isPracticeAvailable ? "Practice now" : "Practice coming soon") {
                             viewModel.openCamera()
                         }
                         SecondaryButton(

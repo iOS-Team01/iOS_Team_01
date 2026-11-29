@@ -250,7 +250,7 @@ struct MudraGlobeView: View {
                         .allowsHitTesting(false)
 
                     // Pill floating above (or below if near the search bar)
-                    Text(family.mudras[selectedIndex].name + (viewModel.isLearn ? "" : " · tap to practice"))
+                    Text(family.mudras[selectedIndex].name + (viewModel.isLearn ? "" : (viewModel.isPracticeAvailable ? " · tap to practice" : " · coming soon")))
                         .font(.system(size: 15, weight: .medium))
                         .foregroundStyle(.white)
                         .lineLimit(1)
@@ -633,7 +633,7 @@ struct MudraGlobeView: View {
                         .lineLimit(2)
                         .multilineTextAlignment(.leading)
 
-                    Text(isLearn ? "TAP TO OPEN" : "TAP TO PRACTICE")
+                    Text(isLearn ? "TAP TO OPEN" : (viewModel.isPracticeAvailable ? "TAP TO PRACTICE" : "PRACTICE COMING SOON"))
                         .font(.system(size: 11, weight: .semibold))
                         .tracking(1.4)
                         .foregroundStyle(palette.acc)

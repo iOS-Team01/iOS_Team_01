@@ -206,7 +206,22 @@ final class MudraFlowViewModel {
         navigator?.pushMudra(.viniyoga(index))
     }
 
+    /// `false` for mudras the detection models don't cover yet (Tripataka, Sandamsha, Dola, Utsanga).
+    var isPracticeAvailable: Bool {
+        isPracticeAvailable(at: selectedIndex)
+    }
+
+    private func isPracticeAvailable(at index: Int) -> Bool {
+        guard currentFamily.mudras.indices.contains(index) else { return false }
+        return MudraPracticeDetector.taxonomyID(forMudraNamed: currentFamily.mudras[index].name) != nil
+    }
+
     func openCamera() {
+        guard isPracticeAvailable else {
+            haptics.tap()
+            toasts.show("\(currentMudra.name) practice is coming soon")
+            return
+        }
         sheets.dismiss()
         cameraHoldSeconds = 0
         cameraAccuracy = 0
@@ -441,8 +456,11 @@ final class MudraFlowViewModel {
     }
 
     func practiceNextMudra() {
-        if selectedIndex < currentFamily.mudras.count - 1 {
-            selectMudra(selectedIndex + 1, animated: false)
+        // Skip mudras whose practice is still coming soon.
+        let nextIndex = currentFamily.mudras.indices
+            .first { $0 > selectedIndex && isPracticeAvailable(at: $0) }
+        if let nextIndex {
+            selectMudra(nextIndex, animated: false)
             retakePractice()
         } else {
             closeCamera()
