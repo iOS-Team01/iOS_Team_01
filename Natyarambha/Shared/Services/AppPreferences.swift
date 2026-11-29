@@ -59,6 +59,14 @@ final class AppPreferences {
 
     func reset() {
         defaults.removeObject(forKey: key)
+        isLoading = true
+        displayName = ""
+        weeklyGoal = 4
+        remindersOn = true
+        reminderMinutes = 18 * 60 + 30
+        hapticsOn = true
+        soundsOn = true
+        isLoading = false
     }
 
     private func save() {

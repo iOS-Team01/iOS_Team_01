@@ -41,21 +41,32 @@ struct TaalLandingView: View {
                     .padding(.top, 14)
 
                 GeometryReader { geo in
-                    let scale = min(1, geo.size.height / stageSize.height, geo.size.width / (stageSize.width + 42))
+                    let horizontalScale = (geo.size.width - 16) / stageSize.width
+                    let verticalScale = geo.size.height / stageSize.height
+                    let scale = max(0.5, min(1.12, min(horizontalScale, verticalScale)))
+                    let scaledHeight = stageSize.height * scale
+                    let yOffset = max(0, (geo.size.height - scaledHeight) * 0.25)
+
                     stage
-                        .frame(width: stageSize.width, height: stageSize.height, alignment: .topLeading)
                         .scaleEffect(scale, anchor: .top)
                         .frame(width: geo.size.width, height: geo.size.height, alignment: .top)
+                        .offset(y: yOffset)
                 }
                 .padding(.top, 6)
+                .ignoresSafeArea(edges: .bottom)
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .clipped()
     }
 
     // MARK: Stage
 
     private var stage: some View {
         ZStack(alignment: .topLeading) {
+            Color.clear
+                .frame(width: stageSize.width, height: stageSize.height)
+
             // Jati hangs from the beam with Nadai hung under it (drawn first so
             // the Jati bowl covers the top of Nadai's rope).
             SwingingHang(period: 7, delay: 0, hitDate: jatiHit) {
@@ -81,11 +92,19 @@ struct TaalLandingView: View {
             }
             .offset(x: 87)
         }
+        .frame(width: stageSize.width, height: stageSize.height, alignment: .topLeading)
         .mask(
-            LinearGradient(stops: [.init(color: .clear, location: 0), .init(color: .black, location: 34 / stageSize.height)],
-                           startPoint: .top, endPoint: .bottom)
-                .frame(width: stageSize.width + 200, height: stageSize.height + 300)
-                .frame(width: stageSize.width, height: stageSize.height, alignment: .top)
+            LinearGradient(
+                stops: [
+                    .init(color: .clear, location: 0),
+                    .init(color: .black, location: 34 / stageSize.height),
+                    .init(color: .black, location: 1)
+                ],
+                startPoint: .top,
+                endPoint: .bottom
+            )
+            .frame(width: stageSize.width + 200, height: stageSize.height + 300)
+            .frame(width: stageSize.width, height: stageSize.height, alignment: .top)
         )
     }
 

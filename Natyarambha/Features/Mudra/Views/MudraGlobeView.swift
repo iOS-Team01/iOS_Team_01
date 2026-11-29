@@ -21,24 +21,20 @@ struct MudraGlobeView: View {
 
         ZStack(alignment: .top) {
             palette.bg
-                .ignoresSafeArea()
-
-            // Glow behind the globe
-            VStack {
-                Spacer()
-                Circle()
-                    .fill(
-                        RadialGradient(
-                            colors: [palette.c1.opacity(0.45), .clear],
-                            center: .center,
-                            startRadius: 0,
-                            endRadius: 210
+                .overlay {
+                    Circle()
+                        .fill(
+                            RadialGradient(
+                                colors: [palette.c1.opacity(0.45), .clear],
+                                center: .center,
+                                startRadius: 0,
+                                endRadius: 210
+                            )
                         )
-                    )
-                    .frame(width: 420, height: 420)
-                Spacer()
-            }
-            .allowsHitTesting(false)
+                        .frame(width: 420, height: 420)
+                        .allowsHitTesting(false)
+                }
+                .ignoresSafeArea()
 
             VStack(spacing: 0) {
                 // Top Bar
@@ -97,6 +93,8 @@ struct MudraGlobeView: View {
                 .zIndex(5)
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .clipped()
     }
 
     // MARK: - Search Bar
@@ -207,8 +205,8 @@ struct MudraGlobeView: View {
 
     private func globeArea(family: MudraFamily, selectedIndex: Int) -> some View {
         GeometryReader { geo in
-            let globeCenter = CGPoint(x: geo.size.width / 2, y: geo.size.height / 2 + 8)
-            let sphereRadius: CGFloat = min(144, max(96, min(geo.size.width, geo.size.height) * 0.37))
+            let globeCenter = CGPoint(x: geo.size.width / 2, y: geo.size.height / 2 + 4)
+            let sphereRadius: CGFloat = min(138, max(88, min(geo.size.width * 0.36, geo.size.height * 0.42)))
             let currentM = viewModel.rotationMatrices[viewModel.familyIndex]
             let positions = viewModel.globePositions[viewModel.familyIndex]
             let projected = computeProjectedBells(
@@ -234,7 +232,13 @@ struct MudraGlobeView: View {
 
                 // Selected bell glowing ring & name pill
                 if let selected = projected.first(where: { $0.index == selectedIndex }), selected.z > -0.15 {
-                    let yPos = selected.y - selected.size * 0.12
+                    let ringY = selected.y
+                    let flipBelow = ringY - selected.size * 0.85 - 32 < 12
+                    let pillY = flipBelow
+                        ? min(geo.size.height - 20, ringY + selected.size * 0.72 + 16)
+                        : max(20, ringY - selected.size * 0.85 - 12)
+                    let clampedPillX = min(max(selected.x, 86), max(86, geo.size.width - 86))
+
                     // Ring
                     Circle()
                         .stroke(palette.acc, lineWidth: 1.5)
@@ -242,13 +246,14 @@ struct MudraGlobeView: View {
                         .overlay(Circle().stroke(palette.acc.opacity(0.3), lineWidth: 18).blur(radius: 8))
                         .frame(width: 80, height: 80)
                         .scaleEffect(selected.size * 1.3 / 80)
-                        .position(x: selected.x, y: yPos)
+                        .position(x: selected.x, y: ringY)
                         .allowsHitTesting(false)
 
-                    // Pill floating above
+                    // Pill floating above (or below if near the search bar)
                     Text(family.mudras[selectedIndex].name + (viewModel.isLearn ? "" : " · tap to practice"))
                         .font(.system(size: 15, weight: .medium))
                         .foregroundStyle(.white)
+                        .lineLimit(1)
                         .padding(.horizontal, 14)
                         .padding(.vertical, 7)
                         .background(
@@ -257,7 +262,7 @@ struct MudraGlobeView: View {
                                 .overlay(RoundedRectangle(cornerRadius: 18).stroke(palette.line, lineWidth: 1))
                         )
                         .fixedSize()
-                        .position(x: selected.x, y: max(28, yPos - selected.size * 0.78 - 8))
+                        .position(x: clampedPillX, y: pillY)
                         .allowsHitTesting(false)
                 }
             }
@@ -366,27 +371,49 @@ struct MudraGlobeView: View {
                     Path(ellipseIn: medalRect),
                     with: .color(palette.c1)
                 )
+
+                if let thumb = MudraAssets.thumbnail(for: mudra.name) {
+                    var thumbCtx = bellCtx
+                    thumbCtx.clip(to: Path(ellipseIn: medalRect.insetBy(dx: 1, dy: 1)))
+                    let thumbSize = r * 1.9
+                    let thumbRect = CGRect(
+                        x: cx - thumbSize * 0.5,
+                        y: cy - thumbSize * 0.5,
+                        width: thumbSize,
+                        height: thumbSize
+                    )
+                    thumbCtx.draw(Image(uiImage: thumb), in: thumbRect)
+                } else {
+                    // Hand glyph fallback for mudras without 3D thumbnails
+                    let glyphPath = family.isDoubleHand
+                        ? HandGeometry.pair(mudra.code)
+                        : HandGeometry.hand(mudra.code)
+                    let glyphScale = (r * 1.3) / 130.0
+                    var transformed = glyphPath.applying(CGAffineTransform(scaleX: glyphScale, y: glyphScale))
+                    let bounds = transformed.boundingRect
+                    transformed = transformed.applying(CGAffineTransform(
+                        translationX: cx - bounds.midX,
+                        y: cy - bounds.midY
+                    ))
+                    bellCtx.stroke(transformed, with: .color(palette.acc), lineWidth: 1.5)
+                }
+
                 bellCtx.stroke(
                     Path(ellipseIn: medalRect),
                     with: .color(palette.acc),
                     lineWidth: 1.5
                 )
 
-                // Hand glyph
-                let glyphPath = family.isDoubleHand
-                    ? HandGeometry.pair(mudra.code)
-                    : HandGeometry.hand(mudra.code)
-                let glyphScale = (r * 1.3) / 130.0
-                var transformed = glyphPath.applying(CGAffineTransform(scaleX: glyphScale, y: glyphScale))
-                let bounds = transformed.boundingRect
-                transformed = transformed.applying(CGAffineTransform(
-                    translationX: cx - bounds.midX,
-                    y: cy - bounds.midY
-                ))
-                bellCtx.stroke(transformed, with: .color(palette.acc), lineWidth: 1.5)
-
-                // Completion badge + checkmark
+                // Completion ring + badge + checkmark
                 if isLearned {
+                    let ringRect = CGRect(
+                        x: bell.x - w * 0.55,
+                        y: bell.y + h * 0.02 - h * 0.52,
+                        width: w * 1.1,
+                        height: h * 1.04
+                    )
+                    bellCtx.stroke(Path(ellipseIn: ringRect), with: .color(palette.acc), lineWidth: 2.0)
+
                     let badgeR = w * 0.17
                     let bx = cx + w * 0.28
                     let by = cy + h * 0.25

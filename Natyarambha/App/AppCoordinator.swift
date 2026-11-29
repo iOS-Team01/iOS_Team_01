@@ -201,6 +201,8 @@ struct FlowStack<Route: Hashable, Screen: View>: View {
             ForEach(Array(stack.enumerated()), id: \.element) { index, route in
                 let covered = index < stack.count - 1
                 screen(route)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .clipped()
                     .offset(x: covered ? -100 : 0)
                     .opacity(covered ? 0.5 : 1)
                     .animation(AppCoordinator.slide, value: covered)
@@ -208,5 +210,8 @@ struct FlowStack<Route: Hashable, Screen: View>: View {
                     .zIndex(Double(index))
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .clipped()
+        .allowsHitTesting(!stack.isEmpty)
     }
 }

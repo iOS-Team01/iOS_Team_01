@@ -14,39 +14,35 @@ struct MudraLandingView: View {
 
         ZStack(alignment: .top) {
             palette.bg
-                .ignoresSafeArea()
-
-            // Subtle background radial glows
-            VStack {
-                Spacer()
-                ZStack {
-                    Circle()
-                        .fill(
-                            RadialGradient(
-                                colors: [palette.c1.opacity(0.35), .clear],
-                                center: .center,
-                                startRadius: 0,
-                                endRadius: 230
+                .overlay {
+                    ZStack {
+                        Circle()
+                            .fill(
+                                RadialGradient(
+                                    colors: [palette.c1.opacity(0.35), .clear],
+                                    center: .center,
+                                    startRadius: 0,
+                                    endRadius: 230
+                                )
                             )
-                        )
-                        .frame(width: 460, height: 460)
-                        .offset(y: -95)
+                            .frame(width: 460, height: 460)
+                            .offset(y: -95)
 
-                    Circle()
-                        .fill(
-                            RadialGradient(
-                                colors: [palette.c1.opacity(0.35), .clear],
-                                center: .center,
-                                startRadius: 0,
-                                endRadius: 230
+                        Circle()
+                            .fill(
+                                RadialGradient(
+                                    colors: [palette.c1.opacity(0.35), .clear],
+                                    center: .center,
+                                    startRadius: 0,
+                                    endRadius: 230
+                                )
                             )
-                        )
-                        .frame(width: 460, height: 460)
-                        .offset(y: 95)
+                            .frame(width: 460, height: 460)
+                            .offset(y: 95)
+                    }
+                    .allowsHitTesting(false)
                 }
-                Spacer()
-            }
-            .allowsHitTesting(false)
+                .ignoresSafeArea()
 
             VStack(spacing: 0) {
                 // Top Bar
@@ -76,32 +72,28 @@ struct MudraLandingView: View {
                 .padding(.horizontal, 24)
                 .padding(.top, 14)
 
-                Spacer(minLength: 8)
-
-                // Split Semicircles Stage
+                // Split Semicircles Stage (380x380 design coordinate system, scaled to fit)
                 GeometryReader { geo in
-                    let semiWidth = min(380, max(260, geo.size.width - 22))
-                    let semiHeight = semiWidth * (178.0 / 380.0)
-                    let maxTotalHeight = max(280, geo.size.height - 16)
-                    let stageHeight = semiHeight * 2 + 22 + 22
-                    let fitScale = min(1.0, maxTotalHeight / stageHeight)
+                    let stageDimension: CGFloat = 380
+                    let availableW = max(240, geo.size.width - 22)
+                    let availableH = max(240, geo.size.height - 16)
+                    let fitScale = min(1.0, min(availableW / stageDimension, availableH / stageDimension))
 
-                    VStack(spacing: 11) {
-                        // Semicircle 1: Asamyukta (top)
-                        semicircleButton(isTop: true, width: semiWidth, height: semiHeight)
+                    VStack(spacing: 0) {
+                        semicircleButton(isTop: true)
 
-                        // Center seam ornament
-                        centerSeam(width: semiWidth)
+                        centerSeam(width: stageDimension)
+                            .frame(height: 24)
                             .zIndex(3)
 
-                        // Semicircle 2: Samyukta (bottom)
-                        semicircleButton(isTop: false, width: semiWidth, height: semiHeight)
+                        semicircleButton(isTop: false)
                     }
-                    .scaleEffect(fitScale)
-                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .frame(width: stageDimension, height: stageDimension)
+                    .scaleEffect(fitScale, anchor: .center)
+                    .frame(width: geo.size.width, height: geo.size.height, alignment: .center)
                 }
 
-                Spacer(minLength: 76)
+                Spacer(minLength: 74)
             }
 
             // Mode toggle dock
@@ -110,70 +102,67 @@ struct MudraLandingView: View {
             }
             .zIndex(6)
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .clipped()
     }
 
     // MARK: - Semicircle
 
-    private func semicircleButton(isTop: Bool, width: CGFloat, height: CGFloat) -> some View {
+    private func semicircleButton(isTop: Bool) -> some View {
         let index = isTop ? 0 : 1
         let family = viewModel.families[min(index, viewModel.families.count - 1)]
+        let width: CGFloat = 380
+        let height: CGFloat = 178
 
         return Button {
             viewModel.openFamily(index)
         } label: {
             ZStack {
-                // Background shape
-                RoundedRectangle(cornerRadius: width / 2)
-                    .fill(Color.clear)
-                    .overlay(
-                        OrbFill(
-                            center: UnitPoint(x: 0.5, y: isTop ? 0.15 : 0.85),
-                            end: 0.85,
-                            extent: .ellipse(1.0, 1.0),
-                            bronzeInPractice: true
-                        )
-                    )
-                    .clipShape(
-                        SemiCircleShape(isTop: isTop)
-                    )
-                    .overlay(
-                        SemiCircleShape(isTop: isTop)
-                            .stroke(palette.line, lineWidth: 1)
-                    )
+                // Inner radial / bronze disc (r=164 inside r=190 outer ring band)
+                OrbFill(
+                    center: UnitPoint(x: 0.5, y: isTop ? 0.11 : -1.02),
+                    end: 0.95,
+                    extent: .ellipse(1.0, 1.0),
+                    bronzeInPractice: true
+                )
+                .frame(width: width, height: height)
+                .overlay(alignment: isTop ? .bottom : .top) {
+                    Text("\(family.mudras.count)")
+                        .font(.system(size: 130, weight: .ultraLight))
+                        .foregroundStyle(Color.white.opacity(0.055))
+                        .offset(y: isTop ? 12 : -12)
+                        .allowsHitTesting(false)
+                }
+                .clipShape(InnerDiscClip(isTop: isTop, width: width, height: height, radius: 164, gap: 12))
+                .shadow(color: Color.black.opacity(0.55), radius: 22, y: 12)
 
-                // Big faint count number in background
-                Text("\(family.mudras.count)")
-                    .font(.system(size: 130 * (width / 380.0), weight: .ultraLight))
-                    .foregroundStyle(Color.white.opacity(0.06))
-                    .offset(y: isTop ? 10 : -10)
-                    .allowsHitTesting(false)
-
-                // Decorative arc & petals
+                // Outer solid arc, dotted arc, and 19 lotus petals sitting outside r=164
                 semiCircleOrnament(isTop: isTop, width: width, height: height)
 
-                // Content stack
+                // Content stack inside the filled disc
                 VStack(spacing: 2) {
                     HandGlyphView(
                         code: isTop ? "22200" : "21111",
                         pair: !isTop,
                         color: palette.acc,
                         lineWidth: 2.2,
-                        height: (isTop ? 62 : 58) * (width / 380.0)
+                        height: isTop ? 62 : 58
                     )
+                    .padding(.bottom, 2)
 
                     Text(family.key)
                         .cssFont(28, .light, tracking: -0.01)
                         .foregroundStyle(.white)
 
                     Text(family.caption.uppercased())
-                        .font(.system(size: 10, weight: .semibold))
+                        .font(.system(size: 11, weight: .semibold))
                         .tracking(1.6)
                         .foregroundStyle(palette.acc)
                 }
-                .offset(y: isTop ? -6 : 6)
+                .offset(y: isTop ? 12 : -14)
             }
             .frame(width: width, height: height)
-            .shadow(color: Color.black.opacity(0.45), radius: 18, y: 12)
+            .contentShape(OuterRingHitShape(isTop: isTop))
         }
         .buttonStyle(PressScaleStyle(scale: 0.975))
     }
@@ -181,20 +170,64 @@ struct MudraLandingView: View {
     private func semiCircleOrnament(isTop: Bool, width: CGFloat, height: CGFloat) -> some View {
         Canvas { ctx, size in
             let cx = size.width / 2
-            let cy = isTop ? size.height + 12 : -12
-            let r: CGFloat = 164 * (width / 380.0)
+            let gap: CGFloat = 12
+            let outerR: CGFloat = 190
+            let cy = isTop ? outerR : -gap
+            let rf: CGFloat = 164
+            let a0Deg = asin(gap / outerR) * 180.0 / .pi + 3.0
 
-            // Arc line
-            var p = Path()
-            let a1: Angle = isTop ? .degrees(180) : .degrees(0)
-            let a2: Angle = isTop ? .degrees(360) : .degrees(180)
-            p.addArc(center: CGPoint(x: cx, y: cy), radius: r, startAngle: a1, endAngle: a2, clockwise: !isTop)
-            ctx.stroke(p, with: .color(palette.acc.opacity(0.6)), lineWidth: 1.5)
+            func arcPath(radius r: CGFloat) -> Path {
+                let x = sqrt(max(0, r * r - gap * gap))
+                let y: CGFloat = isTop ? height : 0
+                var p = Path()
+                p.move(to: CGPoint(x: cx - x, y: y))
+                p.addArc(
+                    center: CGPoint(x: cx, y: cy),
+                    radius: r,
+                    startAngle: .degrees(isTop ? (180 + a0Deg) : (180 - a0Deg)),
+                    endAngle: .degrees(isTop ? (360 - a0Deg) : a0Deg),
+                    clockwise: !isTop
+                )
+                return p
+            }
 
-            // Dotted arc
-            var pDot = Path()
-            pDot.addArc(center: CGPoint(x: cx, y: cy), radius: r + 5, startAngle: a1, endAngle: a2, clockwise: !isTop)
-            ctx.stroke(pDot, with: .color(palette.acc.opacity(0.4)), style: StrokeStyle(lineWidth: 1.5, dash: [1, 7]))
+            // Solid rim right outside the filled disc
+            ctx.stroke(
+                arcPath(radius: rf - 0.8),
+                with: .color(palette.acc.opacity(0.8)),
+                style: StrokeStyle(lineWidth: 1.6, lineCap: .round)
+            )
+
+            // Dotted outer ring
+            ctx.stroke(
+                arcPath(radius: rf + 5.5),
+                with: .color(palette.acc.opacity(0.5)),
+                style: StrokeStyle(lineWidth: 2.4, lineCap: .round, dash: [0.1, 7.5])
+            )
+
+            // 19 lotus petals radiating around the outer ring
+            let petalCount = 19
+            var petalBase = Path()
+            petalBase.move(to: CGPoint(x: -7, y: 0))
+            petalBase.addQuadCurve(to: CGPoint(x: 0, y: -15), control: CGPoint(x: -7, y: -9))
+            petalBase.addQuadCurve(to: CGPoint(x: 7, y: 0), control: CGPoint(x: 7, y: -9))
+
+            for k in 0..<petalCount {
+                let baseDeg = isTop ? 180.0 : 0.0
+                let deg = baseDeg + a0Deg + Double(k) * (180.0 - 2.0 * a0Deg) / Double(petalCount - 1)
+                let rad = deg * .pi / 180.0
+                let px = cx + 174.0 * cos(rad)
+                let py = cy + 174.0 * sin(rad)
+                let rot = (deg + 90.0) * .pi / 180.0
+                let transform = CGAffineTransform(translationX: px, y: py).rotated(by: rot)
+                let transformed = petalBase.applying(transform)
+                ctx.fill(transformed, with: .color(palette.acc.opacity(0.14)))
+                ctx.stroke(
+                    transformed,
+                    with: .color(palette.acc.opacity(0.85)),
+                    style: StrokeStyle(lineWidth: 1.1, lineCap: .round)
+                )
+            }
         }
         .frame(width: width, height: height)
         .allowsHitTesting(false)
@@ -259,22 +292,32 @@ struct MudraLandingView: View {
     }
 }
 
-/// Semicircle clip shape
-private struct SemiCircleShape: Shape {
+/// Semicircle clip shape for the inner glowing disc (`r = 164`) inside the `380x178` half.
+private struct InnerDiscClip: Shape {
+    let isTop: Bool
+    let width: CGFloat
+    let height: CGFloat
+    let radius: CGFloat
+    let gap: CGFloat
+
+    func path(in rect: CGRect) -> Path {
+        let cx = width / 2
+        let cy = isTop ? height + gap : -gap
+        var p = Path()
+        p.addEllipse(in: CGRect(x: cx - radius, y: cy - radius, width: radius * 2, height: radius * 2))
+        return p.intersection(Path(CGRect(x: 0, y: 0, width: width, height: height)))
+    }
+}
+
+/// Outer semicircular hit area (`r = 190`).
+private struct OuterRingHitShape: Shape {
     let isTop: Bool
 
     func path(in rect: CGRect) -> Path {
-        var p = Path()
         let r = rect.width / 2
-        if isTop {
-            p.move(to: CGPoint(x: 0, y: rect.height))
-            p.addArc(center: CGPoint(x: rect.midX, y: rect.height), radius: r, startAngle: .degrees(180), endAngle: .degrees(0), clockwise: false)
-            p.closeSubpath()
-        } else {
-            p.move(to: CGPoint(x: 0, y: 0))
-            p.addArc(center: CGPoint(x: rect.midX, y: 0), radius: r, startAngle: .degrees(180), endAngle: .degrees(0), clockwise: true)
-            p.closeSubpath()
-        }
-        return p
+        let cy = isTop ? rect.height + 12 : -12
+        var p = Path()
+        p.addEllipse(in: CGRect(x: rect.midX - r, y: cy - r, width: r * 2, height: r * 2))
+        return p.intersection(Path(rect))
     }
 }

@@ -123,16 +123,18 @@ struct MudraDetailView: View {
             // Bottom bar
             VStack {
                 Spacer()
-                LinearGradient(
-                    stops: [
-                        .init(color: .clear, location: 0),
-                        .init(color: palette.bg, location: 0.45)
-                    ],
-                    startPoint: .top,
-                    endPoint: .bottom
-                )
-                .frame(height: 154)
-                .overlay(alignment: .bottom) {
+                ZStack(alignment: .bottom) {
+                    LinearGradient(
+                        stops: [
+                            .init(color: .clear, location: 0),
+                            .init(color: palette.bg, location: 0.45)
+                        ],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                    .frame(height: 154)
+                    .allowsHitTesting(false)
+
                     VStack(spacing: 10) {
                         PrimaryButton("Practice now") {
                             viewModel.openCamera()
@@ -149,6 +151,8 @@ struct MudraDetailView: View {
                 }
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .clipped()
         .task {
             while !Task.isCancelled {
                 try? await Task.sleep(for: .milliseconds(30))
@@ -201,8 +205,9 @@ struct MudraDetailView: View {
             .padding(14)
 
             // Centered 3D hand + shadow
+            let has3DModel = MudraAssets.has3DModel(for: mudra.name)
             VStack(spacing: 10) {
-                ZStack {
+                let placeholderHand = ZStack {
                     ForEach(0..<9, id: \.self) { k in
                         let depthOffset = CGFloat(k - 4) * 3.0
                         let opacity = k == 8 ? 1.0 : 0.2
@@ -223,6 +228,20 @@ struct MudraDetailView: View {
                 .rotation3DEffect(.degrees(viewModel.handYaw), axis: (x: 0, y: 1, z: 0))
                 .frame(height: 240)
 
+                if has3DModel {
+                    MudraHand3DView(
+                        mudraName: mudra.name,
+                        yaw: viewModel.handYaw,
+                        pitch: viewModel.handPitch
+                    ) {
+                        placeholderHand
+                    }
+                    .frame(maxWidth: .infinity)
+                    .frame(height: 250)
+                } else {
+                    placeholderHand
+                }
+
                 // Floor contact shadow ellipse
                 Ellipse()
                     .fill(
@@ -238,7 +257,7 @@ struct MudraDetailView: View {
             .padding(.bottom, 12)
 
             // Bottom hint
-            Text("Drag to rotate · 3D model placeholder")
+            Text(has3DModel ? "Drag to rotate" : "Drag to rotate · 3D model placeholder")
                 .font(.system(size: 13))
                 .foregroundStyle(palette.tx2)
                 .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .bottom)

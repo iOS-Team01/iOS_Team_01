@@ -135,39 +135,43 @@ struct ViniyogaDetailView: View {
             // Bottom bar
             VStack {
                 Spacer()
-                LinearGradient(
-                    stops: [
-                        .init(color: .clear, location: 0),
-                        .init(color: palette.bg, location: 0.55)
-                    ],
-                    startPoint: .top,
-                    endPoint: .bottom
-                )
-                .frame(height: 110)
-                .overlay(alignment: .bottom) {
-                    if isAllRead {
-                        PrimaryButton("Complete lesson") {
-                            viewModel.completeLesson()
-                        }
-                        .padding(.horizontal, 16)
-                        .padding(.bottom, 16)
-                    } else if isRead {
-                        PrimaryButton(height: 54, action: {
-                            viewModel.toggleCurrentViniyogaRead()
-                        }) {
-                            HStack(spacing: 8) {
-                                AppIcon(kind: .check, size: 20, color: palette.primaryText, lineWidth: 3)
-                                Text("Read")
+                ZStack(alignment: .bottom) {
+                    LinearGradient(
+                        stops: [
+                            .init(color: .clear, location: 0),
+                            .init(color: palette.bg, location: 0.55)
+                        ],
+                        startPoint: .top,
+                        endPoint: .bottom
+                    )
+                    .frame(height: 110)
+                    .allowsHitTesting(false)
+
+                    Group {
+                        if isAllRead {
+                            PrimaryButton("Complete lesson") {
+                                viewModel.completeLesson()
                             }
+                            .padding(.horizontal, 16)
+                            .padding(.bottom, 16)
+                        } else if isRead {
+                            PrimaryButton(height: 54, action: {
+                                viewModel.toggleCurrentViniyogaRead()
+                            }) {
+                                HStack(spacing: 8) {
+                                    AppIcon(kind: .check, size: 20, color: palette.primaryText, lineWidth: 3)
+                                    Text("Read")
+                                }
+                            }
+                            .padding(.horizontal, 16)
+                            .padding(.bottom, 16)
+                        } else {
+                            PrimaryButton("Mark as read") {
+                                viewModel.toggleCurrentViniyogaRead()
+                            }
+                            .padding(.horizontal, 16)
+                            .padding(.bottom, 16)
                         }
-                        .padding(.horizontal, 16)
-                        .padding(.bottom, 16)
-                    } else {
-                        PrimaryButton("Mark as read") {
-                            viewModel.toggleCurrentViniyogaRead()
-                        }
-                        .padding(.horizontal, 16)
-                        .padding(.bottom, 16)
                     }
                 }
             }
@@ -181,6 +185,8 @@ struct ViniyogaDetailView: View {
                 .zIndex(20)
             }
         }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .clipped()
         .task(id: isPlayingPreview) {
             guard isPlayingPreview else { return }
             while !Task.isCancelled && isPlayingPreview {
