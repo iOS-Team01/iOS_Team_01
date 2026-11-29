@@ -14,6 +14,9 @@ nonisolated final class MudraCameraSession: NSObject, @unchecked Sendable {
     typealias FrameHandler = @Sendable (CVPixelBuffer, Int) -> Void
 
     private let session = AVCaptureSession()
+
+    /// Exposed so the practice screen can show a live preview of the same session.
+    var captureSession: AVCaptureSession { session }
     private let sessionQueue = DispatchQueue(label: "natyarambha.mudra.camera.session", qos: .userInitiated)
     private let outputQueue = DispatchQueue(label: "natyarambha.mudra.camera.output", qos: .userInteractive)
     private let videoOutput = AVCaptureVideoDataOutput()

@@ -4,6 +4,7 @@
 //
 
 import SwiftUI
+import AVFoundation
 import QuartzCore
 import Observation
 
@@ -40,6 +41,15 @@ final class MudraFlowViewModel {
     private var isLiveDetection: Bool = false
     private var detectionTip: String?
     private var lastDetectionTime: Double?
+
+    // Live recognition state shown on the practice screen.
+    private(set) var cameraCaptureSession: AVCaptureSession?
+    private(set) var trackedHands: [TrackedHand] = []
+    private(set) var detectionFrameSize: CGSize = .zero
+    private(set) var detectionStatus: MudraDetectionUpdate.Status = .scanning
+    private(set) var detectedMudraID: String?
+    private(set) var leftHandComponent: HandComponentStatus?
+    private(set) var rightHandComponent: HandComponentStatus?
 
     private weak var navigator: MudraNavigating?
     private let progress: ProgressStore
@@ -247,6 +257,7 @@ final class MudraFlowViewModel {
 
     func closeCamera() {
         stopCameraSimulation()
+        cameraCaptureSession = nil
         navigator?.dismissCover()
     }
 
@@ -392,6 +403,7 @@ final class MudraFlowViewModel {
         isLiveDetection = true
         detectionTip = nil
         lastDetectionTime = nil
+        cameraCaptureSession = detector.captureSession
 
         detector.start(
             targetID: targetID,
@@ -408,6 +420,11 @@ final class MudraFlowViewModel {
         isLiveDetection = false
         detectionTip = nil
         lastDetectionTime = nil
+        trackedHands = []
+        detectionStatus = .scanning
+        detectedMudraID = nil
+        leftHandComponent = nil
+        rightHandComponent = nil
         detector?.stop()
     }
 
@@ -420,6 +437,12 @@ final class MudraFlowViewModel {
 
         cameraAccuracy = update.accuracy
         detectionTip = update.tip
+        trackedHands = update.hands
+        detectionFrameSize = update.frameSize
+        detectionStatus = update.status
+        detectedMudraID = update.detectedMudraID
+        leftHandComponent = update.leftComponent
+        rightHandComponent = update.rightComponent
 
         // The mudra counts once it has stayed matched for a full second.
         if update.isMatch {
@@ -435,6 +458,7 @@ final class MudraFlowViewModel {
     private func handleCameraUnavailable() {
         guard isLiveDetection else { return }
         stopLiveDetection()
+        cameraCaptureSession = nil
         hasCameraPermission = false
         navigator?.dismissCover()
         toasts.show("Camera is off. Turn it on in Settings to practice.")

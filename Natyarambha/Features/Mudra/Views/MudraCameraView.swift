@@ -19,36 +19,43 @@ struct MudraCameraView: View {
         let isSuccess = viewModel.isCameraPracticeSuccess
 
         ZStack {
-            // Viewfinder background
-            CSSRadialGradient(
-                stops: [
-                    .init(color: palette.viewfinderInner, location: 0),
-                    .init(color: palette.viewfinderOuter, location: 0.75)
-                ],
-                center: UnitPoint(x: 0.5, y: 0.42),
-                extent: .closestSide
-            )
+            // Live camera feed (falls back to the viewfinder gradient until the camera is running)
+            Group {
+                if let session = viewModel.cameraCaptureSession {
+                    MudraCameraPreview(session: session)
+                } else {
+                    CSSRadialGradient(
+                        stops: [
+                            .init(color: palette.viewfinderInner, location: 0),
+                            .init(color: palette.viewfinderOuter, location: 0.75)
+                        ],
+                        center: UnitPoint(x: 0.5, y: 0.42),
+                        extent: .closestSide
+                    )
+                }
+            }
             .ignoresSafeArea()
             .brightness(isSuccess ? -0.2 : 0)
 
-            // Hand guide dashed silhouette & landmark wireframe centered cleanly
-            ZStack {
-                HandGlyphView(
-                    code: mudra.code,
-                    pair: isDoubleHand,
-                    color: Color.white.opacity(pulseGuide ? 0.22 : 0.6),
-                    lineWidth: 2.0,
-                    height: isDoubleHand ? 230 : 200
-                )
-                .animation(.easeInOut(duration: 0.8).repeatForever(autoreverses: true), value: pulseGuide)
-
-                landmarkWireframe(code: mudra.code, isDoubleHand: isDoubleHand, accuracy: accuracy)
-                    .opacity(accuracy > 5 ? 1.0 : 0.0)
-                    .animation(.easeInOut(duration: 0.25), value: accuracy > 5)
-            }
+            // Hand guide silhouette, shown until MediaPipe finds a hand
+            HandGlyphView(
+                code: mudra.code,
+                pair: isDoubleHand,
+                color: Color.white.opacity(pulseGuide ? 0.22 : 0.6),
+                lineWidth: 2.0,
+                height: isDoubleHand ? 230 : 200
+            )
+            .animation(.easeInOut(duration: 0.8).repeatForever(autoreverses: true), value: pulseGuide)
             .offset(y: -24)
+            .opacity(viewModel.trackedHands.isEmpty ? 1 : 0)
+            .animation(.easeInOut(duration: 0.25), value: viewModel.trackedHands.isEmpty)
             .onAppear { pulseGuide = true }
             .onDisappear { pulseGuide = false }
+            .allowsHitTesting(false)
+
+            // Live MediaPipe hand skeleton
+            MudraSkeletonOverlay(hands: viewModel.trackedHands, frameSize: viewModel.detectionFrameSize)
+                .ignoresSafeArea()
 
             // Safe-area HUD chrome
             VStack(spacing: 0) {
@@ -91,21 +98,9 @@ struct MudraCameraView: View {
                         isPrivacyVisible = false
                     }
 
-                // Demo accuracy slider
-                VStack(spacing: 4) {
-                    Text("DEMO ACCURACY · STANDS IN FOR THE ML MODEL")
-                        .font(.system(size: 11, weight: .semibold))
-                        .tracking(1.1)
-                        .foregroundStyle(palette.tx2)
-                        .multilineTextAlignment(.center)
-                    Slider(value: $viewModel.cameraAccuracy, in: 0...100)
-                        .tint(palette.acc)
-                }
-                .padding(.horizontal, 14)
-                .padding(.vertical, 8)
-                .frame(maxWidth: 260)
-                .background(GlassBackground(shape: RoundedRectangle(cornerRadius: 16)))
-                .padding(.top, 10)
+                // Live recognition status
+                recognitionStatus(isDoubleHand: isDoubleHand)
+                    .padding(.top, 10)
 
                 Spacer()
 
@@ -246,17 +241,79 @@ struct MudraCameraView: View {
         .allowsHitTesting(false)
     }
 
-    // MARK: - Landmark Wireframe
+    // MARK: - Recognition Status
 
-    private func landmarkWireframe(code: String, isDoubleHand: Bool, accuracy: Double) -> some View {
-        let color = accuracy < 70 ? Color(hex: 0xFFB340) : palette.acc
-        return HandGlyphView(
-            code: code,
-            pair: isDoubleHand,
-            color: color,
-            lineWidth: 2.4,
-            height: isDoubleHand ? 230 : 200
-        )
+    private func recognitionStatus(isDoubleHand: Bool) -> some View {
+        let status = viewModel.detectionStatus
+        return VStack(spacing: 8) {
+            HStack(spacing: 8) {
+                Circle()
+                    .fill(statusColor(status))
+                    .frame(width: 8, height: 8)
+                Text(statusTitle(status))
+                    .font(.system(size: 12, weight: .semibold))
+                    .tracking(1.1)
+                    .foregroundStyle(.white)
+                if let seen = viewModel.detectedMudraID, status != .scanning, status != .needSecondHand {
+                    Text("· Seen: \(MudraTaxonomy.displayName(for: seen))")
+                        .font(.system(size: 12, weight: .medium))
+                        .foregroundStyle(palette.tx2)
+                        .lineLimit(1)
+                }
+            }
+            .padding(.horizontal, 14)
+            .frame(height: 32)
+            .background(GlassBackground(shape: Capsule()))
+            .animation(.easeInOut(duration: 0.2), value: status)
+
+            // Per-hand checks for double-hand mudras
+            if isDoubleHand,
+               let left = viewModel.leftHandComponent,
+               let right = viewModel.rightHandComponent {
+                HStack(spacing: 8) {
+                    componentPill(side: "L", component: left)
+                    componentPill(side: "R", component: right)
+                }
+            }
+        }
+        .allowsHitTesting(false)
+    }
+
+    private func componentPill(side: String, component: HandComponentStatus) -> some View {
+        HStack(spacing: 6) {
+            Image(systemName: component.isMatched ? "checkmark.circle.fill" : "xmark.circle.fill")
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(component.isMatched ? palette.acc : Color(hex: 0xFFB340))
+            Text("\(side): \(MudraTaxonomy.displayName(for: component.expectedMudraID))")
+                .font(.system(size: 12, weight: .semibold))
+                .foregroundStyle(.white)
+            Text("seen \(MudraTaxonomy.displayName(for: component.detectedMudraID))")
+                .font(.system(size: 11))
+                .foregroundStyle(palette.tx2)
+        }
+        .lineLimit(1)
+        .padding(.horizontal, 12)
+        .frame(height: 28)
+        .background(GlassBackground(shape: Capsule()))
+    }
+
+    private func statusTitle(_ status: MudraDetectionUpdate.Status) -> String {
+        switch status {
+        case .scanning: return "SCANNING"
+        case .needSecondHand: return "NEED 2 HANDS"
+        case .closeAttempt: return "CLOSE ATTEMPT"
+        case .adjustPose: return "ADJUST POSE"
+        case .match: return "MATCH"
+        }
+    }
+
+    private func statusColor(_ status: MudraDetectionUpdate.Status) -> Color {
+        switch status {
+        case .scanning: return Color.white.opacity(0.45)
+        case .needSecondHand, .closeAttempt: return Color(hex: 0xFFB340)
+        case .adjustPose: return Color(hex: 0xFF5252)
+        case .match: return palette.acc
+        }
     }
 
     // MARK: - Success Modal
