@@ -28,7 +28,10 @@ final class MudraFlowViewModel {
     // Viniyoga reading & celebration
     var isBurstVisible: Bool = false
 
-    // Camera Practice Simulation
+    static let requiredPracticeAccuracy: Double = 90.0
+    static let requiredHoldSeconds: Double = 5.0
+
+    // Camera Practice State
     var cameraAccuracy: Double = 0
     var cameraHoldSeconds: Double = 0
     var isCameraPracticeSuccess: Bool = false
@@ -36,11 +39,16 @@ final class MudraFlowViewModel {
     var hasCameraPermission: Bool = false
     private var cameraTask: Task<Void, Never>?
 
-    // Live detection (MediaPipe landmarks + Core ML). Mudras the models don't cover use the simulation above.
+    // Live detection (MediaPipe landmarks + Core ML). Mudras the models don't cover use the simulation fallback.
     private var detector: MudraPracticeDetector?
     private var isLiveDetection: Bool = false
+    private var activeTargetID: String?
     private var detectionTip: String?
-    private var lastDetectionTime: Double?
+    private var matchStartTime: Double?
+
+    var cameraHoldProgress: Double {
+        min(1.0, max(0.0, cameraHoldSeconds / Self.requiredHoldSeconds))
+    }
 
     // Live recognition state shown on the practice screen.
     private(set) var cameraCaptureSession: AVCaptureSession?
@@ -233,9 +241,10 @@ final class MudraFlowViewModel {
             return
         }
         sheets.dismiss()
-        cameraHoldSeconds = 0
-        cameraAccuracy = 0
-        isCameraPracticeSuccess = false
+        resetCameraPracticeState()
+        if AVCaptureDevice.authorizationStatus(for: .video) == .authorized {
+            hasCameraPermission = true
+        }
         isCameraPermissionVisible = !hasCameraPermission
         navigator?.presentMudraCamera()
         if hasCameraPermission {
@@ -257,8 +266,13 @@ final class MudraFlowViewModel {
 
     func closeCamera() {
         stopCameraSimulation()
+        resetCameraPracticeState()
         cameraCaptureSession = nil
         navigator?.dismissCover()
+    }
+
+    func setCameraCaptureRotationAngle(_ angle: CGFloat) {
+        detector?.setCaptureRotationAngle(angle)
     }
 
     // MARK: - Viniyoga Actions
@@ -289,6 +303,10 @@ final class MudraFlowViewModel {
     }
 
     // MARK: - Sheets
+
+    func showInfo() {
+        sheets.present("About mudras") { MudraInfoSheet() }
+    }
 
     func showMudraList() {
         let completed = Set(currentFamily.mudras.indices.filter {
@@ -347,8 +365,12 @@ final class MudraFlowViewModel {
     // MARK: - Camera Practice
 
     var cameraCoachingText: String {
+        if cameraAccuracy >= Self.requiredPracticeAccuracy {
+            let remaining = max(0, Self.requiredHoldSeconds - cameraHoldSeconds)
+            return String(format: "Hold steady… %.1f s left", remaining)
+        }
         if isLiveDetection, let tip = detectionTip {
-            return cameraAccuracy >= 90 ? "Hold it…" : tip
+            return tip
         }
         if cameraAccuracy < 5 {
             return "Show your hand to the camera"
@@ -356,15 +378,14 @@ final class MudraFlowViewModel {
             return "Straighten your fingers"
         } else if cameraAccuracy < 80 {
             return "Bend your index finger a little"
-        } else if cameraAccuracy < 90 {
-            return "Almost there. Hold still"
         } else {
-            return "Hold it…"
+            return "Almost there. Hold still"
         }
     }
 
     func startCameraSimulation() {
         stopCameraSimulation()
+        resetCameraPracticeState()
         if let targetID = MudraPracticeDetector.taxonomyID(forMudraNamed: currentMudra.name) {
             startLiveDetection(targetID: targetID)
             return
@@ -379,8 +400,8 @@ final class MudraFlowViewModel {
                         self.cameraAccuracy += Double.random(in: 1.2...2.6)
                     } else {
                         self.cameraAccuracy = 96
-                        self.cameraHoldSeconds += 0.1
-                        if self.cameraHoldSeconds >= 1.0 {
+                        self.cameraHoldSeconds = min(Self.requiredHoldSeconds, self.cameraHoldSeconds + 0.1)
+                        if self.cameraHoldSeconds >= Self.requiredHoldSeconds {
                             self.triggerPracticeSuccess()
                         }
                     }
@@ -401,25 +422,31 @@ final class MudraFlowViewModel {
         let detector = self.detector ?? MudraPracticeDetector()
         self.detector = detector
         isLiveDetection = true
+        activeTargetID = targetID
         detectionTip = nil
-        lastDetectionTime = nil
+        matchStartTime = nil
         cameraCaptureSession = detector.captureSession
 
         detector.start(
             targetID: targetID,
             onUpdate: { [weak self] update in
-                Task { @MainActor in self?.applyDetection(update) }
+                Task { @MainActor [weak self] in
+                    self?.applyDetection(update)
+                }
             },
             onUnavailable: { [weak self] in
-                Task { @MainActor in self?.handleCameraUnavailable() }
+                Task { @MainActor [weak self] in
+                    self?.handleCameraUnavailable()
+                }
             }
         )
     }
 
     private func stopLiveDetection() {
         isLiveDetection = false
+        activeTargetID = nil
         detectionTip = nil
-        lastDetectionTime = nil
+        matchStartTime = nil
         trackedHands = []
         detectionStatus = .scanning
         detectedMudraID = nil
@@ -428,12 +455,23 @@ final class MudraFlowViewModel {
         detector?.stop()
     }
 
+    private func resetCameraPracticeState() {
+        cameraAccuracy = 0
+        cameraHoldSeconds = 0
+        matchStartTime = nil
+        isCameraPracticeSuccess = false
+        detectionTip = nil
+        trackedHands = []
+        detectionStatus = .scanning
+        detectedMudraID = nil
+        leftHandComponent = nil
+        rightHandComponent = nil
+    }
+
     private func applyDetection(_ update: MudraDetectionUpdate) {
-        guard isLiveDetection, !isCameraPracticeSuccess else { return }
+        guard isLiveDetection, !isCameraPracticeSuccess, update.targetID == activeTargetID else { return }
 
         let now = CACurrentMediaTime()
-        let elapsed = lastDetectionTime.map { min(now - $0, 0.25) } ?? 0
-        lastDetectionTime = now
 
         cameraAccuracy = update.accuracy
         detectionTip = update.tip
@@ -444,13 +482,20 @@ final class MudraFlowViewModel {
         leftHandComponent = update.leftComponent
         rightHandComponent = update.rightComponent
 
-        // The mudra counts once it has stayed matched for a full second.
-        if update.isMatch {
-            cameraHoldSeconds += elapsed
-            if cameraHoldSeconds >= 1.0 {
-                triggerPracticeSuccess()
+        // Require >= 90% accuracy held continuously for 5.0 seconds.
+        if update.isMatch && update.accuracy >= Self.requiredPracticeAccuracy {
+            if let start = matchStartTime {
+                let held = now - start
+                cameraHoldSeconds = min(Self.requiredHoldSeconds, held)
+                if held >= Self.requiredHoldSeconds {
+                    triggerPracticeSuccess()
+                }
+            } else {
+                matchStartTime = now
+                cameraHoldSeconds = 0
             }
         } else {
+            matchStartTime = nil
             cameraHoldSeconds = 0
         }
     }
@@ -458,6 +503,7 @@ final class MudraFlowViewModel {
     private func handleCameraUnavailable() {
         guard isLiveDetection else { return }
         stopLiveDetection()
+        resetCameraPracticeState()
         cameraCaptureSession = nil
         hasCameraPermission = false
         navigator?.dismissCover()
@@ -465,7 +511,10 @@ final class MudraFlowViewModel {
     }
 
     private func triggerPracticeSuccess() {
+        let finalAccuracy = max(cameraAccuracy, Self.requiredPracticeAccuracy)
         stopLiveDetection()
+        cameraAccuracy = finalAccuracy
+        cameraHoldSeconds = Self.requiredHoldSeconds
         isCameraPracticeSuccess = true
         sound.chime()
         haptics.success()
@@ -473,21 +522,50 @@ final class MudraFlowViewModel {
     }
 
     func retakePractice() {
-        cameraAccuracy = 0
-        cameraHoldSeconds = 0
-        isCameraPracticeSuccess = false
+        resetCameraPracticeState()
         startCameraSimulation()
     }
 
+    func skipPractice() {
+        haptics.tap()
+        let skippedName = currentMudra.name
+        if let nextIndex = nextAvailablePracticeIndex(after: selectedIndex, wrapping: true) {
+            selectMudra(nextIndex, animated: false)
+            switchPracticeTarget()
+            toasts.show("Skipped \(skippedName)")
+        } else {
+            closeCamera()
+            toasts.show("Skipped \(skippedName)")
+        }
+    }
+
     func practiceNextMudra() {
-        // Skip mudras whose practice is still coming soon.
-        let nextIndex = currentFamily.mudras.indices
-            .first { $0 > selectedIndex && isPracticeAvailable(at: $0) }
-        if let nextIndex {
+        if let nextIndex = nextAvailablePracticeIndex(after: selectedIndex) {
             selectMudra(nextIndex, animated: false)
             retakePractice()
         } else {
             closeCamera()
+        }
+    }
+
+    private func nextAvailablePracticeIndex(after index: Int, wrapping: Bool = false) -> Int? {
+        // Skip mudras whose practice is still coming soon.
+        if let forward = currentFamily.mudras.indices.first(where: { $0 > index && isPracticeAvailable(at: $0) }) {
+            return forward
+        }
+        guard wrapping else { return nil }
+        return currentFamily.mudras.indices.first { $0 < index && isPracticeAvailable(at: $0) }
+    }
+
+    private func switchPracticeTarget() {
+        resetCameraPracticeState()
+        if isLiveDetection,
+           let detector,
+           let targetID = MudraPracticeDetector.taxonomyID(forMudraNamed: currentMudra.name) {
+            activeTargetID = targetID
+            detector.setTarget(targetID)
+        } else {
+            startCameraSimulation()
         }
     }
 
@@ -610,8 +688,3 @@ final class MudraFlowViewModel {
     }
 }
 
-private extension Collection {
-    subscript(safe index: Index) -> Element? {
-        indices.contains(index) ? self[index] : nil
-    }
-}

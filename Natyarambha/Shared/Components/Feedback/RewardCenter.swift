@@ -140,6 +140,7 @@ struct RewardOverlay: View {
                         .padding(.bottom, 34)
                 }
             }
+            .allowsHitTesting(rewards.banner != nil)
         }
     }
 }

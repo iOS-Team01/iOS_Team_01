@@ -18,4 +18,11 @@ nonisolated struct Adavu: Codable, Hashable, Identifiable, Sendable {
 nonisolated struct AdavuVariation: Codable, Hashable, Sendable {
     let name: String
     let description: String
+    /// Name of the bundled demonstration clip (a data asset), if there is one.
+    var video: String?
+    /// Data-asset names of the GIFs for each step card, in step order.
+    var steps: [String]?
+    /// Data-asset name of the music played while recording practice; it is
+    /// also mixed into the saved video.
+    var practiceAudio: String?
 }

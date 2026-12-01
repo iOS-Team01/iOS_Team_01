@@ -30,8 +30,6 @@ struct HomeView: View {
                 ZStack(alignment: .topLeading) {
                     glow
                     backgroundArcs
-                    bigNumber
-
                     RopeView(position: viewModel.position, rope: viewModel.rope)
                         .frame(width: 402, height: 874)
 
@@ -101,17 +99,6 @@ struct HomeView: View {
         .allowsHitTesting(false)
     }
 
-    private var bigNumber: some View {
-        Text(String(format: "%02d", viewModel.displayedSection + 1))
-            .cssFont(205, .thin, tracking: -0.04)
-            .foregroundStyle(Color.white.opacity(0.055))
-            .fixedSize()
-            // CSS line-height: 1 trims ~20pt of the font's natural line box.
-            .offset(x: 24, y: 270 - 205 * 0.0965)
-            .opacity(viewModel.isTitleVisible ? 1 : 0)
-            .allowsHitTesting(false)
-    }
-
     // MARK: Title
 
     private var titleBlock: some View {
@@ -129,17 +116,6 @@ struct HomeView: View {
             }
             .opacity(viewModel.isTitleVisible ? 1 : 0)
             .offset(y: viewModel.isTitleVisible ? 0 : 6)
-
-            HStack(spacing: 8) {
-                ForEach(viewModel.sections.indices, id: \.self) { i in
-                    let on = i == viewModel.displayedSection
-                    RoundedRectangle(cornerRadius: 2)
-                        .fill(on ? Color(hex: 0xE8BD7E) : Color.white.opacity(0.26))
-                        .frame(width: on ? 34 : 26, height: 4)
-                        .animation(.easeInOut(duration: 0.3), value: viewModel.displayedSection)
-                }
-            }
-            .padding(.top, 16)
         }
         .frame(width: 288, alignment: .leading)
         .offset(x: 24, y: 132)
@@ -200,7 +176,7 @@ struct HomeView: View {
     private var startButton: some View {
         let f = viewModel.focusLayout
         let show = viewModel.isSettled && viewModel.glowOpacity > 0.98
-        let right = f.anchor.x - f.width / 2 - 24
+        let right = f.anchor.x - f.width / 2 - 20
         let left = max(14, right - startWidth)
         return Button {
             viewModel.openFocused()
@@ -223,7 +199,7 @@ struct HomeView: View {
         }
         .buttonStyle(PressScaleStyle())
         .accessibilityLabel("Start \(viewModel.sections[viewModel.focusIndex.clamped(to: 0...3)].title)")
-        .position(x: left + startWidth / 2, y: f.anchor.y + f.height * 0.62)
+        .position(x: left + startWidth / 2, y: f.anchor.y + f.height * 0.52)
         .opacity(show ? 1 : 0)
         .animation(show ? .easeOut(duration: 0.15) : nil, value: show)
         .allowsHitTesting(show)
@@ -264,3 +240,5 @@ extension Comparable {
         min(max(self, range.lowerBound), range.upperBound)
     }
 }
+
+

@@ -51,6 +51,9 @@ struct MudraLandingView: View {
                         viewModel.back()
                     }
                     Spacer()
+                    GlassIconButton(icon: .info, accessibilityLabel: "About mudras") {
+                        viewModel.showInfo()
+                    }
                 }
                 .padding(.horizontal, 16)
                 .padding(.top, 8)

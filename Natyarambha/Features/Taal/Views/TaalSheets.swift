@@ -38,34 +38,15 @@ struct TaalInfoSheet: View {
     }
 }
 
-/// Placeholder demonstration video for a Taal screen.
+/// Demonstration video for a Taal screen (`.vb`).
 struct TaalVideoSheet: View {
-    @Environment(\.palette) private var palette
-    @Environment(\.openURL) private var openURL
+    var title = "Video"
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
-            Button {
-                if let url = URL(string: "https://youtu.be/hrXxqPRtPYk") { openURL(url) }
-            } label: {
-                ZStack {
-                    RoundedRectangle(cornerRadius: 16)
-                        .fill(LinearGradient(colors: [.black, palette.c2], startPoint: .topLeading, endPoint: .bottomTrailing))
-                        .aspectRatio(16 / 9, contentMode: .fit)
-                    Circle()
-                        .fill(Color.white.opacity(0.18))
-                        .frame(width: 60, height: 60)
-                        .overlay(AppIcon(kind: .playTriangle, size: 28, color: .white))
-                }
-            }
-            .buttonStyle(.plain)
-            .accessibilityLabel("Play video")
-
-            Text("A demonstration with the hand counts and rhythm. [Open in YouTube](https://youtu.be/hrXxqPRtPYk)")
-                .font(.system(size: 17))
-                .foregroundStyle(palette.tx2)
-                .tint(palette.acc)
-        }
+        VideoSheetPlayer(
+            caption: "A demonstration with the hand counts and rhythm.",
+            accessibilityTitle: title
+        )
         .padding(.top, 4)
     }
 }

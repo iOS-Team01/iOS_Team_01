@@ -115,8 +115,12 @@ nonisolated final class ToneSynth: @unchecked Sendable {
             return noErr
         }
         engine.attach(node)
-        engine.connect(node, to: engine.mainMixerNode, format: format)
-        source = node
+        do {
+            try engine.connectNode(node, to: engine.mainMixerNode, format: format)
+            source = node
+        } catch {
+            return
+        }
     }
 
     func play(frequency: Double, delay: Double, peak: Double, attack: Double, decay: Double, stop: Double) {

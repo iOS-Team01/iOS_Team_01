@@ -25,6 +25,22 @@ nonisolated final class MudraCameraSession: NSObject, @unchecked Sendable {
 
     private let handlerLock = NSLock()
     private var frameHandler: FrameHandler?
+    private var captureAngle: CGFloat?
+
+    /// Updates the rotation angle applied to video frames sent to the detector.
+    func setCaptureRotationAngle(_ angle: CGFloat) {
+        handlerLock.lock()
+        captureAngle = angle
+        handlerLock.unlock()
+
+        sessionQueue.async { [weak self] in
+            guard let self,
+                  let connection = self.videoOutput.connection(with: .video),
+                  connection.isVideoRotationAngleSupported(angle),
+                  connection.videoRotationAngle != angle else { return }
+            connection.videoRotationAngle = angle
+        }
+    }
 
     /// Starts the session, asking for camera permission if needed.
     /// `completion` is called once with `false` when access is denied or no camera is available.
@@ -101,9 +117,14 @@ nonisolated final class MudraCameraSession: NSObject, @unchecked Sendable {
         session.addOutput(videoOutput)
 
         if let connection = videoOutput.connection(with: .video) {
-            // Portrait-upright frames; mirror the front camera so it behaves like a selfie view.
-            if connection.isVideoRotationAngleSupported(90) {
-                connection.videoRotationAngle = 90
+            handlerLock.lock()
+            let storedAngle = captureAngle
+            handlerLock.unlock()
+            let initialAngle = storedAngle
+                ?? AVCaptureDevice.RotationCoordinator(device: device, previewLayer: nil)
+                    .videoRotationAngleForHorizonLevelCapture
+            if connection.isVideoRotationAngleSupported(initialAngle) {
+                connection.videoRotationAngle = initialAngle
             }
             if connection.isVideoMirroringSupported {
                 connection.automaticallyAdjustsVideoMirroring = false

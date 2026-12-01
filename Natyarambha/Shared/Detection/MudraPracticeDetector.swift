@@ -19,6 +19,8 @@ nonisolated struct MudraDetectionUpdate: Sendable {
         case match
     }
 
+    /// Taxonomy ID of the target mudra that produced this update.
+    let targetID: String
     /// 0...100. Reaches 90+ once the model considers the target mudra matched.
     let accuracy: Double
     let isMatch: Bool
@@ -37,8 +39,9 @@ nonisolated struct MudraDetectionUpdate: Sendable {
 
     var handCount: Int { hands.count }
 
-    static func scanning(frameSize: CGSize) -> MudraDetectionUpdate {
+    static func scanning(frameSize: CGSize, targetID: String = "") -> MudraDetectionUpdate {
         MudraDetectionUpdate(
+            targetID: targetID,
             accuracy: 0, isMatch: false, status: .scanning, hands: [], frameSize: frameSize,
             tip: nil, detectedMudraID: nil, leftComponent: nil, rightComponent: nil
         )
@@ -57,6 +60,11 @@ nonisolated final class MudraPracticeDetector: @unchecked Sendable {
 
     /// Session backing the live preview on the practice screen.
     var captureSession: AVCaptureSession { camera.captureSession }
+
+    /// Keeps analysed frames upright relative to gravity as device orientation changes.
+    func setCaptureRotationAngle(_ angle: CGFloat) {
+        camera.setCaptureRotationAngle(angle)
+    }
 
     // MARK: - Mudra name mapping
 
@@ -142,13 +150,13 @@ nonisolated final class MudraPracticeDetector: @unchecked Sendable {
         // Models are loaded on the first frame so starting practice never blocks the main thread.
         let (landmarks, engine) = loadedPipeline()
         guard landmarks.isReady, engine.isReady else {
-            handler(.scanning(frameSize: frameSize))
+            handler(.scanning(frameSize: frameSize, targetID: target))
             return
         }
 
         let hands = landmarks.detectHands(in: pixelBuffer, timestampMs: timestampMs, isSamyuktaTarget: samyukta)
         let result = engine.verify(hands: hands, targetMudraID: target)
-        handler(Self.makeUpdate(from: result, hands: hands, frameSize: frameSize, isSamyukta: samyukta))
+        handler(Self.makeUpdate(from: result, targetID: target, hands: hands, frameSize: frameSize, isSamyukta: samyukta))
     }
 
     private func loadedPipeline() -> (landmarks: HandLandmarkService, engine: MudraEngine) {
@@ -162,11 +170,12 @@ nonisolated final class MudraPracticeDetector: @unchecked Sendable {
 
     private static func makeUpdate(
         from result: MudraVerificationResult,
+        targetID: String,
         hands: [TrackedHand],
         frameSize: CGSize,
         isSamyukta: Bool
     ) -> MudraDetectionUpdate {
-        guard !hands.isEmpty else { return .scanning(frameSize: frameSize) }
+        guard !hands.isEmpty else { return .scanning(frameSize: frameSize, targetID: targetID) }
 
         let threshold = isSamyukta ? MudraEngine.samyuktaMatchThreshold : MudraEngine.asamyuktaMatchThreshold
         let score = max(0, min(1, result.targetScore))
@@ -191,6 +200,7 @@ nonisolated final class MudraPracticeDetector: @unchecked Sendable {
         }
 
         return MudraDetectionUpdate(
+            targetID: targetID,
             accuracy: max(0, min(100, accuracy)),
             isMatch: isMatch,
             status: status,

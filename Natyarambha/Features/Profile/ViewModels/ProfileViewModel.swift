@@ -20,24 +20,24 @@ final class ProfileViewModel {
     private(set) var selectedOrnament: String?
     /// The reset row asks for a second tap.
     private(set) var isResetArmed = false
+    /// The signed-in account, shown in Settings.
+    var accounts: AccountStore?
     /// The Theory level the learner is following (shown under the title).
     var theoryLevel: () -> Int = { 1 }
 
     private let progress: ProgressStore
     private let catalog: TheoryCatalog
-    private let adavuNames: [String]
     private weak var navigator: ProfileNavigating?
     private let toasts: ToastCenter
     private let sheets: SheetCenter
     private var highlightTask: Task<Void, Never>?
     private var armTask: Task<Void, Never>?
 
-    init(progress: ProgressStore, preferences: AppPreferences, catalog: TheoryCatalog, adavuNames: [String],
+    init(progress: ProgressStore, preferences: AppPreferences, catalog: TheoryCatalog,
          navigator: ProfileNavigating, toasts: ToastCenter, sheets: SheetCenter) {
         self.progress = progress
         self.preferences = preferences
         self.catalog = catalog
-        self.adavuNames = adavuNames
         self.navigator = navigator
         self.toasts = toasts
         self.sheets = sheets
@@ -143,14 +143,7 @@ final class ProfileViewModel {
     }
 
     func showRecordings() {
-        let rows: [RecordingRow] = progress.attempts
-            .flatMap { adavu, list in
-                list.enumerated().map { RecordingRow(adavu: adavuNames.indices.contains(adavu) ? adavuNames[adavu] : "Adavu \(adavu + 1)",
-                                                      attempt: $0.offset + 1, detail: "\($0.element.durationText) · \($0.element.timeText)",
-                                                      date: $0.element.recordedAt) }
-            }
-            .sorted { $0.date > $1.date }
-        sheets.present("Recordings") { RecordingsSheet(rows: rows) }
+        navigator?.openRecordings(adavu: nil, playing: nil)
     }
 
     func showBookmarks() {
@@ -206,14 +199,6 @@ final class ProfileViewModel {
 }
 
 // MARK: - Sheet rows
-
-nonisolated struct RecordingRow: Identifiable, Sendable {
-    let id = UUID()
-    let adavu: String
-    let attempt: Int
-    let detail: String
-    let date: Date
-}
 
 nonisolated struct BookmarkRow: Identifiable, Sendable {
     let id: String

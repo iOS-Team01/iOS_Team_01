@@ -240,7 +240,7 @@ extension TaalFlowViewModel {
         case .nadai: title = "Nadai · \(nadai.name)"
         default: title = "Jati · \(jati.name)"
         }
-        sheets.present(title) { TaalVideoSheet() }
+        sheets.present(title) { TaalVideoSheet(title: title) }
     }
 
     /// The 35 talas: aksharas in one cycle for each tala in each jati.

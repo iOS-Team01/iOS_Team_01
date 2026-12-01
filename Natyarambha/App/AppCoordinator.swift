@@ -11,7 +11,7 @@ import SwiftUI
 
 @Observable
 @MainActor
-final class AppCoordinator: AdavuNavigating, MudraNavigating, TaalNavigating, TheoryNavigating, ProfileNavigating {
+final class AppCoordinator: AdavuNavigating, MudraNavigating, TaalNavigating, TheoryNavigating, ProfileNavigating, RecordingsNavigating {
     var mode: LearningMode = .learn
 
     var adavuStack: [AdavuRoute] = []
@@ -19,6 +19,7 @@ final class AppCoordinator: AdavuNavigating, MudraNavigating, TaalNavigating, Th
     var taalStack: [TaalRoute] = []
     var theoryStack: [TheoryRoute] = []
     var profileStack: [ProfileRoute] = []
+    var recordingsStack: [RecordingsRoute] = []
 
     var isAdavuCameraPresented = false
     var isMudraCameraPresented = false
@@ -27,13 +28,16 @@ final class AppCoordinator: AdavuNavigating, MudraNavigating, TaalNavigating, Th
     /// Called after the Profile closes, to open a pillar.
     var onOpenPillar: ((Pillar) -> Void)?
     var onOpenTheoryLesson: ((String) -> Void)?
+    /// Sets the recordings filter and the take to play before they open.
+    var onConfigureRecordings: ((_ adavu: Int?, _ playing: UUID?) -> Void)?
 
     static let slide = Animation.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.45)
     static let cover = Animation.timingCurve(0.32, 0.72, 0, 1, duration: 0.5)
 
     /// True while any flow is open above Home.
     var isFlowOpen: Bool {
-        !adavuStack.isEmpty || !mudraStack.isEmpty || !taalStack.isEmpty || !theoryStack.isEmpty || !profileStack.isEmpty
+        !adavuStack.isEmpty || !mudraStack.isEmpty || !taalStack.isEmpty || !theoryStack.isEmpty
+            || !profileStack.isEmpty || !recordingsStack.isEmpty
     }
 
     func toggleMode() {
@@ -75,6 +79,7 @@ final class AppCoordinator: AdavuNavigating, MudraNavigating, TaalNavigating, Th
             mudraStack = []
             taalStack = []
             theoryStack = []
+            recordingsStack = []
             isAdavuCameraPresented = false
             isMudraCameraPresented = false
             isTheoryStudyPresented = false
@@ -188,11 +193,43 @@ final class AppCoordinator: AdavuNavigating, MudraNavigating, TaalNavigating, Th
     func openTheoryLesson(id: String) {
         onOpenTheoryLesson?(id)
     }
+
+    // MARK: Recordings
+
+    /// Opens the library, or straight onto one take's player.
+    func openRecordings(adavu: Int?, playing: UUID?) {
+        onConfigureRecordings?(adavu, playing)
+        withAnimation(Self.slide) {
+            recordingsStack = playing.map { [.player($0)] } ?? [.library]
+        }
+    }
+
+    func pushRecordings(_ route: RecordingsRoute) {
+        guard recordingsStack.last != route else { return }
+        withAnimation(Self.slide) { recordingsStack.append(route) }
+    }
+
+    func popRecordings() {
+        withAnimation(Self.slide) { _ = recordingsStack.popLast() }
+    }
+
+    func practiceAdavus() {
+        withAnimation(Self.slide) {
+            recordingsStack = []
+            profileStack = []
+            mode = .practice
+            if adavuStack.isEmpty { adavuStack = [.ring] }
+        }
+    }
 }
 
 /// Renders a stack of pushed screens: each new screen slides in from the
-/// right while the one beneath recedes and dims.
+/// right while the one beneath recedes and fades out. Every screen gets a
+/// solid, full-bleed backing, and covered screens are fully hidden, so
+/// nothing underneath can show through at the screen edges (on device the
+/// strip behind the home indicator otherwise revealed the Home rope).
 struct FlowStack<Route: Hashable, Screen: View>: View {
+    @Environment(\.palette) private var palette
     let stack: [Route]
     @ViewBuilder var screen: (Route) -> Screen
 
@@ -202,16 +239,13 @@ struct FlowStack<Route: Hashable, Screen: View>: View {
                 let covered = index < stack.count - 1
                 screen(route)
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .clipped()
+                    .background(palette.bg.ignoresSafeArea())
                     .offset(x: covered ? -100 : 0)
-                    .opacity(covered ? 0.5 : 1)
+                    .opacity(covered ? 0 : 1)
                     .animation(AppCoordinator.slide, value: covered)
                     .transition(.asymmetric(insertion: .move(edge: .trailing), removal: .move(edge: .trailing)))
                     .zIndex(Double(index))
             }
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .clipped()
-        .allowsHitTesting(!stack.isEmpty)
     }
 }

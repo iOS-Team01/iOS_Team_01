@@ -25,6 +25,11 @@ struct SettingsView: View {
                     EyebrowText(text: "Profile")
                     BigTitle(text: "Settings")
 
+                    SectionHeader(text: "Account")
+                    GroupedCard {
+                        accountRow
+                    }
+
                     SectionHeader(text: "Practice")
                     GroupedCard {
                         settingRow("Weekly goal", "Days a week you want to practise") { stepper }
@@ -69,6 +74,25 @@ struct SettingsView: View {
                         .frame(minHeight: 52)
                     }
 
+                    SectionHeader(text: "Welcome")
+                    GroupedCard {
+                        Button {
+                            prefs.hasCompletedOnboarding = false
+                        } label: {
+                            HStack(spacing: 12) {
+                                IconBadge(kind: .spark)
+                                Text("Show the welcome tour").font(.system(size: 17)).foregroundStyle(.white)
+                                Spacer(minLength: 0)
+                                RowChevron()
+                            }
+                            .padding(.horizontal, 16)
+                            .padding(.vertical, 8)
+                            .frame(minHeight: 52)
+                            .contentShape(Rectangle())
+                        }
+                        .buttonStyle(RowPressStyle())
+                    }
+
                     SectionHeader(text: "Progress")
                     GroupedCard {
                         Button {
@@ -105,6 +129,48 @@ struct SettingsView: View {
                 NavBarSpacer()
             }
         }
+        // Keep the scheduled reminder in step with the settings.
+        .onChange(of: prefs.remindersOn) { _, on in
+            Task {
+                if on { await ReminderScheduler.requestAuthorization() }
+                await ReminderScheduler.update(isOn: on, minutesAfterMidnight: prefs.reminderMinutes)
+            }
+        }
+        .onChange(of: prefs.reminderMinutes) { _, minutes in
+            Task { await ReminderScheduler.update(isOn: prefs.remindersOn, minutesAfterMidnight: minutes) }
+        }
+    }
+
+    @ViewBuilder
+    private var accountRow: some View {
+        let account = viewModel.accounts?.account
+        HStack(spacing: 12) {
+            IconBadge(kind: .person)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(account.map { $0.name.isEmpty ? $0.providerLabel : $0.name } ?? "Not signed in")
+                    .font(.system(size: 17)).foregroundStyle(.white)
+                Text(account?.email ?? account?.providerLabel ?? "Sign in from the welcome tour")
+                    .font(.system(size: 13)).foregroundStyle(palette.tx2)
+            }
+            Spacer(minLength: 8)
+            if account == nil || account?.provider == .guest {
+                Button("Sign in") {
+                    viewModel.accounts?.signOut()
+                    prefs.hasCompletedOnboarding = false
+                }
+                .cssFont(15, .semibold)
+                .foregroundStyle(palette.acc)
+                .frame(minHeight: 44)
+            } else {
+                Button("Sign out") { viewModel.accounts?.signOut() }
+                    .cssFont(15, .semibold)
+                    .foregroundStyle(Color(hex: 0xFF6B5E))
+                    .frame(minHeight: 44)
+            }
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 8)
+        .frame(minHeight: 60)
     }
 
     private func settingRow<Control: View>(_ title: String, _ detail: String?, @ViewBuilder control: () -> Control) -> some View {

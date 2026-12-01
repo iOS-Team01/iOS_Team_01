@@ -21,6 +21,8 @@ protocol ProfileNavigating: AnyObject {
     func openPillar(_ pillar: Pillar)
     /// Opens a Theory lesson from anywhere (bookmarks).
     func openTheoryLesson(id: String)
+    /// Opens the library of recorded practice.
+    func openRecordings(adavu: Int?, playing: UUID?)
     /// Pops back to Home (after a progress reset).
     func closeProfile()
 }

@@ -5,6 +5,57 @@
 
 import SwiftUI
 
+/// Sheet explaining mudras (#m1i).
+struct MudraInfoSheet: View {
+    @Environment(\.palette) private var palette
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            SubtitleText(text: "Mudras, or hastas, are expressive hand gestures from the Abhinaya Darpana that convey stories, deities and emotions.")
+
+            GroupedCard {
+                ListRow {
+                    HStack(spacing: 12) {
+                        AppIcon(kind: .hand, size: 22, color: palette.acc)
+                        Text("Asamyukta · 28 single-hand mudras")
+                            .font(.system(size: 17))
+                            .foregroundStyle(.white)
+                    }
+                } trailing: {
+                    EmptyView()
+                }
+
+                RowSeparator()
+
+                ListRow {
+                    HStack(spacing: 12) {
+                        AppIcon(kind: .spark, size: 22, color: palette.acc)
+                        Text("Samyukta · 23 double-hand mudras")
+                            .font(.system(size: 17))
+                            .foregroundStyle(.white)
+                    }
+                } trailing: {
+                    EmptyView()
+                }
+
+                RowSeparator()
+
+                ListRow {
+                    HStack(spacing: 12) {
+                        AppIcon(kind: .videoCamera, size: 22, color: palette.acc)
+                        Text("Use Practice to match mudras on camera")
+                            .font(.system(size: 17))
+                            .foregroundStyle(.white)
+                    }
+                } trailing: {
+                    EmptyView()
+                }
+            }
+        }
+        .padding(.top, 4)
+    }
+}
+
 /// Bottom sheet listing all mudras in the active family (#m2l).
 struct MudraListSheet: View {
     @Environment(\.palette) private var palette

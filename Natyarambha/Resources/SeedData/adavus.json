@@ -6,19 +6,29 @@
   "variations": [
    {
     "name": "One Tap",
-    "description": "One flat tap on each foot, right then left"
+    "description": "One flat tap on each foot, right then left",
+    "video": "Thattadavu1",
+    "steps": [
+     "thatta v1 gif1",
+     "thatta v1 gif2",
+     "thatta v1 gif3"
+    ],
+    "practiceAudio": "Thatta v1 audio"
    },
    {
     "name": "Two Taps",
-    "description": "Two taps on each foot before changing"
+    "description": "Two taps on each foot before changing",
+    "video": "Thattadavu2"
    },
    {
     "name": "Three Taps",
-    "description": "Three taps on each foot"
+    "description": "Three taps on each foot",
+    "video": "Thattadavu3"
    },
    {
     "name": "Four Taps",
-    "description": "Four taps on each foot"
+    "description": "Four taps on each foot",
+    "video": "Thattadavu4"
    },
    {
     "name": "Tap and Hold",

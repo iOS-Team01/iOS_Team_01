@@ -26,6 +26,8 @@ protocol AdavuNavigating: AnyObject {
     func isShowing(_ route: AdavuRoute) -> Bool
     func presentAdavuCamera()
     func dismissCover()
+    /// Opens the recordings player on one take, filtered to its adavu.
+    func openRecordings(adavu: Int?, playing: UUID?)
 }
 
 /// Demo speed of the step clips: Normal, Slow (½) and Slower (⅓).

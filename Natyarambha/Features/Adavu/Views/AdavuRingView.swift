@@ -62,14 +62,14 @@ struct AdavuRingView: View {
                 }
                 .frame(maxHeight: 380)
 
-                Spacer(minLength: 8)
-
                 // Hint
-                Text("Drag the ring to spin it")
+                Text("Spin")
                     .font(.system(size: 13))
                     .foregroundStyle(palette.tx2)
                     .allowsHitTesting(false)
-                    .padding(.bottom, isLearn ? 84 : 12)
+                    .padding(.top, 35)
+
+                Spacer(minLength: 8)
 
                 // Practice Mode Attempts Pill
                 if !isLearn {
@@ -102,6 +102,10 @@ struct AdavuRingView: View {
                     .disabled(attemptsCount == 0)
                     .opacity(attemptsCount == 0 ? 0.55 : 1)
                     .padding(.bottom, 84)
+                } else {
+                    Color.clear
+                        .frame(height: 84)
+                        .allowsHitTesting(false)
                 }
             }
 

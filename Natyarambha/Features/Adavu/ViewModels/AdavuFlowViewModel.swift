@@ -36,7 +36,7 @@ final class AdavuFlowViewModel {
         self.sheets = sheets
         ring = AdavuRingViewModel(count: adavus.count)
         recording = RecordingViewModel()
-        recording.onSave = { [weak self] seconds in self?.saveAttempt(duration: seconds) }
+        recording.onSave = { [weak self] seconds, take, music in self?.saveAttempt(duration: seconds, take: take, withMusic: music) }
         recording.onDeleted = { [weak self] undo in
             self?.toasts.show("Recording deleted", undo: undo)
         }
@@ -78,7 +78,17 @@ final class AdavuFlowViewModel {
 
     func openCamera() {
         sheets.dismiss()
-        recording.prepare(title: "\(currentAdavu.name) · \(currentVariation.name)")
+        // Each variation keeps at most a few takes.
+        guard progress.attemptCount(adavu: current, variation: variation) < RecordingPolicy.maxPerVariation else {
+            toasts.show(RecordingPolicy.limitMessage, actionTitle: "Manage") { [weak self] in
+                self?.navigator?.openRecordings(adavu: nil, playing: nil)
+            }
+            return
+        }
+        recording.prepare(
+            title: "\(currentAdavu.name) · \(currentVariation.name)",
+            practiceAudio: currentVariation.practiceAudio.flatMap(LocalVideoStore.url(forAudioAsset:))
+        )
         navigator?.presentAdavuCamera()
     }
 
@@ -96,9 +106,12 @@ final class AdavuFlowViewModel {
 
     // MARK: Attempts
 
-    private func saveAttempt(duration: Int) {
+    private func saveAttempt(duration: Int, take: URL?, withMusic: Bool) {
+        // Move the take out of tmp into on-device storage.
+        let fileName = take.flatMap(RecordingStore.keep)
         progress.addAttempt(
-            AdavuAttempt(variation: variation, duration: duration, recordedAt: .now),
+            AdavuAttempt(variation: variation, duration: duration, recordedAt: .now, fileName: fileName,
+                         withMusic: withMusic && fileName != nil),
             to: current,
             adavuName: currentAdavu.name,
             variationName: "variation \(variation + 1)"
@@ -114,8 +127,15 @@ final class AdavuFlowViewModel {
         let adavuIndex = current
         guard let removed = progress.removeAttempt(at: index, from: adavuIndex) else { return }
         sheets.dismiss()
+        var restored = false
         toasts.show("Recording deleted") { [weak self] in
+            restored = true
             self?.progress.insertAttempt(removed, at: index, to: adavuIndex)
+        }
+        // Remove the file once Undo is no longer offered.
+        Task {
+            try? await Task.sleep(for: .seconds(5))
+            if !restored, let file = removed.fileName { RecordingStore.delete(file) }
         }
     }
 
@@ -128,27 +148,17 @@ final class AdavuFlowViewModel {
     func showVideo() {
         let adavuIndex = current
         let adavuName = currentAdavu.name
+        let localVideo = currentVariation.video.flatMap(LocalVideoStore.url(forAsset:))
         sheets.present(adavuName) {
-            AdavuVideoSheet(adavuIndex: adavuIndex, adavuName: adavuName) { [weak self] in
+            AdavuVideoSheet(adavuIndex: adavuIndex, adavuName: adavuName, localVideo: localVideo) { [weak self] in
                 self?.openCamera()
             }
         }
     }
 
+    /// Watches a saved take in the full-screen recordings player.
     func showAttempt(at index: Int) {
-        let attempt = currentAttempts[index]
-        let adavuIndex = current
-        let adavu = currentAdavu
-        let variationName = adavu.variations[attempt.variation].name
-        sheets.present("Attempt \(index + 1)") {
-            AttemptPlaybackSheet(
-                adavuIndex: adavuIndex,
-                variationIndex: attempt.variation,
-                durationSeconds: attempt.duration,
-                detail: "\(adavu.name) · \(variationName) · \(attempt.durationText) · \(attempt.timeText)"
-            ) { [weak self] in
-                self?.deleteAttempt(at: index)
-            }
-        }
+        guard let attempt = currentAttempts[safe: index] else { return }
+        navigator?.openRecordings(adavu: current, playing: attempt.id)
     }
 }

@@ -8,7 +8,8 @@
 //  tests, and the Profile derives adornments, streaks and badges from it.
 //
 //  Bells are earned once per achievement key, so repeating something never
-//  pays twice. Everything except recordings is saved to UserDefaults.
+//  pays twice. Progress and attempts are saved to UserDefaults; the attempt
+//  videos themselves are files on the device (see RecordingStore).
 //
 
 import Foundation
@@ -19,7 +20,7 @@ final class ProgressStore {
     /// Bells earned (shown in the Home top bar).
     private(set) var bellCount = 0
 
-    /// Saved attempts per adavu index (recordings are not persisted).
+    /// Saved attempts per adavu index. The videos live in `RecordingStore`.
     private(set) var attempts: [Int: [AdavuAttempt]] = [:]
 
     /// Viniyogas marked as read, per mudra.
@@ -110,7 +111,20 @@ final class ProgressStore {
         guard var list = attempts[adavu], list.indices.contains(index) else { return nil }
         let removed = list.remove(at: index)
         attempts[adavu] = list
+        persist()
         return removed
+    }
+
+    /// Takes saved for one variation of an adavu.
+    func attemptCount(adavu: Int, variation: Int) -> Int {
+        attempts(for: adavu).filter { $0.variation == variation }.count
+    }
+
+    func renameAttempt(id: UUID, in adavu: Int, to title: String) {
+        guard let i = attempts[adavu]?.firstIndex(where: { $0.id == id }) else { return }
+        let trimmed = title.trimmingCharacters(in: .whitespacesAndNewlines)
+        attempts[adavu]?[i].title = trimmed.isEmpty ? nil : String(trimmed.prefix(40))
+        persist()
     }
 
     func insertAttempt(_ attempt: AdavuAttempt, at index: Int, to adavu: Int) {
@@ -118,6 +132,7 @@ final class ProgressStore {
         let clamped = max(0, min(list.count, index))
         list.insert(attempt, at: clamped)
         attempts[adavu] = list
+        persist()
     }
 
     // MARK: Mudra
@@ -316,6 +331,7 @@ final class ProgressStore {
     func resetAll() {
         bellCount = 0
         attempts = [:]
+        RecordingStore.deleteAll()
         readViniyogas = [:]
         completedLessons = []
         practicedMudras = []
@@ -343,6 +359,8 @@ final class ProgressStore {
         var lessons: [String] = []
         var practiced: [String] = []
         var read: [String: [Int]] = [:]
+        /// Optional so progress saved before attempts were stored still loads.
+        var attempts: [String: [AdavuAttempt]]?
     }
 
     private nonisolated static func encode(_ k: MudraKey) -> String { "\(k.family):\(k.index)" }
@@ -365,7 +383,8 @@ final class ProgressStore {
             practice: practiceMinutes,
             lessons: completedLessons.map(Self.encode),
             practiced: practicedMudras.map(Self.encode),
-            read: Dictionary(uniqueKeysWithValues: readViniyogas.map { (Self.encode($0.key), Array($0.value)) })
+            read: Dictionary(uniqueKeysWithValues: readViniyogas.map { (Self.encode($0.key), Array($0.value)) }),
+            attempts: Dictionary(uniqueKeysWithValues: attempts.map { (String($0.key), $0.value) })
         )
         if let data = try? JSONEncoder().encode(s) { defaults.set(data, forKey: storeKey) }
     }
@@ -383,6 +402,9 @@ final class ProgressStore {
         practiceMinutes = s.practice
         completedLessons = Set(s.lessons.compactMap(Self.decode))
         practicedMudras = Set(s.practiced.compactMap(Self.decode))
+        for (k, list) in s.attempts ?? [:] {
+            if let adavu = Int(k) { attempts[adavu] = list }
+        }
         for (k, v) in s.read {
             if let key = Self.decode(k) { readViniyogas[key] = Set(v) }
         }

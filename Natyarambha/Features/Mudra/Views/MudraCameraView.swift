@@ -22,7 +22,9 @@ struct MudraCameraView: View {
             // Live camera feed (falls back to the viewfinder gradient until the camera is running)
             Group {
                 if let session = viewModel.cameraCaptureSession {
-                    MudraCameraPreview(session: session)
+                    MudraCameraPreview(session: session) { angle in
+                        viewModel.setCameraCaptureRotationAngle(angle)
+                    }
                 } else {
                     CSSRadialGradient(
                         stops: [
@@ -67,12 +69,21 @@ struct MudraCameraView: View {
 
                     Spacer()
 
-                    Text(mudra.name)
-                        .cssFont(15, .semibold)
-                        .foregroundStyle(.white)
-                        .padding(.horizontal, 16)
-                        .frame(height: 44)
-                        .background(GlassBackground(shape: Capsule()))
+                    VStack(spacing: 1) {
+                        Text("PERFORM MUDRA")
+                            .font(.system(size: 10, weight: .semibold))
+                            .tracking(1.2)
+                            .foregroundStyle(palette.acc)
+
+                        Text(mudra.name)
+                            .cssFont(16, .semibold)
+                            .foregroundStyle(.white)
+                            .lineLimit(1)
+                    }
+                    .padding(.horizontal, 18)
+                    .padding(.vertical, 6)
+                    .frame(minHeight: 44)
+                    .background(GlassBackground(shape: Capsule()))
 
                     Spacer()
 
@@ -104,8 +115,8 @@ struct MudraCameraView: View {
 
                 Spacer()
 
-                // Bottom Coaching, Reminder, Gauge & Floating Reference
-                VStack(spacing: 12) {
+                // Bottom Coaching, 5s Hold Progress, Gauge & Skip
+                VStack(spacing: 10) {
                     Text(viewModel.cameraCoachingText)
                         .cssFont(17, .semibold)
                         .foregroundStyle(.white)
@@ -113,20 +124,25 @@ struct MudraCameraView: View {
                         .frame(minHeight: 24)
                         .padding(.horizontal, 24)
                         .multilineTextAlignment(.center)
+                        .monospacedDigit()
 
-                    if accuracy > 10 && accuracy < 85 {
-                        Button {
-                            viewModel.showReferenceSheet()
-                        } label: {
-                            Text("Need a reminder?")
-                                .font(.system(size: 15, weight: .semibold))
-                                .foregroundStyle(palette.acc)
-                                .padding(.horizontal, 16)
-                                .frame(height: 36)
-                                .background(GlassBackground(shape: Capsule()))
-                        }
-                        .buttonStyle(PressScaleStyle())
+                    holdProgressIndicator(accuracy: accuracy)
+
+                    let showReminder = accuracy > 10 && accuracy < 85
+                    Button {
+                        viewModel.showReferenceSheet()
+                    } label: {
+                        Text("Need a reminder?")
+                            .font(.system(size: 15, weight: .semibold))
+                            .foregroundStyle(palette.acc)
+                            .padding(.horizontal, 16)
+                            .frame(height: 36)
+                            .background(GlassBackground(shape: Capsule()))
                     }
+                    .buttonStyle(PressScaleStyle())
+                    .opacity(showReminder ? 1 : 0)
+                    .disabled(!showReminder)
+                    .allowsHitTesting(showReminder)
 
                     // Bottom row: floating reference on left, centered accuracy gauge
                     ZStack(alignment: .bottom) {
@@ -140,6 +156,29 @@ struct MudraCameraView: View {
                         .padding(.horizontal, 16)
                         .padding(.bottom, 8)
                     }
+
+                    // Skip button below on the same screen
+                    Button {
+                        viewModel.skipPractice()
+                    } label: {
+                        HStack(spacing: 6) {
+                            Text("Skip")
+                                .font(.system(size: 15, weight: .semibold))
+                            Image(systemName: "forward.fill")
+                                .font(.system(size: 12, weight: .semibold))
+                        }
+                        .foregroundStyle(.white)
+                        .padding(.horizontal, 24)
+                        .frame(height: 42)
+                        .background(GlassBackground(shape: Capsule()))
+                        .contentShape(Capsule())
+                    }
+                    .buttonStyle(PressScaleStyle())
+                    .opacity(isSuccess ? 0 : 1)
+                    .disabled(isSuccess)
+                    .allowsHitTesting(!isSuccess)
+                    .zIndex(10)
+                    .accessibilityLabel("Skip \(mudra.name)")
                 }
                 .padding(.bottom, 16)
             }
@@ -210,10 +249,56 @@ struct MudraCameraView: View {
         .buttonStyle(PressScaleStyle())
     }
 
+    // MARK: - Hold Progress Indicator
+
+    private func holdProgressIndicator(accuracy: Double) -> some View {
+        let isHolding = accuracy >= MudraFlowViewModel.requiredPracticeAccuracy
+        let progress = viewModel.cameraHoldProgress
+
+        return VStack(spacing: 5) {
+            Text(
+                isHolding
+                    ? String(
+                        format: "HOLD 90%%+ · %.1f / %.0f s",
+                        viewModel.cameraHoldSeconds,
+                        MudraFlowViewModel.requiredHoldSeconds
+                    )
+                    : String(
+                        format: "ATTAIN %.0f%%+ FOR %.0f SECONDS",
+                        MudraFlowViewModel.requiredPracticeAccuracy,
+                        MudraFlowViewModel.requiredHoldSeconds
+                    )
+            )
+            .font(.system(size: 11, weight: .semibold))
+            .tracking(0.8)
+            .foregroundStyle(isHolding ? palette.acc : palette.tx2)
+            .monospacedDigit()
+
+            GeometryReader { geo in
+                ZStack(alignment: .leading) {
+                    Capsule()
+                        .fill(Color.white.opacity(0.14))
+
+                    Capsule()
+                        .fill(isHolding ? palette.acc : Color.white.opacity(0.35))
+                        .frame(width: geo.size.width * CGFloat(isHolding ? progress : 0))
+                        .animation(.linear(duration: 0.1), value: progress)
+                }
+            }
+            .frame(width: 210, height: 6)
+        }
+        .padding(.horizontal, 14)
+        .padding(.vertical, 7)
+        .background(GlassBackground(shape: Capsule()))
+        .allowsHitTesting(false)
+    }
+
     // MARK: - Circular Gauge
 
     private func circularGauge(accuracy: Double) -> some View {
-        let gaugeColor: Color = accuracy < 35 ? Color.white.opacity(0.35) : (accuracy < 75 ? Color(hex: 0xFFB340) : palette.acc)
+        let gaugeColor: Color = accuracy < 35
+            ? Color.white.opacity(0.35)
+            : (accuracy < MudraFlowViewModel.requiredPracticeAccuracy ? Color(hex: 0xFFB340) : palette.acc)
 
         return ZStack {
             Circle()
@@ -232,6 +317,7 @@ struct MudraCameraView: View {
                     .font(.system(size: 34, weight: .light, design: .default))
                     .tracking(-0.5)
                     .foregroundStyle(.white)
+                    .monospacedDigit()
                 Text("%")
                     .font(.system(size: 15))
                     .foregroundStyle(palette.tx2)

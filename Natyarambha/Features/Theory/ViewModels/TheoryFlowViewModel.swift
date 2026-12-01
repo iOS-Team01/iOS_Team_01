@@ -48,15 +48,17 @@ final class TheoryFlowViewModel: TheoryStudyHost {
     private weak var navigator: TheoryNavigating?
     private let progress: ProgressStore
     private let toasts: ToastCenter
+    private let sheets: SheetCenter
     private let haptics: HapticPlaying
     private let sound: SoundPlaying
 
     init(catalog: TheoryCatalog, navigator: TheoryNavigating, progress: ProgressStore,
-         toasts: ToastCenter, haptics: HapticPlaying, sound: SoundPlaying) {
+         toasts: ToastCenter, sheets: SheetCenter, haptics: HapticPlaying, sound: SoundPlaying) {
         self.catalog = catalog
         self.navigator = navigator
         self.progress = progress
         self.toasts = toasts
+        self.sheets = sheets
         self.haptics = haptics
         self.sound = sound
     }
@@ -141,6 +143,11 @@ final class TheoryFlowViewModel: TheoryStudyHost {
     }
 
     // MARK: Navigation
+
+    func showInfo() {
+        isLevelMenuOpen = false
+        sheets.present("About Theory") { TheoryInfoSheet() }
+    }
 
     func back() {
         isLevelMenuOpen = false

@@ -353,3 +353,56 @@ struct TheoryAlertDialog: View {
         }
     }
 }
+
+// MARK: - Info Sheet
+
+/// Sheet explaining the Theory hub (#th1i).
+struct TheoryInfoSheet: View {
+    @Environment(\.palette) private var palette
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 14) {
+            SubtitleText(text: "Theory follows the 9-level Gandharva Mahavidyalaya Mandal Bharatanatyam syllabus, from Prarambhik to Alankar Purna.")
+
+            GroupedCard {
+                ListRow {
+                    HStack(spacing: 12) {
+                        AppIcon(kind: .book, size: 22, color: palette.acc)
+                        Text("Complete modules in order to unlock tests")
+                            .font(.system(size: 17))
+                            .foregroundStyle(.white)
+                    }
+                } trailing: {
+                    EmptyView()
+                }
+
+                RowSeparator()
+
+                ListRow {
+                    HStack(spacing: 12) {
+                        AppIcon(kind: .target, size: 22, color: palette.acc)
+                        Text("Choose a level to filter your journey")
+                            .font(.system(size: 17))
+                            .foregroundStyle(.white)
+                    }
+                } trailing: {
+                    EmptyView()
+                }
+
+                RowSeparator()
+
+                ListRow {
+                    HStack(spacing: 12) {
+                        AppIcon(kind: .clock, size: 22, color: palette.acc)
+                        Text("Use Test Mode for timed exam practice")
+                            .font(.system(size: 17))
+                            .foregroundStyle(.white)
+                    }
+                } trailing: {
+                    EmptyView()
+                }
+            }
+        }
+        .padding(.top, 4)
+    }
+}

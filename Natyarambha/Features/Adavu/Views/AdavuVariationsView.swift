@@ -45,7 +45,7 @@ struct AdavuVariationsView: View {
                                 .cssFont(44, .light, tracking: -0.02)
                                 .foregroundStyle(.white)
                                 .padding(.top, 2)
-                            Text("\(NumberWords.word(count)) ways to dance it. Swipe, then tap one to \(isLearn ? "learn" : "record").")
+                            Text("\(NumberWords.word(count)) ways to dance it")
                                 .font(.system(size: 17))
                                 .foregroundStyle(palette.tx2)
                                 .cssLineHeight(1.35, fontSize: 17)
@@ -230,18 +230,6 @@ struct AdavuVariationsView: View {
                             .font(.system(size: 15))
                             .italic()
                             .foregroundStyle(palette.tx2)
-
-                        // 4 beat dots
-                        HStack(spacing: 8) {
-                            ForEach(0..<4, id: \.self) { b in
-                                Circle()
-                                    .fill(isSelected && (beatTick % 4 == b) ? palette.acc : palette.line)
-                                    .frame(width: 8, height: 8)
-                                    .scaleEffect(isSelected && (beatTick % 4 == b) ? 1.6 : 1.0)
-                                    .animation(.easeOut(duration: 0.22), value: beatTick)
-                            }
-                        }
-                        .padding(.top, 10)
                     }
                     .padding(.bottom, 18)
                     .padding(.horizontal, 14)

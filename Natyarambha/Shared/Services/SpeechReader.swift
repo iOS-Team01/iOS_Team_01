@@ -33,8 +33,7 @@ final class SpeechReader: NSObject, AVSpeechSynthesizerDelegate {
 
     func start(lessonID: String, parts: [(index: Int, text: String)]) {
         synthesizer.stopSpeaking(at: .immediate)
-        try? AVAudioSession.sharedInstance().setCategory(.playback, mode: .spokenAudio, options: [.mixWithOthers])
-        try? AVAudioSession.sharedInstance().setActive(true)
+        AudioSessionActivator.activate(.playback, mode: .spokenAudio, options: [.mixWithOthers])
 
         let voices = AVSpeechSynthesisVoice.speechVoices()
         let voice = voices.first { $0.language.replacingOccurrences(of: "_", with: "-").lowercased() == "en-in" }

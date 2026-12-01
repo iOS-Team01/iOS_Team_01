@@ -10,10 +10,11 @@ import SwiftUI
 
 struct ContentView: View {
     @State private var coordinator: AppCoordinator
-    private let toastCenter: ToastCenter
-    private let sheetCenter: SheetCenter
-    private let rewardCenter: RewardCenter
-    private let progressStore: ProgressStore
+    @State private var toastCenter: ToastCenter
+    @State private var sheetCenter: SheetCenter
+    @State private var rewardCenter: RewardCenter
+    @State private var progressStore: ProgressStore
+    @State private var preferences: AppPreferences
 
     @State private var homeViewModel: HomeViewModel
     @State private var adavuFlowViewModel: AdavuFlowViewModel
@@ -21,10 +22,13 @@ struct ContentView: View {
     @State private var taalFlowViewModel: TaalFlowViewModel
     @State private var theoryFlowViewModel: TheoryFlowViewModel
     @State private var profileViewModel: ProfileViewModel
+    @State private var recordingsViewModel: RecordingsViewModel
+    @State private var onboardingViewModel: OnboardingViewModel
 
     init() {
         let coord = AppCoordinator()
         let preferences = AppPreferences()
+        let accounts = AccountStore()
         let sound = AudioService(preferences: preferences)
         let haptics = HapticService(preferences: preferences)
         let progress = ProgressStore()
@@ -40,19 +44,24 @@ struct ContentView: View {
 
         let theoryVM = TheoryFlowViewModel(
             catalog: theory, navigator: coord, progress: progress,
-            toasts: toasts, haptics: haptics, sound: sound
+            toasts: toasts, sheets: sheets, haptics: haptics, sound: sound
         )
         let profileVM = ProfileViewModel(
             progress: progress, preferences: preferences, catalog: theory,
-            adavuNames: adavus.map(\.name), navigator: coord, toasts: toasts, sheets: sheets
+            navigator: coord, toasts: toasts, sheets: sheets
         )
         profileVM.theoryLevel = { if case .part(let n) = theoryVM.level { n } else { 1 } }
+        profileVM.accounts = accounts
+        // Open Theory at the level the learner chose in onboarding.
+        if let level = preferences.experience?.theoryLevel { theoryVM.setLevel(.part(level)) }
 
         _coordinator = State(wrappedValue: coord)
-        toastCenter = toasts
-        sheetCenter = sheets
-        rewardCenter = rewards
-        progressStore = progress
+        _toastCenter = State(wrappedValue: toasts)
+        _sheetCenter = State(wrappedValue: sheets)
+        _rewardCenter = State(wrappedValue: rewards)
+        _progressStore = State(wrappedValue: progress)
+        _preferences = State(wrappedValue: preferences)
+        _onboardingViewModel = State(wrappedValue: OnboardingViewModel(preferences: preferences, accounts: accounts, sound: sound, haptics: haptics))
         _homeViewModel = State(wrappedValue: HomeViewModel(sound: sound))
         _adavuFlowViewModel = State(wrappedValue: AdavuFlowViewModel(
             adavus: adavus, navigator: coord, progress: progress, toasts: toasts, sheets: sheets, haptics: haptics
@@ -63,6 +72,9 @@ struct ContentView: View {
         _taalFlowViewModel = State(wrappedValue: TaalFlowViewModel(
             navigator: coord, progress: progress, sheets: sheets,
             sound: RhythmSoundService(preferences: preferences), haptics: haptics
+        ))
+        _recordingsViewModel = State(wrappedValue: RecordingsViewModel(
+            adavus: adavus, navigator: coord, progress: progress, toasts: toasts, sheets: sheets
         ))
         _theoryFlowViewModel = State(wrappedValue: theoryVM)
         _profileViewModel = State(wrappedValue: profileVM)
@@ -86,6 +98,22 @@ struct ContentView: View {
 
             ToastHost()
                 .zIndex(60)
+
+            // First-launch welcome tour, over everything.
+            if !preferences.hasCompletedOnboarding {
+                OnboardingView(viewModel: onboardingViewModel)
+                    .transition(.opacity.combined(with: .scale(scale: 1.04)))
+                    .allowsHitTesting(!preferences.hasCompletedOnboarding)
+                    .zIndex(80)
+            }
+        }
+        .animation(.easeInOut(duration: 0.6), value: preferences.hasCompletedOnboarding)
+        .onChange(of: preferences.hasCompletedOnboarding) { _, completed in
+            if !completed {
+                onboardingViewModel.restart()
+            } else if let level = preferences.experience?.theoryLevel {
+                theoryFlowViewModel.setLevel(.part(level))
+            }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .preferredColorScheme(.dark)
@@ -108,8 +136,10 @@ struct ContentView: View {
             onProfile: { coordinator.openProfile() }
         )
         .environment(\.palette, .learn)
+        // Fully hidden once covered, so it can't show through at the edges.
         .offset(x: coordinator.isFlowOpen ? -100 : 0)
-        .opacity(coordinator.isFlowOpen ? 0.5 : 1)
+        .opacity(coordinator.isFlowOpen ? 0 : 1)
+        .allowsHitTesting(!coordinator.isFlowOpen)
         .animation(AppCoordinator.slide, value: coordinator.isFlowOpen)
         .zIndex(1)
 
@@ -140,6 +170,11 @@ struct ContentView: View {
         }
         .environment(\.palette, .learn)
         .zIndex(14)
+
+        FlowStack(stack: coordinator.recordingsStack) { route in
+            recordingsScreen(route)
+        }
+        .zIndex(15)
 
         // Full-screen camera overlays (slide up from bottom)
         if coordinator.isAdavuCameraPresented {
@@ -212,6 +247,14 @@ struct ContentView: View {
         }
     }
 
+    @ViewBuilder
+    private func recordingsScreen(_ route: RecordingsRoute) -> some View {
+        switch route {
+        case .library: RecordingsLibraryView(viewModel: recordingsViewModel)
+        case .player: RecordingPlayerView(viewModel: recordingsViewModel)
+        }
+    }
+
     // MARK: - Wiring
 
     private func setupNavigation() {
@@ -234,6 +277,10 @@ struct ContentView: View {
             case .theory: coordinator?.openTheory()
             }
         }
+        coordinator.onConfigureRecordings = { [recordingsViewModel] adavu, playing in
+            recordingsViewModel.filter = adavu
+            recordingsViewModel.playingID = playing
+        }
         coordinator.onOpenTheoryLesson = { [theoryFlowViewModel] id in
             theoryFlowViewModel.openLesson(id: id)
         }
@@ -252,4 +299,10 @@ struct ContentView: View {
 
 #Preview {
     ContentView()
+}
+
+#Preview("After onboarding") {
+    let prefs = AppPreferences()
+    prefs.hasCompletedOnboarding = true
+    return ContentView()
 }

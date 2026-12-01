@@ -14,20 +14,30 @@ import simd
 // MARK: - Live Preview
 
 /// Full-screen, aspect-fill preview of the practice camera session.
+/// Uses `AVCaptureDevice.RotationCoordinator` so the preview and captured
+/// frames stay upright across devices and orientations.
 struct MudraCameraPreview: UIViewRepresentable {
     let session: AVCaptureSession
+    var onCaptureAngle: ((CGFloat) -> Void)?
 
     func makeUIView(context: Context) -> PreviewView {
         let view = PreviewView()
+        view.onCaptureAngle = onCaptureAngle
         view.attach(session)
         return view
     }
 
     func updateUIView(_ uiView: PreviewView, context: Context) {
+        uiView.onCaptureAngle = onCaptureAngle
         uiView.attach(session)
     }
 
     final class PreviewView: UIView {
+        var onCaptureAngle: ((CGFloat) -> Void)?
+        private var coordinator: AVCaptureDevice.RotationCoordinator?
+        private var observations: [NSKeyValueObservation] = []
+        private weak var trackedDevice: AVCaptureDevice?
+        private var trackedHasWindow = false
         private var startObserver: NSObjectProtocol?
 
         override class var layerClass: AnyClass { AVCaptureVideoPreviewLayer.self }
@@ -38,6 +48,7 @@ struct MudraCameraPreview: UIViewRepresentable {
         }
 
         deinit {
+            observations.forEach { $0.invalidate() }
             if let startObserver {
                 NotificationCenter.default.removeObserver(startObserver)
             }
@@ -45,33 +56,81 @@ struct MudraCameraPreview: UIViewRepresentable {
 
         func attach(_ session: AVCaptureSession) {
             previewLayer.videoGravity = .resizeAspectFill
-            guard previewLayer.session !== session else { return }
-            previewLayer.session = session
+            if previewLayer.session !== session {
+                previewLayer.session = session
 
-            if let startObserver {
-                NotificationCenter.default.removeObserver(startObserver)
+                if let startObserver {
+                    NotificationCenter.default.removeObserver(startObserver)
+                }
+                // The input device and preview connection may not exist until the session finishes configuring and starts.
+                startObserver = NotificationCenter.default.addObserver(
+                    forName: AVCaptureSession.didStartRunningNotification,
+                    object: session,
+                    queue: .main
+                ) { [weak self] _ in
+                    MainActor.assumeIsolated { self?.refreshRotationTracking() }
+                }
             }
-            // The preview connection only exists once the session is running.
-            startObserver = NotificationCenter.default.addObserver(
-                forName: AVCaptureSession.didStartRunningNotification,
-                object: session,
-                queue: .main
-            ) { [weak self] _ in
-                MainActor.assumeIsolated { self?.keepUpright() }
-            }
-            keepUpright()
+            refreshRotationTracking()
+        }
+
+        override func didMoveToWindow() {
+            super.didMoveToWindow()
+            guard window != nil else { return }
+            refreshRotationTracking()
         }
 
         override func layoutSubviews() {
             super.layoutSubviews()
-            keepUpright()
+            if let coordinator {
+                applyPreview(coordinator.videoRotationAngleForHorizonLevelPreview)
+            }
         }
 
-        /// Matches the portrait (90°) rotation of the frames the detector analyses.
-        private func keepUpright() {
+        private func refreshRotationTracking() {
+            guard let session = previewLayer.session,
+                  let device = (session.inputs.first { ($0 as? AVCaptureDeviceInput)?.device.hasMediaType(.video) == true } as? AVCaptureDeviceInput)?.device
+                    ?? (session.inputs.first as? AVCaptureDeviceInput)?.device else {
+                return
+            }
+
+            let hasWindow = (window != nil)
+            // Recreate the coordinator once the layer joins a window so it can measure its interface orientation.
+            if coordinator == nil || trackedDevice !== device || (!trackedHasWindow && hasWindow) {
+                trackedDevice = device
+                trackedHasWindow = hasWindow
+                observations.forEach { $0.invalidate() }
+                observations.removeAll()
+
+                let coordinator = AVCaptureDevice.RotationCoordinator(device: device, previewLayer: previewLayer)
+                self.coordinator = coordinator
+
+                applyPreview(coordinator.videoRotationAngleForHorizonLevelPreview)
+                onCaptureAngle?(coordinator.videoRotationAngleForHorizonLevelCapture)
+
+                observations.append(
+                    coordinator.observe(\.videoRotationAngleForHorizonLevelPreview, options: .new) { [weak self] _, change in
+                        guard let angle = change.newValue else { return }
+                        MainActor.assumeIsolated { self?.applyPreview(angle) }
+                    }
+                )
+                observations.append(
+                    coordinator.observe(\.videoRotationAngleForHorizonLevelCapture, options: .new) { [weak self] _, change in
+                        guard let angle = change.newValue else { return }
+                        MainActor.assumeIsolated { self?.onCaptureAngle?(angle) }
+                    }
+                )
+            } else if let coordinator {
+                applyPreview(coordinator.videoRotationAngleForHorizonLevelPreview)
+            }
+        }
+
+        private func applyPreview(_ angle: CGFloat) {
             guard let connection = previewLayer.connection,
-                  connection.isVideoRotationAngleSupported(90) else { return }
-            connection.videoRotationAngle = 90
+                  connection.isVideoRotationAngleSupported(angle) else { return }
+            if connection.videoRotationAngle != angle {
+                connection.videoRotationAngle = angle
+            }
         }
     }
 }

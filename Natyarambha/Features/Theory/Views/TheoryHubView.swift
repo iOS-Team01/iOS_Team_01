@@ -45,7 +45,7 @@ struct TheoryHubView: View {
             ScreenNavBar(isScrolled: isScrolled) {
                 GlassIconButton(icon: .back, accessibilityLabel: "Back to Home") { viewModel.back() }
             } trailing: {
-                NavBarSpacer()
+                GlassIconButton(icon: .info, accessibilityLabel: "About Theory") { viewModel.showInfo() }
             }
 
             if viewModel.isLevelMenuOpen {

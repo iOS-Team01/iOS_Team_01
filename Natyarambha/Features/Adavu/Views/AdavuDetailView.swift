@@ -244,20 +244,32 @@ struct AdavuDetailView: View {
                         .stroke(palette.line, lineWidth: 1)
                 )
 
-            // Placeholder tag top right
-            Text("GIF placeholder")
-                .font(.system(size: 11))
-                .foregroundStyle(palette.tx2)
-                .padding(.horizontal, 8)
-                .padding(.vertical, 3)
-                .background(Color.black.opacity(0.4), in: RoundedRectangle(cornerRadius: 9))
-                .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
-                .padding(12)
+            if let gif = viewModel.currentVariation.steps?[safe: index] {
+                // Step demonstration; Slow and Slower stretch its timing.
+                AnimatedGIFView(assetName: gif, slowdown: Double(speedIndex + 1))
+                    .frame(width: width, height: 300)
+                    .clipShape(RoundedRectangle(cornerRadius: 28))
+                    .overlay(
+                        LinearGradient(colors: [.clear, .black.opacity(0.65)], startPoint: .center, endPoint: .bottom)
+                            .clipShape(RoundedRectangle(cornerRadius: 28))
+                    )
+                    .overlay(RoundedRectangle(cornerRadius: 28).stroke(palette.line, lineWidth: 1))
+            } else {
+                // Placeholder tag top right
+                Text("GIF placeholder")
+                    .font(.system(size: 11))
+                    .foregroundStyle(palette.tx2)
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 3)
+                    .background(Color.black.opacity(0.4), in: RoundedRectangle(cornerRadius: 9))
+                    .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topTrailing)
+                    .padding(12)
 
-            // Animated dancer figure
-            DancerFigureView(adavu: viewModel.current, pose: index, lineWidth: 3.4, height: 200)
-                .offset(y: bobbingUp ? -4 : 6)
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                // Animated dancer figure
+                DancerFigureView(adavu: viewModel.current, pose: index, lineWidth: 3.4, height: 200)
+                    .offset(y: bobbingUp ? -4 : 6)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
 
             // Bottom tag
             VStack(alignment: .leading, spacing: 2) {
@@ -272,4 +284,19 @@ struct AdavuDetailView: View {
         }
         .frame(width: width, height: 300)
     }
+}
+
+#Preview {
+    let viewModel = AdavuFlowViewModel(
+        adavus: DefaultAdavuRepository().adavusSync(),
+        navigator: AppCoordinator(),
+        progress: ProgressStore(),
+        toasts: ToastCenter(),
+        sheets: SheetCenter(),
+        haptics: HapticService()
+    )
+    AdavuDetailView(viewModel: viewModel)
+        .environment(ToastCenter())
+        .environment(SheetCenter())
+        .preferredColorScheme(.dark)
 }

@@ -24,10 +24,40 @@ struct AdavuCameraView: View {
             )
             .ignoresSafeArea()
 
+            // Live camera, then the take replaying while it is reviewed
+            if recording.isCameraLive && recording.phase != .review {
+                CameraPreviewView(
+                    session: recording.recorder.captureSession,
+                    device: recording.recorder.device
+                ) { angle in
+                    recording.recorder.setCaptureRotationAngle(angle)
+                }
+                    .ignoresSafeArea()
+                    .transition(.opacity)
+            }
+            if recording.phase == .review, let take = recording.take {
+                LoopingVideoView(url: take)
+                    .ignoresSafeArea()
+                    .transition(.opacity)
+            }
+
+            // Keeps the controls readable over the picture
+            if recording.isCameraLive || recording.phase == .review {
+                VStack {
+                    LinearGradient(colors: [.black.opacity(0.45), .clear], startPoint: .top, endPoint: .bottom)
+                        .frame(height: 160)
+                    Spacer()
+                    LinearGradient(colors: [.clear, .black.opacity(0.6)], startPoint: .top, endPoint: .bottom)
+                        .frame(height: 300)
+                }
+                .ignoresSafeArea()
+                .allowsHitTesting(false)
+            }
+
             // Dashed body guide outline centered cleanly
             BodyGuideView()
                 .frame(width: 180, height: 360)
-                .opacity(recording.phase == .review ? 0.12 : 0.55)
+                .opacity(recording.phase == .review ? 0 : 0.55)
                 .animation(.easeInOut(duration: 0.3), value: recording.phase)
 
             // Controls layer
@@ -82,7 +112,13 @@ struct AdavuCameraView: View {
                         .multilineTextAlignment(.center)
                         .padding(.horizontal, 24)
 
-                    if recording.phase == .review {
+                    if recording.isMixing {
+                        ProgressView()
+                            .tint(.white)
+                            .controlSize(.large)
+                            .frame(width: 78, height: 78)
+                            .padding(.bottom, 20)
+                    } else if recording.phase == .review {
                         VStack(spacing: 10) {
                             PrimaryButton("Save recording") {
                                 recording.save()
@@ -121,6 +157,8 @@ struct AdavuCameraView: View {
                             }
                         }
                         .buttonStyle(.plain)
+                        .disabled(!recording.isCameraLive)
+                        .opacity(recording.isCameraLive ? 1 : 0.4)
                         .padding(.bottom, 20)
                         .accessibilityLabel(recording.phase == .recording ? "Stop recording" : "Start recording")
                     }
