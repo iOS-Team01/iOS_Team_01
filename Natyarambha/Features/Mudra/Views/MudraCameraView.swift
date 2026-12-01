@@ -115,7 +115,7 @@ struct MudraCameraView: View {
 
                 Spacer()
 
-                // Bottom Coaching, 5s Hold Progress, Gauge & Skip
+                // Bottom Coaching, 3s Hold Progress, Gauge & Skip
                 VStack(spacing: 10) {
                     Text(viewModel.cameraCoachingText)
                         .cssFont(17, .semibold)

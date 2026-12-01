@@ -1,336 +1,336 @@
 [
- {
-  "name": "Tatta",
-  "description": "Flat foot strikes in araimandi, alternating right and left. The most basic unit of Bharatanatyam.",
-  "bols": "Tai · Ya · Tai",
-  "variations": [
-   {
-    "name": "One Tap",
-    "description": "One flat tap on each foot, right then left",
-    "video": "Thattadavu1",
-    "steps": [
-     "thatta v1 gif1",
-     "thatta v1 gif2",
-     "thatta v1 gif3"
-    ],
-    "practiceAudio": "Thatta v1 audio"
-   },
-   {
-    "name": "Two Taps",
-    "description": "Two taps on each foot before changing",
-    "video": "Thattadavu2"
-   },
-   {
-    "name": "Three Taps",
-    "description": "Three taps on each foot",
-    "video": "Thattadavu3"
-   },
-   {
-    "name": "Four Taps",
-    "description": "Four taps on each foot",
-    "video": "Thattadavu4"
-   },
-   {
-    "name": "Tap and Hold",
-    "description": "Taps with a held beat before the change"
-   },
-   {
-    "name": "Cross Tap",
-    "description": "Taps with the foot crossing in front"
-   },
-   {
-    "name": "Travelling Tap",
-    "description": "Taps while moving forward and back"
-   },
-   {
-    "name": "Tap with Arms",
-    "description": "Taps joined with the arm movement"
-   }
-  ]
- },
- {
-  "name": "Natta",
-  "description": "Stretching steps: from araimandi the leg extends away from the body and the heel strikes the floor.",
-  "bols": "Tai · Yum · Tat · Ta",
-  "variations": [
-   {
-    "name": "Side Stretch",
-    "description": "Leg extended to the side, heel strikes the floor"
-   },
-   {
-    "name": "Front Stretch",
-    "description": "Leg stretched straight to the front"
-   },
-   {
-    "name": "Behind Stretch",
-    "description": "One foot placed behind the other with the heel raised"
-   },
-   {
-    "name": "Double Stretch",
-    "description": "Two stretches on each side"
-   },
-   {
-    "name": "Stretch with Arms",
-    "description": "Arms stretch out as the leg extends"
-   },
-   {
-    "name": "Stretch and Turn",
-    "description": "A quarter turn after the stretch"
-   },
-   {
-    "name": "Garuda Mandi Stretch",
-    "description": "Stretches in the garuda mandi stance"
-   },
-   {
-    "name": "Full Natta Phrase",
-    "description": "All the stretches joined in one phrase"
-   }
-  ]
- },
- {
-  "name": "Metta",
-  "description": "Stamping steps that strike the floor firmly with the full foot, held in araimandi.",
-  "bols": "Tai · Tai · Taam",
-  "variations": [
-   {
-    "name": "Single Stamp",
-    "description": "One full-foot stamp per beat"
-   },
-   {
-    "name": "Double Stamp",
-    "description": "Two quick stamps on each foot"
-   },
-   {
-    "name": "Stamp and Hold",
-    "description": "Stamp, then hold the beat in araimandi"
-   }
-  ]
- },
- {
-  "name": "Tatta Kuditta Metta",
-  "description": "A combination of the flat tap, the jump and the heel strike in one phrase.",
-  "bols": "Tai · Tai · Taa · Haa",
-  "variations": [
-   {
-    "name": "Tap, Jump, Stamp",
-    "description": "Flat tap, then a jump and a heel strike"
-   },
-   {
-    "name": "Double Tap Jump",
-    "description": "Two taps before the jump"
-   },
-   {
-    "name": "Jump with Turn",
-    "description": "The jump carries a quarter turn"
-   },
-   {
-    "name": "Full Combination",
-    "description": "All three actions joined in one phrase"
-   }
-  ]
- },
- {
-  "name": "Tirmanam",
-  "description": "A closing phrase, usually repeated three times, that ends a sequence of adavus.",
-  "bols": "Gi · Na · Tom / Tari · Kita · Tom",
-  "variations": [
-   {
-    "name": "First Tirmanam",
-    "description": "Gi Na Tom, repeated three times"
-   },
-   {
-    "name": "Second Tirmanam",
-    "description": "Tari Kita Tom, repeated three times"
-   },
-   {
-    "name": "Small Tirmanam",
-    "description": "A short closing phrase"
-   },
-   {
-    "name": "Big Tirmanam",
-    "description": "A longer closing phrase"
-   },
-   {
-    "name": "Tirmanam with Arms",
-    "description": "The closing phrase with arm movements"
-   }
-  ]
- },
- {
-  "name": "Kuditta Metta",
-  "description": "Jump on the toes, then strike the heels, all held in araimandi.",
-  "bols": "Tai · Hat · Tai · Hi",
-  "variations": [
-   {
-    "name": "Jump and Strike",
-    "description": "Jump on the toes, then strike the heels"
-   },
-   {
-    "name": "Forward Jump",
-    "description": "Jump travelling forward"
-   },
-   {
-    "name": "Side Jump",
-    "description": "Jump travelling sideways"
-   },
-   {
-    "name": "Double Jump",
-    "description": "Two jumps before the heel strike"
-   },
-   {
-    "name": "Jump with Arms",
-    "description": "Arms join the jump and strike"
-   }
-  ]
- },
- {
-  "name": "Visharu",
-  "description": "Sweeping, fan-like arm movements travelling with the feet.",
-  "bols": "Taa · Tai · Tai · Taa",
-  "variations": [
-   {
-    "name": "Slow Sweep",
-    "description": "Arms sweep out slowly with the feet"
-   },
-   {
-    "name": "Wide Sweep",
-    "description": "A bigger, fan-like arm movement"
-   },
-   {
-    "name": "Sweep with Turn",
-    "description": "The sweep carries a turn"
-   },
-   {
-    "name": "Double-Time Sweep",
-    "description": "The sweep at twice the speed"
-   },
-   {
-    "name": "Sweep and Close",
-    "description": "Sweep out, then gather the arms in"
-   }
-  ]
- },
- {
-  "name": "Shikhara",
-  "description": "A longer two-part phrase that rises through the first half and resolves in the second.",
-  "bols": "Tat · Tai (Tam) · Taa · Haa · Dhi · Tai (Tam) · Taa",
-  "variations": [
-   {
-    "name": "Rise",
-    "description": "The first half, Tat Tai Taa Haa"
-   },
-   {
-    "name": "Peak",
-    "description": "The held high point of the phrase"
-   },
-   {
-    "name": "Descent",
-    "description": "The second half, Dhi Tai Taa"
-   },
-   {
-    "name": "Full Phrase",
-    "description": "Both halves joined in one phrase"
-   }
-  ]
- },
- {
-  "name": "Sarikal",
-  "description": "Sliding steps that glide across the floor on bent knees.",
-  "bols": "Tai · Kat · Tai · Hi",
-  "variations": [
-   {
-    "name": "Slide Right",
-    "description": "Slide the foot to the right on bent knees"
-   },
-   {
-    "name": "Slide Left",
-    "description": "Slide to the left"
-   },
-   {
-    "name": "Double Slide",
-    "description": "Two slides before the change"
-   },
-   {
-    "name": "Slide with Arms",
-    "description": "Arms move with the slide"
-   },
-   {
-    "name": "Slide and Turn",
-    "description": "The slide ends in a turn"
-   }
-  ]
- },
- {
-  "name": "Mandi",
-  "description": "Steps taken in the lowered, half-sitting stance (mandi) for strength and control.",
-  "bols": "Tat · Tai · Taa",
-  "variations": [
-   {
-    "name": "Half-Sit Step",
-    "description": "Steps in the lowered mandi stance"
-   },
-   {
-    "name": "Half-Sit Travel",
-    "description": "Mandi steps that travel across the floor"
-   },
-   {
-    "name": "Half-Sit with Arms",
-    "description": "Arm movement added to the mandi steps"
-   }
-  ]
- },
- {
-  "name": "Peri",
-  "description": "Larger, travelling steps that cover the floor in turning patterns.",
-  "bols": "Tai · Hat · Tai · Hi",
-  "variations": [
-   {
-    "name": "Small Circle",
-    "description": "A small turning path"
-   },
-   {
-    "name": "Wide Circle",
-    "description": "A larger turning path"
-   },
-   {
-    "name": "Spiral",
-    "description": "The path spirals in and out"
-   },
-   {
-    "name": "Fast Turn",
-    "description": "A quick turn on the last beat"
-   },
-   {
-    "name": "Full Peri",
-    "description": "All the turning patterns joined"
-   }
-  ]
- },
- {
-  "name": "Tatti Mettu",
-  "description": "Also called Jati: footwork built from the syllables Ta Ka Di Mi.",
-  "bols": "Ta · Ka · Di · Mi",
-  "variations": [
-   {
-    "name": "Ta Ka Di Mi",
-    "description": "The basic four-syllable pattern"
-   },
-   {
-    "name": "Double Speed",
-    "description": "Ta Ka Di Mi at twice the speed"
-   },
-   {
-    "name": "Accent Pattern",
-    "description": "Stress on Ta and Di"
-   },
-   {
-    "name": "Tisra Jati",
-    "description": "The syllables grouped in threes"
-   },
-   {
-    "name": "Mixed Jati",
-    "description": "Different groupings joined together"
-   }
-  ]
- }
+    {
+        "name": "Tatta",
+        "description": "Flat foot strikes in araimandi, alternating right and left. The most basic unit of Bharatanatyam.",
+        "bols": "Tai · Ya · Tai",
+        "variations": [
+            {
+                "name": "One Tap",
+                "description": "One flat tap on each foot, right then left",
+                "video": "Thattadavu1",
+                "steps": [
+                    "thatta v1 gif1",
+                    "thatta v1 gif2",
+                    "thatta v1 gif3"
+                ],
+                "practiceAudio": "Thatta v1 audio"
+            },
+            {
+                "name": "Two Taps",
+                "description": "Two taps on each foot before changing",
+                "video": "Thattadavu2"
+            },
+            {
+                "name": "Three Taps",
+                "description": "Three taps on each foot",
+                "video": "Thattadavu3"
+            },
+            {
+                "name": "Four Taps",
+                "description": "Four taps on each foot",
+                "video": "Thattadavu4"
+            },
+            {
+                "name": "Tap and Hold",
+                "description": "Taps with a held beat before the change"
+            },
+            {
+                "name": "Cross Tap",
+                "description": "Taps with the foot crossing in front"
+            },
+            {
+                "name": "Travelling Tap",
+                "description": "Taps while moving forward and back"
+            },
+            {
+                "name": "Tap with Arms",
+                "description": "Taps joined with the arm movement"
+            }
+        ]
+    },
+    {
+        "name": "Natta",
+        "description": "Stretching steps: from araimandi the leg extends away from the body and the heel strikes the floor.",
+        "bols": "Tai · Yum · Tat · Ta",
+        "variations": [
+            {
+                "name": "Side Stretch",
+                "description": "Leg extended to the side, heel strikes the floor"
+            },
+            {
+                "name": "Front Stretch",
+                "description": "Leg stretched straight to the front"
+            },
+            {
+                "name": "Behind Stretch",
+                "description": "One foot placed behind the other with the heel raised"
+            },
+            {
+                "name": "Double Stretch",
+                "description": "Two stretches on each side"
+            },
+            {
+                "name": "Stretch with Arms",
+                "description": "Arms stretch out as the leg extends"
+            },
+            {
+                "name": "Stretch and Turn",
+                "description": "A quarter turn after the stretch"
+            },
+            {
+                "name": "Garuda Mandi Stretch",
+                "description": "Stretches in the garuda mandi stance"
+            },
+            {
+                "name": "Full Natta Phrase",
+                "description": "All the stretches joined in one phrase"
+            }
+        ]
+    },
+    {
+        "name": "Metta",
+        "description": "Stamping steps that strike the floor firmly with the full foot, held in araimandi.",
+        "bols": "Tai · Tai · Taam",
+        "variations": [
+            {
+                "name": "Single Stamp",
+                "description": "One full-foot stamp per beat"
+            },
+            {
+                "name": "Double Stamp",
+                "description": "Two quick stamps on each foot"
+            },
+            {
+                "name": "Stamp and Hold",
+                "description": "Stamp, then hold the beat in araimandi"
+            }
+        ]
+    },
+    {
+        "name": "Tatta Kuditta Metta",
+        "description": "A combination of the flat tap, the jump and the heel strike in one phrase.",
+        "bols": "Tai · Tai · Taa · Haa",
+        "variations": [
+            {
+                "name": "Tap, Jump, Stamp",
+                "description": "Flat tap, then a jump and a heel strike"
+            },
+            {
+                "name": "Double Tap Jump",
+                "description": "Two taps before the jump"
+            },
+            {
+                "name": "Jump with Turn",
+                "description": "The jump carries a quarter turn"
+            },
+            {
+                "name": "Full Combination",
+                "description": "All three actions joined in one phrase"
+            }
+        ]
+    },
+    {
+        "name": "Teermanam",
+        "description": "A closing phrase, usually repeated three times, that ends a sequence of adavus.",
+        "bols": "Gi · Na · Tom / Tari · Kita · Tom",
+        "variations": [
+            {
+                "name": "First Teermanam",
+                "description": "Gi Na Tom, repeated three times"
+            },
+            {
+                "name": "Second Teermanam",
+                "description": "Tari Kita Tom, repeated three times"
+            },
+            {
+                "name": "Small Teermanam",
+                "description": "A short closing phrase"
+            },
+            {
+                "name": "Big Teermanam",
+                "description": "A longer closing phrase"
+            },
+            {
+                "name": "Teermanam with Arms",
+                "description": "The closing phrase with arm movements"
+            }
+        ]
+    },
+    {
+        "name": "Kuditta Metta",
+        "description": "Jump on the toes, then strike the heels, all held in araimandi.",
+        "bols": "Tai · Hat · Tai · Hi",
+        "variations": [
+            {
+                "name": "Jump and Strike",
+                "description": "Jump on the toes, then strike the heels"
+            },
+            {
+                "name": "Forward Jump",
+                "description": "Jump travelling forward"
+            },
+            {
+                "name": "Side Jump",
+                "description": "Jump travelling sideways"
+            },
+            {
+                "name": "Double Jump",
+                "description": "Two jumps before the heel strike"
+            },
+            {
+                "name": "Jump with Arms",
+                "description": "Arms join the jump and strike"
+            }
+        ]
+    },
+    {
+        "name": "Visharu",
+        "description": "Sweeping, fan-like arm movements travelling with the feet.",
+        "bols": "Taa · Tai · Tai · Taa",
+        "variations": [
+            {
+                "name": "Slow Sweep",
+                "description": "Arms sweep out slowly with the feet"
+            },
+            {
+                "name": "Wide Sweep",
+                "description": "A bigger, fan-like arm movement"
+            },
+            {
+                "name": "Sweep with Turn",
+                "description": "The sweep carries a turn"
+            },
+            {
+                "name": "Double-Time Sweep",
+                "description": "The sweep at twice the speed"
+            },
+            {
+                "name": "Sweep and Close",
+                "description": "Sweep out, then gather the arms in"
+            }
+        ]
+    },
+    {
+        "name": "Shikhara",
+        "description": "A longer two-part phrase that rises through the first half and resolves in the second.",
+        "bols": "Tat · Tai (Tam) · Taa · Haa · Dhi · Tai (Tam) · Taa",
+        "variations": [
+            {
+                "name": "Rise",
+                "description": "The first half, Tat Tai Taa Haa"
+            },
+            {
+                "name": "Peak",
+                "description": "The held high point of the phrase"
+            },
+            {
+                "name": "Descent",
+                "description": "The second half, Dhi Tai Taa"
+            },
+            {
+                "name": "Full Phrase",
+                "description": "Both halves joined in one phrase"
+            }
+        ]
+    },
+    {
+        "name": "Sarikal",
+        "description": "Sliding steps that glide across the floor on bent knees.",
+        "bols": "Tai · Kat · Tai · Hi",
+        "variations": [
+            {
+                "name": "Slide Right",
+                "description": "Slide the foot to the right on bent knees"
+            },
+            {
+                "name": "Slide Left",
+                "description": "Slide to the left"
+            },
+            {
+                "name": "Double Slide",
+                "description": "Two slides before the change"
+            },
+            {
+                "name": "Slide with Arms",
+                "description": "Arms move with the slide"
+            },
+            {
+                "name": "Slide and Turn",
+                "description": "The slide ends in a turn"
+            }
+        ]
+    },
+    {
+        "name": "Mandi",
+        "description": "Steps taken in the lowered, half-sitting stance (mandi) for strength and control.",
+        "bols": "Tat · Tai · Taa",
+        "variations": [
+            {
+                "name": "Half-Sit Step",
+                "description": "Steps in the lowered mandi stance"
+            },
+            {
+                "name": "Half-Sit Travel",
+                "description": "Mandi steps that travel across the floor"
+            },
+            {
+                "name": "Half-Sit with Arms",
+                "description": "Arm movement added to the mandi steps"
+            }
+        ]
+    },
+    {
+        "name": "Peri",
+        "description": "Larger, travelling steps that cover the floor in turning patterns.",
+        "bols": "Tai · Hat · Tai · Hi",
+        "variations": [
+            {
+                "name": "Small Circle",
+                "description": "A small turning path"
+            },
+            {
+                "name": "Wide Circle",
+                "description": "A larger turning path"
+            },
+            {
+                "name": "Spiral",
+                "description": "The path spirals in and out"
+            },
+            {
+                "name": "Fast Turn",
+                "description": "A quick turn on the last beat"
+            },
+            {
+                "name": "Full Peri",
+                "description": "All the turning patterns joined"
+            }
+        ]
+    },
+    {
+        "name": "Tatti Mettu",
+        "description": "Also called Jati: footwork built from the syllables Ta Ka Di Mi.",
+        "bols": "Ta · Ka · Di · Mi",
+        "variations": [
+            {
+                "name": "Ta Ka Di Mi",
+                "description": "The basic four-syllable pattern"
+            },
+            {
+                "name": "Double Speed",
+                "description": "Ta Ka Di Mi at twice the speed"
+            },
+            {
+                "name": "Accent Pattern",
+                "description": "Stress on Ta and Di"
+            },
+            {
+                "name": "Tisra Jati",
+                "description": "The syllables grouped in threes"
+            },
+            {
+                "name": "Mixed Jati",
+                "description": "Different groupings joined together"
+            }
+        ]
+    }
 ]

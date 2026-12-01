@@ -29,7 +29,7 @@ final class MudraFlowViewModel {
     var isBurstVisible: Bool = false
 
     static let requiredPracticeAccuracy: Double = 90.0
-    static let requiredHoldSeconds: Double = 5.0
+    static let requiredHoldSeconds: Double = 3.0
 
     // Camera Practice State
     var cameraAccuracy: Double = 0
@@ -482,7 +482,7 @@ final class MudraFlowViewModel {
         leftHandComponent = update.leftComponent
         rightHandComponent = update.rightComponent
 
-        // Require >= 90% accuracy held continuously for 5.0 seconds.
+        // Require >= 90% accuracy held continuously for 3.0 seconds.
         if update.isMatch && update.accuracy >= Self.requiredPracticeAccuracy {
             if let start = matchStartTime {
                 let held = now - start
