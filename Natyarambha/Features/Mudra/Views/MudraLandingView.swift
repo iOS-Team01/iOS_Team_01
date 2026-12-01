@@ -144,14 +144,12 @@ struct MudraLandingView: View {
 
                 // Content stack inside the filled disc
                 VStack(spacing: 2) {
-                    HandGlyphView(
-                        code: isTop ? "22200" : "21111",
-                        pair: !isTop,
-                        color: palette.acc,
-                        lineWidth: 2.2,
-                        height: isTop ? 62 : 58
-                    )
-                    .padding(.bottom, 2)
+                    Image(isTop ? "AsamyuktaHand" : "SamyuktaHand")
+                        .resizable()
+                        .scaledToFit()
+                        .frame(height: isTop ? 68 : 74)
+                        .shadow(color: Color.black.opacity(0.45), radius: 6, y: 3)
+                        .padding(.bottom, 2)
 
                     Text(family.key)
                         .cssFont(28, .light, tracking: -0.01)
