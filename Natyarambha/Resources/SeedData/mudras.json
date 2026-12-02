@@ -1,0 +1,2219 @@
+[
+ {
+  "key": "Asamyukta",
+  "caption": "Single hand mudras",
+  "subtitle": "28 single hand mudras",
+  "mudras": [
+   {
+    "name": "Pataka",
+    "meaning": "The flag",
+    "code": "21111",
+    "shloka": "",
+    "viniyogas": [
+     {
+      "name": "Natyarambhae",
+      "meaning": "At the beginning of dance",
+      "usage": "Both hands are held in Pataka and brought together in front of the chest as the dancer begins; it is the first hasta of the Natyarambha position that opens many items."
+     },
+     {
+      "name": "Varivahae",
+      "meaning": "Clouds",
+      "usage": "The palms face down and float slowly overhead from side to side, the eyes following, to show clouds drifting across the sky, often before a rain scene."
+     },
+     {
+      "name": "Vanae",
+      "meaning": "Forest",
+      "usage": "Both hands in Pataka are raised side by side and spread outward at shoulder height, fingers up, to suggest a wide stretch of trees in a forest."
+     },
+     {
+      "name": "Vastunishedhanae",
+      "meaning": "Denial of objects",
+      "usage": "The hand is pushed forward, palm out, with a slight shake of the head, to say 'no' or to refuse something offered by another character."
+     },
+     {
+      "name": "Kuchastalae",
+      "meaning": "Bosom",
+      "usage": "Both hands are placed in front of the chest, palms inward, to show the bosom; used gracefully in descriptions of a nayika's beauty."
+     },
+     {
+      "name": "Nishayam",
+      "meaning": "Night",
+      "usage": "Both hands, palms facing down, are crossed in front of the face and drawn apart slowly to show darkness falling and night setting in."
+     },
+     {
+      "name": "Nadyam",
+      "meaning": "River",
+      "usage": "The palms face down and move forward in a gentle wave, one after the other, to show a river flowing; common in songs on the Ganga or Kaveri."
+     },
+     {
+      "name": "Amaramandalae",
+      "meaning": "Realm of divinity",
+      "usage": "The hand is raised high, palm upward, and circled above the head while the eyes look up, to show the heavens where the gods live."
+     },
+     {
+      "name": "Turangae",
+      "meaning": "Horse",
+      "usage": "The hand is held in front at chest level and moved up and down in a galloping rhythm to show a horse, often as Krishna's or a king's mount."
+     },
+     {
+      "name": "Khandanae",
+      "meaning": "Cutting",
+      "usage": "The hand cuts downward or across like a blade, sharply, to show something being cut or chopped."
+     },
+     {
+      "name": "Vayo",
+      "meaning": "Wind",
+      "usage": "The palms sway lightly from side to side at face level, the body swaying with them, to show the wind blowing."
+     },
+     {
+      "name": "Shayanae",
+      "meaning": "To sleep",
+      "usage": "The hand is placed under the tilted cheek, palm up, eyes closing, to show a character going to sleep."
+     },
+     {
+      "name": "Gamanodyamae",
+      "meaning": "To show one is going",
+      "usage": "The hand moves forward and outward, palm facing down, as the feet step out, to show that a person is about to set off or go."
+     },
+     {
+      "name": "Pratapae",
+      "meaning": "Prowess",
+      "usage": "Pataka is held strongly at shoulder level with a firm chest and steady gaze, to show the valour and power of a hero or king."
+     },
+     {
+      "name": "Prasadae",
+      "meaning": "Bless",
+      "usage": "The palm is raised facing the audience, as in the abhaya pose of a deity, to show a god or guru giving blessings."
+     },
+     {
+      "name": "Chandrikayam",
+      "meaning": "Moonlight",
+      "usage": "Both palms open upward and spread slowly from the face outward, the eyes softening, to show moonlight spreading over the land."
+     },
+     {
+      "name": "Ghanatapae",
+      "meaning": "Fierce heat",
+      "usage": "The palm faces down above the head and quivers, the face showing discomfort, to show the scorching heat of the sun."
+     },
+     {
+      "name": "Kavatapatanae",
+      "meaning": "Pushing and opening the doors",
+      "usage": "Both hands push forward, palms out, then separate to the sides, to show doors being pushed and thrown open, as at a temple or palace gate."
+     },
+     {
+      "name": "Saptavibhaktyarthae",
+      "meaning": "Seven case endings",
+      "usage": "The hand turns in seven small steps, a grammatical gesture used in recitation, to indicate the seven case endings (vibhaktis) of Sanskrit."
+     },
+     {
+      "name": "Tarangakae",
+      "meaning": "Ripples",
+      "usage": "The palm faces down and moves forward in small, quick undulations to show ripples on the surface of water."
+     },
+     {
+      "name": "Vidhi",
+      "meaning": "Street",
+      "usage": "The hand traces a straight path forward at waist level, palm down, to show a street or road running ahead."
+     },
+     {
+      "name": "Praveshabhavepi",
+      "meaning": "Entering the lane",
+      "usage": "The hand moves forward and then turns aside, the body following, to show someone entering a narrow lane."
+     },
+     {
+      "name": "Samtvae",
+      "meaning": "Equanimity",
+      "usage": "Both hands are held level, palms down, and spread slowly to the sides with a calm face, to show balance and equanimity."
+     },
+     {
+      "name": "Angaragakae",
+      "meaning": "Smearing oneself",
+      "usage": "The palm strokes the arm or body to show applying sandal paste, turmeric or other unguents while dressing up."
+     },
+     {
+      "name": "Atmarthae",
+      "meaning": "Oneself",
+      "usage": "The hand is placed on one's own chest to say 'I' or 'myself'."
+     },
+     {
+      "name": "Shapathae",
+      "meaning": "Taking oath",
+      "usage": "The palm is raised to the side at shoulder height, as when swearing, to show someone taking a solemn oath or vow."
+     },
+     {
+      "name": "Tushnibhavnidharshanae",
+      "meaning": "Silence",
+      "usage": "The hand is placed lightly near the lips or held still in front of the face to show silence or to ask for quiet."
+     },
+     {
+      "name": "Talapatrae",
+      "meaning": "Palm leaf",
+      "usage": "The palm faces up and is held flat in front of the chest like a page, to show a palm-leaf manuscript or letter being read."
+     },
+     {
+      "name": "Khetae",
+      "meaning": "Shield",
+      "usage": "The forearm is raised across the body with the palm facing outward, to show a warrior's shield, often paired with a sword hand."
+     },
+     {
+      "name": "Dravyadishparshanae",
+      "meaning": "Touching objects",
+      "usage": "The palm reaches out and touches lightly, to show a character touching or feeling an object."
+     },
+     {
+      "name": "Ashirvadekriyayam",
+      "meaning": "To bless",
+      "usage": "The palm is raised gently toward a person, sometimes moving over their head, to show elders or gods blessing someone."
+     },
+     {
+      "name": "Nrupashreshthasya bhavanae",
+      "meaning": "An ideal king",
+      "usage": "Pataka is held upright with a dignified bearing and the chest lifted, to show a noble and ideal king."
+     },
+     {
+      "name": "Tatra tatreti vachanay",
+      "meaning": "To this and that, showing location",
+      "usage": "The hand points with the palm to one place and then another, to say 'here and there' or to show where something is."
+     },
+     {
+      "name": "Sindhau",
+      "meaning": "Sea",
+      "usage": "Both hands move forward in large, rolling waves, wider than for a river, to show the vast sea."
+     },
+     {
+      "name": "Sukrutikramae",
+      "meaning": "Series of meritorious actions",
+      "usage": "The hand moves forward step by step with a pious expression, to show a series of good and meritorious deeds."
+     },
+     {
+      "name": "Sambhodhanae",
+      "meaning": "To address someone",
+      "usage": "The hand is extended toward another character, palm open, to call or address them."
+     },
+     {
+      "name": "Purogepi",
+      "meaning": "Step forward",
+      "usage": "The hand moves forward as the dancer steps ahead, to show someone stepping forward or coming ahead."
+     },
+     {
+      "name": "Khadga",
+      "meaning": "Sword",
+      "usage": "The hand is held stiffly upright like a blade, usually with the other hand in Mushti at the hilt, to show a sword."
+     },
+     {
+      "name": "Rupasya dharane",
+      "meaning": "Meditate on the form",
+      "usage": "The hands are held still before the chest with eyes half closed, to show meditating on the form of a deity."
+     },
+     {
+      "name": "Masae",
+      "meaning": "Month",
+      "usage": "The hand is turned and counted in a cycle, to show the passing of a month."
+     },
+     {
+      "name": "Samvatsaray",
+      "meaning": "Year",
+      "usage": "The hand makes a larger circular movement than for a month, to show the passing of a whole year."
+     },
+     {
+      "name": "Varshadine",
+      "meaning": "A drizzly day",
+      "usage": "The palms face down and flutter downward with small finger movements, to show light rain or a drizzly day."
+     },
+     {
+      "name": "Sammarjanae",
+      "meaning": "Sweeping with a broom",
+      "usage": "The hand sweeps low from side to side, the body bending, to show sweeping the floor with a broom."
+     }
+    ]
+   },
+   {
+    "name": "Tripataka",
+    "meaning": "The three-part flag",
+    "code": "21101",
+    "shloka": "Makutae Vrikshabhaveshu Vajrae Tadharavasavae / Ketake Kusumae Deepae Vanihjwala Vijrambhanae / Kapotae Patralekhyayam Banarthae Parivrtanae / Yujyatay Tripatakoyam Kathito Bharatouttamayhi",
+    "viniyogas": [
+     {
+      "name": "Makutae",
+      "meaning": "A crown",
+      "usage": "Both hands in Tripataka are placed above the head, fingers tips touching, to show a crown on the head of a king or god."
+     },
+     {
+      "name": "Vriksha bhaveshu",
+      "meaning": "A tree",
+      "usage": "The arms are raised in Tripataka above the head and spread like branches to show a tall tree."
+     },
+     {
+      "name": "Vajray",
+      "meaning": "Thunder",
+      "usage": "The hand flashes downward in a zigzag from above with a startled face, to show thunder or a thunderbolt."
+     },
+     {
+      "name": "Tadharavasavae",
+      "meaning": "Lord Indra",
+      "usage": "Tripataka is held proudly above the head as a crown with the other hand showing the vajra, to show Indra, king of the gods."
+     },
+     {
+      "name": "Ketake kusumae",
+      "meaning": "Ketaki flower",
+      "usage": "The hand is held near the hair or at chest height as if holding a bloom, to show the fragrant ketaki flower."
+     },
+     {
+      "name": "Deepae",
+      "meaning": "A lamp",
+      "usage": "The hand is held before the face with a gentle circling, the eyes lit, to show a lamp being carried or waved."
+     },
+     {
+      "name": "Vanihjwala vijrambhanae",
+      "meaning": "Fire",
+      "usage": "The fingers flicker upward from the waist to above the head, to show leaping flames of fire."
+     },
+     {
+      "name": "Kapotae",
+      "meaning": "A pigeon",
+      "usage": "Tripataka is moved in a fluttering, cooing manner near the chest to show a pigeon or dove."
+     },
+     {
+      "name": "Patralekhayam",
+      "meaning": "Writing",
+      "usage": "The ring finger is moved as if writing on a leaf held in the other hand, to show someone writing a letter or a verse."
+     },
+     {
+      "name": "Banarthae",
+      "meaning": "An arrow",
+      "usage": "The hand is held straight and thrust forward to show an arrow in flight."
+     },
+     {
+      "name": "Parivrtanae",
+      "meaning": "Circular movement",
+      "usage": "The hand turns round in a circle to show turning around or a circular movement."
+     }
+    ]
+   },
+   {
+    "name": "Ardhapataka",
+    "meaning": "The half flag",
+    "code": "21100",
+    "shloka": "Pallave Palake Teerae Ubhayoriti Vachake / Krakache Churikayam Cha Dhvaje Gopurashringayoho / Yujyate Ardhapatakoyam Tattatkarmaprayogake",
+    "viniyogas": [
+     {
+      "name": "Pallavae",
+      "meaning": "Leaves",
+      "usage": "The hand is held up with the fingers fluttering slightly, to show tender young leaves on a tree."
+     },
+     {
+      "name": "Palakae",
+      "meaning": "A board or a slab",
+      "usage": "The hand is held flat and steady, palm out, to show a board, slab or writing tablet."
+     },
+     {
+      "name": "Teerae",
+      "meaning": "Bank of the river",
+      "usage": "The hand moves along a line at waist level to show the bank of a river where a character stands or walks."
+     },
+     {
+      "name": "Ubhayoriti vachakae",
+      "meaning": "To indicate both",
+      "usage": "The hand turns to show one side and then the other to say 'both'."
+     },
+     {
+      "name": "Krakachae",
+      "meaning": "A saw blade",
+      "usage": "The hand moves back and forth in a sawing action to show a saw blade."
+     },
+     {
+      "name": "Churikayam",
+      "meaning": "Knife",
+      "usage": "The hand is held like a short blade and moved in a stabbing or cutting action to show a knife or dagger."
+     },
+     {
+      "name": "Dhvajae",
+      "meaning": "Banner or flag",
+      "usage": "The hand is held aloft and waved gently to show a banner or flag flying, as on a chariot or temple."
+     },
+     {
+      "name": "Gopura",
+      "meaning": "Tower",
+      "usage": "Both hands are raised together, fingertips meeting in a point, to show a temple tower or gopuram."
+     },
+     {
+      "name": "Shringayoho",
+      "meaning": "Animal horn",
+      "usage": "The hands are placed at the sides of the head pointing upward to show an animal's horns, as for a bull or deer."
+     }
+    ]
+   },
+   {
+    "name": "Kartarimukha",
+    "meaning": "The scissor face",
+    "code": "21100x",
+    "shloka": "Stripumshayoshtu Vishaleshe Vipharyasapadepi Va / Luntanenayanante Cha Marane Bhedabhavane / Vidhudarthe Api Ekshayavirahe Patane Tatha / Latayam Yujyate Yasthu Sa Karah Kartarimukhaha",
+    "viniyogas": [
+     {
+      "name": "Stripumshayoshtu vishaleshe",
+      "meaning": "Separation of a couple",
+      "usage": "Both hands start together and then draw apart with a sad face, to show a man and woman being separated."
+     },
+     {
+      "name": "Viparyasapdepi va",
+      "meaning": "Opposition",
+      "usage": "The fingers face away from each other and the head turns aside to show opposition or disagreement."
+     },
+     {
+      "name": "Luntane",
+      "meaning": "To roll",
+      "usage": "The hand rolls over and over to show rolling, as of a ball or a body on the ground."
+     },
+     {
+      "name": "Nayanante cha",
+      "meaning": "Corner of an eye",
+      "usage": "The index finger points to the corner of the eye to show a sidelong glance."
+     },
+     {
+      "name": "Marane",
+      "meaning": "Death",
+      "usage": "The hand drops sharply downward with the eyes closing to show death."
+     },
+     {
+      "name": "Bhedabhavane",
+      "meaning": "Alienating",
+      "usage": "The fingers are pulled apart to show two people being turned against each other."
+     },
+     {
+      "name": "Vidhudarthe",
+      "meaning": "Lightning",
+      "usage": "The hand flashes quickly across the sky in a zigzag to show lightning."
+     },
+     {
+      "name": "Ekshayavirahe",
+      "meaning": "Separation of the beloved",
+      "usage": "The hand is drawn away from the heart with a longing face to show a lover separated from the beloved."
+     },
+     {
+      "name": "Patane",
+      "meaning": "Falling",
+      "usage": "The hand drops from above toward the floor to show something falling."
+     },
+     {
+      "name": "Lataayam",
+      "meaning": "Creeper",
+      "usage": "The hand moves upward in curls and twists to show a creeper climbing."
+     }
+    ]
+   },
+   {
+    "name": "Mayura",
+    "meaning": "The peacock",
+    "code": "20110",
+    "shloka": "Mayurasye Latayam Cha Shakune Vamane Tatha / Alakasyapa Nayane Lalatatilakeshu Cha / Nadhyudhakasya Nikshepe Shastravade Prasidhake / Evamartheshu Yujyante Mayurakarabhavanah",
+    "viniyogas": [
+     {
+      "name": "Mayurasye",
+      "meaning": "Peacock",
+      "usage": "The hand is held above the head with the fingers fanned behind to show the peacock's crest and the body sways proudly, often in songs of Krishna."
+     },
+     {
+      "name": "Lataayaam",
+      "meaning": "Creeper",
+      "usage": "The hand curls upward in a winding path to show a creeper climbing a tree."
+     },
+     {
+      "name": "Shakune",
+      "meaning": "Bird",
+      "usage": "The hand flutters forward as if in flight to show a bird."
+     },
+     {
+      "name": "Vamane",
+      "meaning": "Vomiting",
+      "usage": "The hand comes away from the mouth with a disgusted face to show vomiting."
+     },
+     {
+      "name": "Alakasyapa",
+      "meaning": "Separating the hair locks",
+      "usage": "The fingers are used near the forehead to part the locks of hair, a graceful act of a nayika."
+     },
+     {
+      "name": "Nayane",
+      "meaning": "Eyes",
+      "usage": "The hand is held near the eyes to draw attention to the eyes or to show them being decorated."
+     },
+     {
+      "name": "Lalatatilakeshu",
+      "meaning": "Applying tilak on the forehead",
+      "usage": "The ring finger touches the forehead to show putting on a tilak or bindi."
+     },
+     {
+      "name": "Nadhyudhakasya nikshepe",
+      "meaning": "Sprinkling river water",
+      "usage": "The fingers flick outward to show sprinkling sacred river water."
+     },
+     {
+      "name": "Shastravaade",
+      "meaning": "Discussing the Shastras",
+      "usage": "The hand moves in front of the face as in debate to show scholars discussing the shastras."
+     },
+     {
+      "name": "Prasidhake",
+      "meaning": "Something famous",
+      "usage": "The hand is raised and held still to show that someone or something is famous."
+     }
+    ]
+   },
+   {
+    "name": "Ardhachandra",
+    "meaning": "The half moon",
+    "code": "11111x",
+    "shloka": "Chandrae Krishnashtami Bhaji Galahastarthakepi Cha / Bhallayudhe Devatanam-Abhishechana-Karmani / Bhukapatre Cha Udbhave Katyam Chintayam Atmavachake / Dhyane Cha Prarthane Chape Anganam Sparshane Tatha / Prakrutanam Namaskare Ardhachandro Niyujyate",
+    "viniyogas": [
+     {
+      "name": "Chandrae",
+      "meaning": "Moon",
+      "usage": "The hand is raised to the side above the head with the eyes looking up to show the half moon in the sky."
+     },
+     {
+      "name": "Krishnashtami bhaji",
+      "meaning": "The eight phases of the waning fortnight of the moon",
+      "usage": "The hand is held to the side and turned slowly to show the eighth day of the waning moon."
+     },
+     {
+      "name": "Galahastarthakepi cha",
+      "meaning": "A hand seizing the throat",
+      "usage": "The hand grips forward at neck height as if seizing someone by the throat, to show a forceful or angry act."
+     },
+     {
+      "name": "Bhallayudhe",
+      "meaning": "Spear",
+      "usage": "The arm is extended with the hand held like a spearhead to show a spear."
+     },
+     {
+      "name": "Devatanam-abhishechana-karmani",
+      "meaning": "Consecrating and bathing the idol of a God",
+      "usage": "Both hands pour down over an imagined image to show bathing and consecrating an idol."
+     },
+     {
+      "name": "Bhukapatre",
+      "meaning": "A dining plate",
+      "usage": "The palm is held flat at waist level to show a plate of food."
+     },
+     {
+      "name": "Udbhave",
+      "meaning": "Source or beginning",
+      "usage": "The hand rises up from below to show where something begins or springs from."
+     },
+     {
+      "name": "Katyam",
+      "meaning": "Waist",
+      "usage": "The hands are placed on the waist to show the waist or a hand-on-hip pose."
+     },
+     {
+      "name": "Chintayam",
+      "meaning": "Worries",
+      "usage": "The hand is placed at the cheek with a pensive face to show worry."
+     },
+     {
+      "name": "Atmavachake",
+      "meaning": "Contemplation",
+      "usage": "The hand is held near the chest with a thoughtful look to show deep thought about oneself."
+     },
+     {
+      "name": "Dhyane",
+      "meaning": "Meditation",
+      "usage": "Both hands are held at the chest with the eyes turned inward to show meditation."
+     },
+     {
+      "name": "Prarthane",
+      "meaning": "Prayers",
+      "usage": "The hands are joined or raised with a devout face to show prayer."
+     },
+     {
+      "name": "Anganam sparshane tatha",
+      "meaning": "Touching ones limbs",
+      "usage": "The hand touches the dancer's own limbs to point to parts of the body."
+     },
+     {
+      "name": "Prakrutanam namaskare",
+      "meaning": "Accosting ordinary people",
+      "usage": "The hand is waved casually forward to show speaking to ordinary people or a crowd."
+     }
+    ]
+   },
+   {
+    "name": "Arala",
+    "meaning": "The bent one",
+    "code": "22111",
+    "shloka": "Vishadhya-Amruta Paneshu Prachanda Pavanepicha",
+    "viniyogas": [
+     {
+      "name": "Vishadhya-amruta paneshu",
+      "meaning": "Drinking poison, nectar etc",
+      "usage": "The hand is brought to the lips as if lifting a cup, to show drinking poison, as Shiva did, or drinking nectar."
+     },
+     {
+      "name": "Prachanda pavanepicha",
+      "meaning": "Violent wind",
+      "usage": "The hand sways forcefully with the body to show a strong wind or storm."
+     }
+    ]
+   },
+   {
+    "name": "Shukatunda",
+    "meaning": "The parrot’s beak",
+    "code": "20100",
+    "shloka": "Bhaana Prayoogae Kuntharthae Aalayasya Smritikrame / Marmookthyam Ugrabhaveshu Shukatundoni Yujyate",
+    "viniyogas": [
+     {
+      "name": "Bhaana prayoogae",
+      "meaning": "Shooting of an arrow",
+      "usage": "The hand is drawn back to the ear and released forward to show shooting an arrow, often for Rama or Arjuna."
+     },
+     {
+      "name": "Kuntharthae",
+      "meaning": "Spear",
+      "usage": "The hand is thrust forward to show throwing a spear."
+     },
+     {
+      "name": "Aalayasya smritikrame",
+      "meaning": "Remembering ones abode",
+      "usage": "The hand is placed at the chest and the eyes look far away to show remembering one's home."
+     },
+     {
+      "name": "Marmookthyam",
+      "meaning": "Saying of mystic things",
+      "usage": "The hand is held near the lips to show speaking secret or mystic words."
+     },
+     {
+      "name": "Ugrabhava",
+      "meaning": "A violent mood",
+      "usage": "The hand is held sharply with an angry face to show a fierce, violent mood."
+     }
+    ]
+   },
+   {
+    "name": "Mushti",
+    "meaning": "The fist",
+    "code": "00000",
+    "shloka": "Shtirae Kachagrahae Daarthyae Vasthvadeenaam Cha Dharanae / Mallanam Yudha Bhavaepi Mushti Hasto Ya Mishyate",
+    "viniyogas": [
+     {
+      "name": "Shtirae",
+      "meaning": "Steadiness",
+      "usage": "The fist is held firm at the chest with a steady stance to show firmness and stability."
+     },
+     {
+      "name": "Kachagrahae",
+      "meaning": "Grasping ones hair",
+      "usage": "The fist pulls back from the head to show grabbing someone by the hair, as in the Draupadi episode."
+     },
+     {
+      "name": "Daarthyae",
+      "meaning": "Courage",
+      "usage": "The fist is held up with the chest out to show courage."
+     },
+     {
+      "name": "Vasthvadeenaam cha dharanae",
+      "meaning": "Holding objects",
+      "usage": "The fist is closed to show holding an object such as a stick or rope."
+     },
+     {
+      "name": "Mallanam yudha bhavaepi",
+      "meaning": "Wrestling",
+      "usage": "Both fists are raised facing each other to show wrestlers in combat."
+     }
+    ]
+   },
+   {
+    "name": "Shikhara",
+    "meaning": "The peak",
+    "code": "10000",
+    "shloka": "Madhanae Karmukhae Sthambae Nishchayae Pithrukarmani / Oshtae Pravishtaroopae Cha Radhanae Prashnabhavanae / Lingae Naastheetivachanae Smaranae Abhinayantikae / Katibhandhakarshanae Cha Parirambhavidikramae / Gantaninadhae Sikharo Yujyate Bharata Dibi",
+    "viniyogas": [
+     {
+      "name": "Madhanae",
+      "meaning": "God of love",
+      "usage": "Shikhara is held up as a bow, with the other hand drawing the string, to show Manmatha, the god of love, with his sugarcane bow."
+     },
+     {
+      "name": "Karmukhae",
+      "meaning": "Bow",
+      "usage": "The hand is held upright like the bow's end while the other hand draws, to show a bow."
+     },
+     {
+      "name": "Sthambae",
+      "meaning": "Pillar",
+      "usage": "The thumb points straight up to show a pillar."
+     },
+     {
+      "name": "Nishchayae",
+      "meaning": "Certainty",
+      "usage": "The hand is held firmly upright with a nod to show certainty or a firm decision."
+     },
+     {
+      "name": "Pithrukarmani",
+      "meaning": "Offering to ancestors",
+      "usage": "The thumb tilts downward as if pouring to show offerings to ancestors."
+     },
+     {
+      "name": "Oshtae",
+      "meaning": "Lips",
+      "usage": "The thumb is brought near the lips to show the lips."
+     },
+     {
+      "name": "Pravishtaroopae",
+      "meaning": "To pour liquid",
+      "usage": "The thumb points downward as if from a jug to show pouring liquid."
+     },
+     {
+      "name": "Radhanae",
+      "meaning": "Teeth",
+      "usage": "The thumb is placed near the mouth to show the teeth."
+     },
+     {
+      "name": "Prashnabhavanae",
+      "meaning": "Questioning",
+      "usage": "The hand is turned with raised eyebrows to ask a question."
+     },
+     {
+      "name": "Lingae",
+      "meaning": "Shiva Lingam",
+      "usage": "The thumb is held upright, sometimes over Pataka, to show the Shiva Lingam."
+     },
+     {
+      "name": "Naastheetivachanae",
+      "meaning": "Denying",
+      "usage": "The thumb is shaken from side to side to say 'no' or deny something."
+     },
+     {
+      "name": "Smaranae",
+      "meaning": "Remembrance",
+      "usage": "The hand is placed near the temple with a distant look to show remembering."
+     },
+     {
+      "name": "Abhinayantikae",
+      "meaning": "Express something",
+      "usage": "Shikhara is held at the chest to show that something is about to be expressed."
+     },
+     {
+      "name": "Katibhandhakarshanae",
+      "meaning": "Tying around the waist",
+      "usage": "Both hands move around the waist to show tying a belt or waistband."
+     },
+     {
+      "name": "Parirambhavidikramae",
+      "meaning": "Embrace",
+      "usage": "Both arms cross with the fists near the shoulders to show an embrace."
+     },
+     {
+      "name": "Gantaninadhae",
+      "meaning": "Ringing the bell",
+      "usage": "The hand swings to and fro as if pulling a bell rope to show ringing a temple bell."
+     }
+    ]
+   },
+   {
+    "name": "Kapitha",
+    "meaning": "The wood apple",
+    "code": "20000",
+    "shloka": "Lakshmyam Cha Eva Saraswatyam Nataanam Taladharane / Godohane Api Anjane Cha Leela Kusumadharane / Chelaanchaladi Grahane Patasyaivaa Vaghuntane / Dhoopadeepaarchane Chaapi Kapitha Samprayujyate",
+    "viniyogas": [
+     {
+      "name": "Lakshmyam",
+      "meaning": "Goddess Lakshmi",
+      "usage": "Both hands in Kapitha are held at shoulder level as if holding lotuses to show Goddess Lakshmi."
+     },
+     {
+      "name": "Saraswatyam",
+      "meaning": "Goddess Saraswati",
+      "usage": "The hands are placed as if playing the veena to show Goddess Saraswati."
+     },
+     {
+      "name": "Nataanam taladharane",
+      "meaning": "Playing the cymbals",
+      "usage": "The hands strike together lightly to show playing the cymbals, as the nattuvanar does."
+     },
+     {
+      "name": "Godohane",
+      "meaning": "Milking the cows",
+      "usage": "The hands pull downward alternately to show milking cows, a common scene in Krishna stories."
+     },
+     {
+      "name": "Anjane",
+      "meaning": "Applying eye liner",
+      "usage": "The hand is drawn along the eyes to show applying kajal."
+     },
+     {
+      "name": "Leela kusumadharane",
+      "meaning": "Holding flowers",
+      "usage": "The hand is held as if holding a flower to show holding a flower playfully."
+     },
+     {
+      "name": "Chelaanchaladi grahane",
+      "meaning": "Gathering the edge of the garment",
+      "usage": "The hand gathers and lifts at the waist to show holding the end of the sari."
+     },
+     {
+      "name": "Patasyaivaa vaghuntane",
+      "meaning": "Draping the cloth",
+      "usage": "The hand moves over the shoulder to show draping a cloth."
+     },
+     {
+      "name": "Dhoopadeepaarchane",
+      "meaning": "Offering incense to the Lord",
+      "usage": "The hand circles in front of the deity to show offering incense or a lamp."
+     }
+    ]
+   },
+   {
+    "name": "Katakamukha",
+    "meaning": "The opening of a bracelet",
+    "code": "22200",
+    "shloka": "Kusumaavachayae Muktasradhaamnam Dharanae Thathaa / Sharamadhyaakarshanae Cha Nagavallipradhaanake / Kasturikaadivastunam Peshanae Gandhavasanae / Vachanae Drushtibhaavepi Yujyathae Katakamukha Ishyate",
+    "viniyogas": [
+     {
+      "name": "Kusumaavachayae",
+      "meaning": "Plucking flowers",
+      "usage": "The hand reaches up and plucks lightly to show plucking flowers."
+     },
+     {
+      "name": "Muktasradhaamnam dharanae",
+      "meaning": "Arranging and wearing a pearl necklace",
+      "usage": "The fingers move along the neck to show wearing a pearl necklace."
+     },
+     {
+      "name": "Sharamadhyaakarshanae",
+      "meaning": "Drawing the arrow at the centre of the bow",
+      "usage": "The hand pulls back from the centre of the bow to show drawing the arrow."
+     },
+     {
+      "name": "Nagavallipradhaanake",
+      "meaning": "Offering betel leaves",
+      "usage": "The hand is offered forward to show giving betel leaves."
+     },
+     {
+      "name": "Kasturikaadivastunam",
+      "meaning": "Grinding musk and other fragrant materials",
+      "usage": "The hand grinds in a circle on the other palm to show grinding musk or sandal."
+     },
+     {
+      "name": "Peshanae",
+      "meaning": "Anointing",
+      "usage": "The hand rubs fragrance onto the body to show anointing oneself."
+     },
+     {
+      "name": "Gandhavasanae",
+      "meaning": "Fragrance",
+      "usage": "The hand is brought near the nose to show smelling a fragrance."
+     },
+     {
+      "name": "Vachanae",
+      "meaning": "Speak",
+      "usage": "The hand moves from the lips outward to show speaking."
+     },
+     {
+      "name": "Drushtibhaavepi",
+      "meaning": "Glance",
+      "usage": "The hand moves out with the eyes to show a glance."
+     }
+    ]
+   },
+   {
+    "name": "Suchi",
+    "meaning": "The needle",
+    "code": "01000",
+    "shloka": "Ekaarthaepei Parabrahma Bhavanaayaam Shateypicha / Ravou Nagaryam Lokarthaey Tathaeithi Vachaneypicha / Yachabdey Api Thathchabdey Vijanaartheypi Tharjaney / Kaashey Shalaakhey Vapushey Ascharyey Venibhaawaney / Chathrey Samarthey Paanocha Romalyaam Berivaadaney / Kulaala Chakra Brahmaney Rataanga Mandaley Thatha / Vivechaney Dinaam Thecha Soochi Hasta Prakeerthithaha",
+    "viniyogas": [
+     {
+      "name": "Eka-artha",
+      "meaning": "Denoting number one",
+      "usage": "The index finger is held up to show the number one."
+     },
+     {
+      "name": "Parabrahma-bhavana",
+      "meaning": "Supreme being Brahma",
+      "usage": "The finger points up with a reverent face to show the Supreme Being."
+     },
+     {
+      "name": "Shata",
+      "meaning": "Denoting hundred",
+      "usage": "The finger is raised and turned to show the number one hundred."
+     },
+     {
+      "name": "Ravi",
+      "meaning": "Sun",
+      "usage": "The finger circles above the head to show the sun."
+     },
+     {
+      "name": "Nagaryam",
+      "meaning": "City",
+      "usage": "The finger draws a boundary in the air to show a city."
+     },
+     {
+      "name": "Lokaartham",
+      "meaning": "World",
+      "usage": "The finger circles wide in front of the body to show the world."
+     },
+     {
+      "name": "Tatha-iti-vachanam",
+      "meaning": "To say like that",
+      "usage": "The finger moves forward to say 'like that' or 'thus'."
+     },
+     {
+      "name": "Yat-sabde tat-sabde",
+      "meaning": "Asking this or that",
+      "usage": "The finger points to one thing and then another to ask about this or that."
+     },
+     {
+      "name": "Vyajana-artha",
+      "meaning": "Solitude",
+      "usage": "The finger is held still with a lonely look to show solitude."
+     },
+     {
+      "name": "Tharjana",
+      "meaning": "Threatening",
+      "usage": "The finger is shaken at someone with an angry face to show threatening."
+     },
+     {
+      "name": "Kaarshya",
+      "meaning": "Growing thin",
+      "usage": "The finger is drawn down along the body to show becoming thin."
+     },
+     {
+      "name": "Shalaka",
+      "meaning": "Twig",
+      "usage": "The finger shows a thin twig."
+     },
+     {
+      "name": "Vapushi",
+      "meaning": "Body",
+      "usage": "The finger traces the outline of the body."
+     },
+     {
+      "name": "Aascharya",
+      "meaning": "Astonishment",
+      "usage": "The finger is raised with wide eyes to show astonishment."
+     },
+     {
+      "name": "Venibhavana",
+      "meaning": "Braid of hair",
+      "usage": "The finger traces down the back to show a long braid of hair."
+     },
+     {
+      "name": "Chatra",
+      "meaning": "Umbrella",
+      "usage": "The finger is held upright under the other palm to show an umbrella."
+     },
+     {
+      "name": "Samartha",
+      "meaning": "Capability",
+      "usage": "The finger is raised firmly to show capability."
+     },
+     {
+      "name": "Panou",
+      "meaning": "Palms",
+      "usage": "The finger points to the palms of the hands."
+     },
+     {
+      "name": "Romalayam",
+      "meaning": "Line of hair such as eyebrow",
+      "usage": "The finger traces the eyebrows or a line of hair."
+     },
+     {
+      "name": "Bherivaadana",
+      "meaning": "Beating a drum",
+      "usage": "The finger strikes as if beating a drum."
+     },
+     {
+      "name": "Kulala-chakra-bramana",
+      "meaning": "Potters wheel",
+      "usage": "The finger circles to show a potter's wheel turning."
+     },
+     {
+      "name": "Rathanga-mandala",
+      "meaning": "Chariot wheel",
+      "usage": "The finger circles to show a chariot wheel."
+     },
+     {
+      "name": "Vivechana",
+      "meaning": "Enquiry",
+      "usage": "The finger points with a questioning face to show enquiry."
+     },
+     {
+      "name": "Dina-anta",
+      "meaning": "End of the day",
+      "usage": "The finger lowers slowly toward the horizon to show the end of the day."
+     }
+    ]
+   },
+   {
+    "name": "Chandrakala",
+    "meaning": "A digit of the moon",
+    "code": "11000",
+    "shloka": "Chandrey Mukhecha Pradeshey Thanmathraakaaravasthuni / Shivasyamakutey Ganga Nadyaam Lakudeypicha / Yeshaam Chandrakala Chaiva Viniyoga Vidhiyathey",
+    "viniyogas": [
+     {
+      "name": "Chandra",
+      "meaning": "Moon",
+      "usage": "The hand is raised to the side of the head to show the crescent moon."
+     },
+     {
+      "name": "Mukha",
+      "meaning": "Face",
+      "usage": "The hand frames the face to show a face."
+     },
+     {
+      "name": "Pradesha",
+      "meaning": "The distance between the tip of the index finger and the thumb",
+      "usage": "The thumb and index finger are held apart to show a short length or distance."
+     },
+     {
+      "name": "Thanmathraakaaravasthuni",
+      "meaning": "Object of respect",
+      "usage": "The hand is held up with a respectful look to show an object of respect."
+     },
+     {
+      "name": "Shivasya makuta",
+      "meaning": "Shivas crown",
+      "usage": "The hand is held on the head to show the crescent on Shiva's crown."
+     },
+     {
+      "name": "Ganganadyam",
+      "meaning": "River Ganges",
+      "usage": "The hand moves down from the head in waves to show the River Ganga coming down from Shiva's hair."
+     },
+     {
+      "name": "Laguda",
+      "meaning": "Weapon",
+      "usage": "The hand is held like a curved blade to show a weapon."
+     }
+    ]
+   },
+   {
+    "name": "Padmakosha",
+    "meaning": "The lotus bud",
+    "code": "22222",
+    "shloka": "Phalae Bilwa Kapithaadau Sthrinam Cha Kucha Kumbhayoh / Aavartakae Kandukae Sthaalyaam Bhojanae Pushpa Korakae / Sahakaara Phalae Pushpavarshae Manjarikaadishu / Japakusuma Bhaavecha Ghantaarupa Vidhanakae / Valmikae Kamalae Api Andae Padmakosho Vidhiyathe",
+    "viniyogas": [
+     {
+      "name": "Phalae",
+      "meaning": "Fruits",
+      "usage": "The cupped hand is held forward as if holding a round fruit, and is often offered to a deity or picked from a tree in garden scenes."
+     },
+     {
+      "name": "Bilwa kapitha",
+      "meaning": "Wood apple",
+      "usage": "The cupped hand shows the round wood apple, which is commonly offered to Ganesha in songs about him."
+     },
+     {
+      "name": "Strinam cha kutcha kumbhayoh",
+      "meaning": "Womens bosom",
+      "usage": "Both hands are cupped in front of the chest to show the bosom while describing the beauty of a nayika."
+     },
+     {
+      "name": "Aavartae",
+      "meaning": "Circular movement",
+      "usage": "The cupped hand turns in a slow circle at the wrist to show a round, circular movement."
+     },
+     {
+      "name": "Kandukae",
+      "meaning": "Ball",
+      "usage": "The cupped hand tosses lightly upward and the eyes follow, to show playing with a ball, as in Krishna's games with the gopas."
+     },
+     {
+      "name": "Sthaalyam",
+      "meaning": "Bowl",
+      "usage": "The hand is held steady at waist level as if holding a bowl, for example a bowl of butter or milk."
+     },
+     {
+      "name": "Bhojanae",
+      "meaning": "Food",
+      "usage": "The hand is held as if carrying a dish and brought toward the mouth or offered, to show food."
+     },
+     {
+      "name": "Pushpa korakae",
+      "meaning": "Flower garland",
+      "usage": "Both hands are lifted and brought down over an imagined head to show placing a flower garland on a deity or a groom."
+     },
+     {
+      "name": "Sahkaaraphalae",
+      "meaning": "Mango",
+      "usage": "The cupped hand shows a mango, often seen in descriptions of spring and in Ganesha's story of the fruit of wisdom."
+     },
+     {
+      "name": "Pushpavarshae",
+      "meaning": "Showering flowers",
+      "usage": "Both hands open upward and the fingers scatter outward to show flowers showered on a god or a hero."
+     },
+     {
+      "name": "Manjarikadishu",
+      "meaning": "Bunch of flowers",
+      "usage": "The cupped hand is held up to show a cluster of blossoms on a branch."
+     },
+     {
+      "name": "Japakusuma",
+      "meaning": "Hibiscus flower",
+      "usage": "The cupped hand shows the red hibiscus, the flower offered to the Devi in worship."
+     },
+     {
+      "name": "Gantarupa vidhanaka",
+      "meaning": "Bell shape",
+      "usage": "The hand is turned palm downward to show the shape of a bell, such as a temple bell."
+     },
+     {
+      "name": "Valmika",
+      "meaning": "Ant hill",
+      "usage": "The hand is held low and rounded near the ground to show an anthill, as in the story of Valmiki."
+     },
+     {
+      "name": "Kamala",
+      "meaning": "Lotus",
+      "usage": "The cupped hand opens slowly upward to show a lotus, a frequent symbol of beauty and of the gods."
+     },
+     {
+      "name": "Anda",
+      "meaning": "Egg",
+      "usage": "The rounded hand is held still to show an egg."
+     }
+    ]
+   },
+   {
+    "name": "Sarpashirsha",
+    "meaning": "The snake’s head",
+    "code": "21111",
+    "shloka": "Chandane Bhujage Mandre Prokshane Poshanadishu / Devasyodakadaaneshu Aasphale Gajakumbhayoho / Bhujasthanetu Mallanaam Yujyate Sarpashirshakaha",
+    "viniyogas": [
+     {
+      "name": "Chandane",
+      "meaning": "Sandalwood paste",
+      "usage": "The hand strokes down the arm or chest to show applying cool sandal paste while getting ready."
+     },
+     {
+      "name": "Bhujage",
+      "meaning": "Snake",
+      "usage": "The hand weaves forward in an S shape with the head swaying, to show a snake, as in Krishna's dance on Kaliya."
+     },
+     {
+      "name": "Mandre",
+      "meaning": "Slow or medium tone",
+      "usage": "The hand moves slowly and softly at chest level to show a soft or medium tone of voice or music."
+     },
+     {
+      "name": "Prokshane",
+      "meaning": "Sprinkling",
+      "usage": "The fingers flick outward from the hand to show sprinkling water in a ritual."
+     },
+     {
+      "name": "Poshanadhishu",
+      "meaning": "Caring",
+      "usage": "The hand pats or strokes gently to show caring for and protecting someone."
+     },
+     {
+      "name": "Devasyodakadaaneshu",
+      "meaning": "Sacred water",
+      "usage": "The hand is offered forward and tilted to show pouring sacred water before a deity."
+     },
+     {
+      "name": "Aasphale",
+      "meaning": "Nourishment",
+      "usage": "The hand moves toward the mouth of a child or animal to show feeding and nourishing."
+     },
+     {
+      "name": "Gajakumbhayoho",
+      "meaning": "Elephant forehead",
+      "usage": "Both hands curve outward at head height to show the broad forehead of an elephant, as for Ganesha or Airavata."
+     },
+     {
+      "name": "Bhujasthanetu mallanam",
+      "meaning": "Combative posture of wrestlers",
+      "usage": "Both hands are held at the shoulders with the chest broad to show the stance of wrestlers ready to fight."
+     }
+    ]
+   },
+   {
+    "name": "Mrigashirsha",
+    "meaning": "The deer’s head",
+    "code": "20011x",
+    "shloka": "Streenamarthe Kapolecha Chakra Maryadayorapi / Bheetyam Vivade Nepathye Aahvaanecha Tripundrake / Mrugahamukhe Rangavallyaam Paadasamvahanethatha / Sarvasammelanekaarye Mandire Chatradharane / Sancharecha Priyahvane Yujyeta Mrigasiirsakaha",
+    "viniyogas": [
+     {
+      "name": "Streenamarthe",
+      "meaning": "To show women",
+      "usage": "The hand is held near the face with a graceful look to show a woman."
+     },
+     {
+      "name": "Kapolecha",
+      "meaning": "Cheeks",
+      "usage": "The hand is placed softly near the cheek to show the cheeks, often while describing beauty."
+     },
+     {
+      "name": "Chakra",
+      "meaning": "Wheel",
+      "usage": "The hand turns in a circle at the wrist to show a wheel."
+     },
+     {
+      "name": "Maryadayorapi",
+      "meaning": "To show respect or limitation",
+      "usage": "The hand is raised and held still to show respect, or a limit that should not be crossed."
+     },
+     {
+      "name": "Bheetyam",
+      "meaning": "Scare",
+      "usage": "The hand trembles near the face as the eyes widen, to show fear or to frighten someone."
+     },
+     {
+      "name": "Vivade",
+      "meaning": "Argument",
+      "usage": "The hand moves sharply back and forth with a stern face to show an argument."
+     },
+     {
+      "name": "Nepathye",
+      "meaning": "Attire",
+      "usage": "The hand moves over the body as if adjusting clothes to show dress and attire."
+     },
+     {
+      "name": "Aahvaanecha",
+      "meaning": "Calling",
+      "usage": "The hand beckons toward the dancer to show calling someone."
+     },
+     {
+      "name": "Tripundrake",
+      "meaning": "Mark on the forehead",
+      "usage": "The fingers trace three lines across the forehead to show the tripundra mark worn by devotees of Shiva."
+     },
+     {
+      "name": "Mrugamukhe",
+      "meaning": "Deer face",
+      "usage": "The hand shows the face of a deer, often while depicting the golden deer in the Ramayana."
+     },
+     {
+      "name": "Rangavallyaam",
+      "meaning": "Drawing patterns on the floor",
+      "usage": "The hand traces patterns close to the floor to show drawing a rangoli or kolam."
+     },
+     {
+      "name": "Paadasamvahanethatha",
+      "meaning": "Massaging the feet",
+      "usage": "Both hands move as if pressing gently to show massaging someone's feet, as Lakshmi does for Vishnu."
+     },
+     {
+      "name": "Sarvasammelanekaarye",
+      "meaning": "Getting people together",
+      "usage": "The hand gathers inward from the sides to show bringing people together."
+     },
+     {
+      "name": "Mandire",
+      "meaning": "House",
+      "usage": "The hand shows the shape of a roof to show a house or dwelling."
+     },
+     {
+      "name": "Chatradharane",
+      "meaning": "Holding an umbrella",
+      "usage": "The hand is held up overhead to show holding an umbrella."
+     },
+     {
+      "name": "Sancharecha",
+      "meaning": "Stepping",
+      "usage": "The hand moves forward with the feet to show stepping or walking."
+     },
+     {
+      "name": "Priyahvane",
+      "meaning": "To call the loved one",
+      "usage": "The hand beckons softly with a loving look to show calling the beloved."
+     }
+    ]
+   },
+   {
+    "name": "Simhamukha",
+    "meaning": "The lion’s face",
+    "code": "22211",
+    "shloka": "Home Shashe Gaje Darbhachalane Padmadamini / Simhanane Vaidyapaka Shodhane Samprayujyate",
+    "viniyogas": [
+     {
+      "name": "Home",
+      "meaning": "Sacred fire",
+      "usage": "The hand circles over an imagined fire with the eyes on it to show the sacred homa fire."
+     },
+     {
+      "name": "Shashe",
+      "meaning": "Rabbit",
+      "usage": "The hand hops lightly forward to show a rabbit."
+     },
+     {
+      "name": "Gaje",
+      "meaning": "Elephant",
+      "usage": "The hand swings like a trunk to show an elephant."
+     },
+     {
+      "name": "Darbachalane",
+      "meaning": "Sacred grass",
+      "usage": "The hand plucks and moves as if holding the sacred darbha grass used in rituals."
+     },
+     {
+      "name": "Padmadamini",
+      "meaning": "Lotus",
+      "usage": "The hand is held as if holding a lotus."
+     },
+     {
+      "name": "Simhanane",
+      "meaning": "Lions face",
+      "usage": "The hand shows the lion's face with wide, fierce eyes, as for Narasimha or a lion in the forest."
+     },
+     {
+      "name": "Vaidyapakae",
+      "meaning": "Medical preparations",
+      "usage": "The hand moves as if grinding to show making medicines."
+     },
+     {
+      "name": "Shodane",
+      "meaning": "Examination or refinement",
+      "usage": "The hand turns slowly as if examining something closely to show testing or refining."
+     }
+    ]
+   },
+   {
+    "name": "Kangula",
+    "meaning": "The bell",
+    "code": "20111",
+    "shloka": "Lakuchasya Phale Baalakinkinyam Ghantikaarthake / Chakore Kramuke Balakuche Kalharake Tatha / Chaatake Naalikera Cha Kaangulo Yujyate Karaha",
+    "viniyogas": [
+     {
+      "name": "Lakuchasya phale",
+      "meaning": "Lakucha fruit",
+      "usage": "The hand shows a small round lakucha fruit being held."
+     },
+     {
+      "name": "Baalakinkinyam",
+      "meaning": "Girdle of children",
+      "usage": "The hand traces the waist to show the little belt of bells worn by a child, as for baby Krishna."
+     },
+     {
+      "name": "Ghantikaarthake",
+      "meaning": "Bell",
+      "usage": "The hand shows a small bell being held or rung."
+     },
+     {
+      "name": "Chakore",
+      "meaning": "Chakora bird",
+      "usage": "The hand flutters up toward the sky to show the chakora bird, said to drink moonlight."
+     },
+     {
+      "name": "Kramuke",
+      "meaning": "Beetle nut",
+      "usage": "The hand shows the betel nut."
+     },
+     {
+      "name": "Baalakuche",
+      "meaning": "Bosoms of a young maiden",
+      "usage": "The hand shows the bosom of a young maiden in descriptions of beauty."
+     },
+     {
+      "name": "Kalharake",
+      "meaning": "Lily flower",
+      "usage": "The hand shows a lily flower."
+     },
+     {
+      "name": "Chaatake",
+      "meaning": "Chataka bird",
+      "usage": "The hand flutters upward with a longing look to show the chataka bird, said to wait for rain drops."
+     },
+     {
+      "name": "Naalikera",
+      "meaning": "Coconut",
+      "usage": "The hand shows a coconut, often offered in worship."
+     }
+    ]
+   },
+   {
+    "name": "Alapadma",
+    "meaning": "The full-blown lotus",
+    "code": "11111x",
+    "shloka": "Vikachaabjae Kapitthadiphalae Cha / Aavarthakae Kuchae Virahae Mukurae / Poorna-Chandrae Sowndarya-Bhavanae / Dhamillae Chandrashalayam Gramae Uddhrata Kopayoho / Tataakae Shakatae Chakravakae Kalakalaaravae Shlaaganae / So Alapadmashcha Kirtito Bharatagamae",
+    "viniyogas": [
+     {
+      "name": "Vikachaabja",
+      "meaning": "A fully bloomed lotus",
+      "usage": "The hand opens upward with the fingers fanned and turning, to show a fully bloomed lotus."
+     },
+     {
+      "name": "Kapitthaadiphala",
+      "meaning": "Wood apple",
+      "usage": "The hand shows the round wood apple."
+     },
+     {
+      "name": "Aavarthaka",
+      "meaning": "Circular motion",
+      "usage": "The hand circles at the wrist to show circular movement."
+     },
+     {
+      "name": "Kucha",
+      "meaning": "Bosoms",
+      "usage": "Both hands are held at the chest to show the bosom."
+     },
+     {
+      "name": "Viraha",
+      "meaning": "Separation from loved one",
+      "usage": "The hand turns away from the body with a sad face to show the pain of separation from the beloved."
+     },
+     {
+      "name": "Mukura",
+      "meaning": "Mirror",
+      "usage": "The hand is held before the face as a mirror, as the nayika admires herself while getting ready."
+     },
+     {
+      "name": "Poorna-chandra",
+      "meaning": "Full moon",
+      "usage": "The hand is raised high and turned slowly to show the full moon."
+     },
+     {
+      "name": "Sowndarya-bhavana",
+      "meaning": "Sense of charm",
+      "usage": "The hand turns gracefully near the face with a smile to show beauty and charm."
+     },
+     {
+      "name": "Dhamilla",
+      "meaning": "Hair braid",
+      "usage": "The hand moves down behind the head to show a decorated braid of hair."
+     },
+     {
+      "name": "Chandra-shaala",
+      "meaning": "Moon pavilion",
+      "usage": "The hand is raised to show a moonlit terrace where lovers meet."
+     },
+     {
+      "name": "Grama",
+      "meaning": "Village",
+      "usage": "The hand is held out wide to show a village."
+     },
+     {
+      "name": "Uddhrathakopa",
+      "meaning": "Great anger",
+      "usage": "The hand trembles with flashing eyes to show great anger."
+     },
+     {
+      "name": "Tataaka",
+      "meaning": "Pond or lake",
+      "usage": "The hand moves flat and round at waist level to show a pond or lake."
+     },
+     {
+      "name": "Shakata",
+      "meaning": "Cart",
+      "usage": "The hand turns like a wheel to show a cart."
+     },
+     {
+      "name": "Chakravaka",
+      "meaning": "Chakravaka bird",
+      "usage": "The hand shows the chakravaka bird, known in poetry for longing for its mate at night."
+     },
+     {
+      "name": "Kala-kalarava",
+      "meaning": "Murmuring or chirping sound",
+      "usage": "The hand flutters near the ear to show the murmur or chirping of birds."
+     },
+     {
+      "name": "Shlaagana",
+      "meaning": "Praise",
+      "usage": "The hand is raised with a glowing face to show praise."
+     }
+    ]
+   },
+   {
+    "name": "Chatura",
+    "meaning": "The clever one",
+    "code": "21111",
+    "shloka": "Kastooryam Kinchidarthae Cha / Swarnae Taamre Cha Lohakae / Aardrae Khede Rasaaswade Lochanae Varnabhedakae / Pramaanae Sarasae Mandhagamanae Shakalikrutae / Aananae Ghruta Tailadao Yujyatae Chaturakaraha",
+    "viniyogas": [
+     {
+      "name": "Kastooryam",
+      "meaning": "Musk",
+      "usage": "The hand is held near the nose to show fragrant musk."
+     },
+     {
+      "name": "Kinchidarthae",
+      "meaning": "Less quantity",
+      "usage": "The hand is held small and close to show a little quantity."
+     },
+     {
+      "name": "Swarnae",
+      "meaning": "Gold",
+      "usage": "The hand is held still with a pleased look to show gold."
+     },
+     {
+      "name": "Taamre",
+      "meaning": "Copper",
+      "usage": "The hand shows copper."
+     },
+     {
+      "name": "Lohakae",
+      "meaning": "Iron",
+      "usage": "The hand shows iron."
+     },
+     {
+      "name": "Aardrae",
+      "meaning": "Dampness",
+      "usage": "The hand touches as if feeling wetness to show dampness."
+     },
+     {
+      "name": "Khaedae",
+      "meaning": "Sadness",
+      "usage": "The hand is held with a downcast face to show sadness."
+     },
+     {
+      "name": "Rasaaswade",
+      "meaning": "Taste or pleasure",
+      "usage": "The hand is brought near the mouth to show tasting and enjoying."
+     },
+     {
+      "name": "Lochanae",
+      "meaning": "Eyes",
+      "usage": "The hand is held near the eyes to point to the eyes."
+     },
+     {
+      "name": "Varnabhedakae",
+      "meaning": "Differentiation in colour or caste",
+      "usage": "The hand turns to show differences in colour or caste."
+     },
+     {
+      "name": "Pramaanae",
+      "meaning": "Vow",
+      "usage": "The hand is held firmly at the chest to show a vow."
+     },
+     {
+      "name": "Sarasae",
+      "meaning": "Romance or enjoyment",
+      "usage": "The hand moves playfully with a coy look to show romance and enjoyment."
+     },
+     {
+      "name": "Mandagamanae",
+      "meaning": "Slow gait",
+      "usage": "The hand moves slowly forward to show a slow, graceful gait."
+     },
+     {
+      "name": "Shakalikrutae",
+      "meaning": "Break open",
+      "usage": "The hand opens outward to show breaking something open."
+     },
+     {
+      "name": "Aananae",
+      "meaning": "Face",
+      "usage": "The hand is held near the face to show the face."
+     },
+     {
+      "name": "Grutha",
+      "meaning": "Ghee",
+      "usage": "The hand shows ghee being poured, as in an offering."
+     },
+     {
+      "name": "Tailado",
+      "meaning": "Oil",
+      "usage": "The hand shows oil."
+     }
+    ]
+   },
+   {
+    "name": "Bhramara",
+    "meaning": "The bee",
+    "code": "20200",
+    "shloka": "Bhramarecha Shukae Pakshae / Saarasae Kokiladishu Bhramarakhyascha / Hastoyam Keerthitho Bharatagamae",
+    "viniyogas": [
+     {
+      "name": "Bhramarecha",
+      "meaning": "Bee",
+      "usage": "The hand moves in small loops near a lotus hand to show a bee hovering around a flower."
+     },
+     {
+      "name": "Shukae",
+      "meaning": "Parrot",
+      "usage": "The hand shows a parrot, often as the mount of Manmatha or a pet of the nayika."
+     },
+     {
+      "name": "Pakshae",
+      "meaning": "Wing",
+      "usage": "The hand flutters to show a bird's wing."
+     },
+     {
+      "name": "Saarasae",
+      "meaning": "Heron",
+      "usage": "The hand shows a heron."
+     },
+     {
+      "name": "Kokiladishu",
+      "meaning": "Cuckoo",
+      "usage": "The hand shows the cuckoo, whose call is linked to spring and longing."
+     }
+    ]
+   },
+   {
+    "name": "Hamsasya",
+    "meaning": "The swan’s beak",
+    "code": "22100",
+    "shloka": "Mangalyasutrabandhecha Upadesha Vinishchayae / Romanchae Mouktikadoucha Deepavartiprasaranae / Nikashae Mallikadou Cha / Chitrae Tallekhane Tatha / Damshecha Jalabhandhe Hamsasyo Ujyate Karaha",
+    "viniyogas": [
+     {
+      "name": "Mangalyasutrabandhecha",
+      "meaning": "Tying the auspicious thread",
+      "usage": "Both hands move around the neck to show tying the mangalasutra in a wedding scene."
+     },
+     {
+      "name": "Upadesha",
+      "meaning": "Imparting knowledge",
+      "usage": "The hand is held at the chest to show a guru imparting knowledge."
+     },
+     {
+      "name": "Vinishchayae",
+      "meaning": "Confirmation",
+      "usage": "The hand nods gently to show confirming something."
+     },
+     {
+      "name": "Romanchae",
+      "meaning": "Horripilation",
+      "usage": "The hand moves up the arm to show goosebumps, as when overjoyed."
+     },
+     {
+      "name": "Mouktikadoucha",
+      "meaning": "Pearl",
+      "usage": "The hand shows a pearl."
+     },
+     {
+      "name": "Deepavartiprasaranae",
+      "meaning": "Light a lamp",
+      "usage": "The hand moves forward to show lighting a lamp."
+     },
+     {
+      "name": "Nikashae",
+      "meaning": "A touchstone",
+      "usage": "The hand rubs lightly to show testing gold on a touchstone."
+     },
+     {
+      "name": "Mallikadau",
+      "meaning": "Jasmine",
+      "usage": "The hand shows a jasmine flower being held or tied in the hair."
+     },
+     {
+      "name": "Chitre tallekhane",
+      "meaning": "To draw a picture",
+      "usage": "The hand draws in the air to show painting a picture."
+     },
+     {
+      "name": "Damshecha",
+      "meaning": "Sting",
+      "usage": "The hand pinches sharply to show a sting."
+     },
+     {
+      "name": "Jalabhandhe",
+      "meaning": "Impeding the current of water",
+      "usage": "The hand moves as if blocking to show stopping a stream of water."
+     }
+    ]
+   },
+   {
+    "name": "Hamsapaksha",
+    "meaning": "The swan’s wing",
+    "code": "22111",
+    "shloka": "Shatsankhyayaam Setubandhe / Nakharakankhanetatha Vidhane / Hamsapakshoyam Keertito Bharatagame",
+    "viniyogas": [
+     {
+      "name": "Shatsankhyayaam",
+      "meaning": "To show the number 6",
+      "usage": "The hand shows the number six."
+     },
+     {
+      "name": "Setubandhe",
+      "meaning": "Bridge",
+      "usage": "Both hands move forward in a line to show a bridge, as the bridge to Lanka in the Ramayana."
+     },
+     {
+      "name": "Nakharakankhanethatha",
+      "meaning": "Engraving with nails",
+      "usage": "The hand moves as if scratching to show engraving with the nails."
+     },
+     {
+      "name": "Vidhane",
+      "meaning": "Enclosing",
+      "usage": "The hand curves around to show covering or enclosing something."
+     }
+    ]
+   },
+   {
+    "name": "Sandamsha",
+    "meaning": "The tongs",
+    "code": "20000",
+    "shloka": "Udare Balidanecha / Vranae Keetae Mahabhaye / Archane Panchavakravye / Samdamshakyobhidheeyate",
+    "viniyogas": [
+     {
+      "name": "Udare",
+      "meaning": "Stomach",
+      "usage": "The hand is held near the stomach to show the stomach."
+     },
+     {
+      "name": "Balidanecha",
+      "meaning": "Sacrificial offering",
+      "usage": "The hand opens and closes as if offering to show a sacrificial offering."
+     },
+     {
+      "name": "Vranae",
+      "meaning": "Injury",
+      "usage": "The hand is held near the body with a pained look to show a wound."
+     },
+     {
+      "name": "Keetae",
+      "meaning": "Insects",
+      "usage": "The hand opens and closes quickly and small to show insects."
+     },
+     {
+      "name": "Mahabhaye",
+      "meaning": "Great fear",
+      "usage": "The hand trembles near the chest to show great fear."
+     },
+     {
+      "name": "Archane",
+      "meaning": "Offering to gods",
+      "usage": "The hand is offered toward the deity to show worship."
+     },
+     {
+      "name": "Panchavakravye",
+      "meaning": "Number five",
+      "usage": "The hand shows the number five."
+     }
+    ]
+   },
+   {
+    "name": "Mukula",
+    "meaning": "The bud",
+    "code": "22222",
+    "shloka": "Kumudae Bhojanae / Panchabanae Mudradi Dharanae / Nabhao Cha Kadalipushpae / Yujyathae Mukula Karaha",
+    "viniyogas": [
+     {
+      "name": "Kumudae",
+      "meaning": "Flower or lily",
+      "usage": "The hand shows a lily bud about to open."
+     },
+     {
+      "name": "Bhojanae",
+      "meaning": "Eating",
+      "usage": "The hand moves to the mouth to show eating."
+     },
+     {
+      "name": "Panchabanae",
+      "meaning": "Cupid with five arrows",
+      "usage": "The hand shows Manmatha, the god of love, with his five flower arrows."
+     },
+     {
+      "name": "Mudradi dharanae",
+      "meaning": "Smearing sacred marks on the body",
+      "usage": "The hand touches the body to show applying sacred marks."
+     },
+     {
+      "name": "Kadalipushpae",
+      "meaning": "Banana flower",
+      "usage": "The hand shows a banana flower."
+     }
+    ]
+   },
+   {
+    "name": "Tamrachuda",
+    "meaning": "The rooster",
+    "code": "20100",
+    "shloka": "Kukkutadou Bakae Kaakae / Ushtrae Vatsae Cha Lekhanae / Taamrachoodakarakhyasou / Keertitou Bharatagame",
+    "viniyogas": [
+     {
+      "name": "Kukkutadou",
+      "meaning": "Rooster",
+      "usage": "The hand shows a rooster crowing at dawn."
+     },
+     {
+      "name": "Bakae",
+      "meaning": "Heron",
+      "usage": "The hand shows a heron."
+     },
+     {
+      "name": "Kaake",
+      "meaning": "Crow",
+      "usage": "The hand shows a crow."
+     },
+     {
+      "name": "Ushtrae",
+      "meaning": "Camel",
+      "usage": "The hand shows a camel."
+     },
+     {
+      "name": "Vatsae",
+      "meaning": "Calf",
+      "usage": "The hand shows a calf, often seen with Krishna among the cows."
+     },
+     {
+      "name": "Lekhanae",
+      "meaning": "Engraving",
+      "usage": "The hand moves as if writing with a stylus to show engraving."
+     }
+    ]
+   },
+   {
+    "name": "Trishula",
+    "meaning": "The trident",
+    "code": "21110",
+    "shloka": "Bilwa Patrae Tritwayuktae / Trishoola Karaeritaha",
+    "viniyogas": [
+     {
+      "name": "Bilwa patre",
+      "meaning": "Bilwa leaf",
+      "usage": "The hand shows the three-part bilva leaf offered to Shiva in worship."
+     },
+     {
+      "name": "Tritwayuktae",
+      "meaning": "To show number three",
+      "usage": "The hand shows the number three."
+     }
+    ]
+   }
+  ]
+ },
+ {
+  "key": "Samyukta",
+  "caption": "Double hand mudras",
+  "subtitle": "23 double hand mudras",
+  "mudras": [
+   {
+    "name": "Anjali",
+    "meaning": "Salutation",
+    "code": "21111",
+    "shloka": "Devataguru Vipranaam / Namaskaraepyanukramaat / Karyas shiromukhorastho / Viniyoganjali karaha",
+    "viniyogas": [
+     {
+      "name": "Devata Namaskara",
+      "meaning": "Salutation to God",
+      "usage": "Anjali is raised above the head with the eyes lifted, to salute the gods. It is part of the Namaskriya before and after dancing."
+     },
+     {
+      "name": "Guru Namaskara",
+      "meaning": "Salutation to the teacher",
+      "usage": "Anjali is held in front of the face, the head bowing slightly, to salute the guru."
+     },
+     {
+      "name": "Vipra Namaskara",
+      "meaning": "Salutation to the learned",
+      "usage": "Anjali is held in front of the chest to greet scholars and elders with respect."
+     }
+    ]
+   },
+   {
+    "name": "Kapota",
+    "meaning": "The dove",
+    "code": "22100",
+    "shloka": "Pranaamae Gurusambhashae / Vinayangi kritaeshwayam",
+    "viniyogas": [
+     {
+      "name": "Pranama",
+      "meaning": "Respectful salutation to teachers",
+      "usage": "Kapota is held at the chest with a bow to show humble greeting to a guru."
+     },
+     {
+      "name": "Guru Sambhashana",
+      "meaning": "Acceptance",
+      "usage": "Kapota is held while listening to the guru, to show agreement and acceptance of what is said."
+     },
+     {
+      "name": "Vinayangikrita",
+      "meaning": "Politeness",
+      "usage": "The hands are held in Kapota with a gentle face to show politeness and humility."
+     }
+    ]
+   },
+   {
+    "name": "Karkata",
+    "meaning": "The crab",
+    "code": "20000",
+    "shloka": "Samoohaa gamanae Tundadarshanae / Shankhapoorane Angaanaam Motane / Shaakhonnamaanecha Niyujyate",
+    "viniyogas": [
+     {
+      "name": "Samoohagamana",
+      "meaning": "Arrival of a crowd",
+      "usage": "Karkata is pushed outward from the chest to show a crowd gathering or arriving."
+     },
+     {
+      "name": "Tundadarshana",
+      "meaning": "Showing the belly",
+      "usage": "Karkata is held in front of the stomach to show a large belly, as for Ganesha."
+     },
+     {
+      "name": "Shankhapoorana",
+      "meaning": "Blowing the conch",
+      "usage": "Karkata is lifted to the mouth to show blowing the conch, as at the start of a battle."
+     },
+     {
+      "name": "Anga Motana",
+      "meaning": "Twisting and stretching the limbs",
+      "usage": "The hands are stretched overhead in Karkata with a lazy look to show stretching after waking."
+     },
+     {
+      "name": "Shakhonnamana",
+      "meaning": "Bending a branch of a tree",
+      "usage": "Karkata pulls downward from above to show bending a branch to pick fruit or flowers."
+     }
+    ]
+   },
+   {
+    "name": "Svastika",
+    "meaning": "The crossed hands",
+    "code": "21111x",
+    "shloka": "Samyogena Swastikakhyo Makarae viniyujyate / Bhayavade Vivadecha Keertane Swastikobhavet",
+    "viniyogas": [
+     {
+      "name": "Makara",
+      "meaning": "Alligator",
+      "usage": "Swastika is moved forward in a gliding way to show a crocodile, as in the Gajendra Moksha story."
+     },
+     {
+      "name": "Bhayavada",
+      "meaning": "Talking with fear",
+      "usage": "Swastika is held close to the body with a frightened face to show speaking in fear."
+     },
+     {
+      "name": "Vivada",
+      "meaning": "An argument",
+      "usage": "The crossed hands are moved firmly to show arguing."
+     },
+     {
+      "name": "Keertana",
+      "meaning": "Praise",
+      "usage": "Swastika is held with a happy face to show singing praise."
+     }
+    ]
+   },
+   {
+    "name": "Dola",
+    "meaning": "The swing",
+    "code": "22111",
+    "shloka": "Naatyarambhe Prayoktavyam Iti Natyavidovidhuhu",
+    "viniyogas": [
+     {
+      "name": "Natyarambha",
+      "meaning": "Beginning of a dance",
+      "usage": "Both hands hang loosely in Dola by the thighs at the start of a dance, in the opening position."
+     }
+    ]
+   },
+   {
+    "name": "Pushpaputa",
+    "meaning": "A handful of flowers",
+    "code": "22222",
+    "shloka": "Neeraajenavidhou baala / Vaari Phaladikrehanaepicha / Sandhyayaam marghyadaanecha / Mantrapushpecha yujyathae",
+    "viniyogas": [
+     {
+      "name": "Neerajana",
+      "meaning": "Lamp offering",
+      "usage": "Pushpaputa circles in front of the deity to show arati, offering the lamp."
+     },
+     {
+      "name": "Bala",
+      "meaning": "Children",
+      "usage": "Pushpaputa is held low and gentle to show children."
+     },
+     {
+      "name": "Vari Phaladi Grahana",
+      "meaning": "Accepting fruits",
+      "usage": "The cupped hands receive forward to show accepting water or fruits as prasad."
+     },
+     {
+      "name": "Sandhya Arghya",
+      "meaning": "Offering to the Sun in the evening",
+      "usage": "Pushpaputa is lifted and poured forward to show offering water to the Sun at dusk."
+     },
+     {
+      "name": "Mantrapushpa",
+      "meaning": "Chanting holy prayers",
+      "usage": "Pushpaputa holds flowers at the chest during prayers, then offers them."
+     }
+    ]
+   },
+   {
+    "name": "Utsanga",
+    "meaning": "The embrace",
+    "code": "21111",
+    "shloka": "Aalinganaecha lajjayaam / Angadaadipradarshanae / Baalanaamshikshanechayaam / Utsango yujyatae karaha",
+    "viniyogas": [
+     {
+      "name": "Alingana",
+      "meaning": "Embracing someone",
+      "usage": "Utsanga is held at the shoulders to show an embrace."
+     },
+     {
+      "name": "Lajja",
+      "meaning": "Shyness",
+      "usage": "Utsanga is held close with lowered eyes to show shyness."
+     },
+     {
+      "name": "Angadadi Pradarshana",
+      "meaning": "Showing ones body",
+      "usage": "Utsanga is used to show the armlets and the body."
+     },
+     {
+      "name": "Balanam Shikshana",
+      "meaning": "Teaching discipline to children",
+      "usage": "Utsanga is held with a stern look to show disciplining children."
+     }
+    ]
+   },
+   {
+    "name": "Shivalinga",
+    "meaning": "The Shiva symbol",
+    "code": "10000",
+    "shloka": "Viniyogastu tatsyva Shivalingasya darshanae",
+    "viniyogas": [
+     {
+      "name": "Shivalinga Darshana",
+      "meaning": "Shivalinga",
+      "usage": "Shikhara is placed on Ardhachandra to show the Shiva Lingam, often in Shiva items."
+     }
+    ]
+   },
+   {
+    "name": "Katakavardhana",
+    "meaning": "The linked bracelets",
+    "code": "20200",
+    "shloka": "Pattabhishaekae Poojayam Vivahadishu Yujyate",
+    "viniyogas": [
+     {
+      "name": "Pattabhisheka",
+      "meaning": "Coronation",
+      "usage": "Katakavardhana is raised over the head to show crowning a king, as at Rama's coronation."
+     },
+     {
+      "name": "Pooja",
+      "meaning": "Worship",
+      "usage": "Katakavardhana is offered in front of the deity to show worship."
+     },
+     {
+      "name": "Vivaha",
+      "meaning": "Weddings",
+      "usage": "Katakavardhana is used in wedding scenes such as the marriage of Shiva and Parvati."
+     }
+    ]
+   },
+   {
+    "name": "Kartari-svastika",
+    "meaning": "The crossed scissors",
+    "code": "21100x",
+    "shloka": "Shakhaasucha Adri Shikhare / Vruksheshucha Niyujyate",
+    "viniyogas": [
+     {
+      "name": "Shakha",
+      "meaning": "Branches of a tree",
+      "usage": "Kartari Swastika is raised to show the branches of a tree."
+     },
+     {
+      "name": "Adri Shikhara",
+      "meaning": "Tips of mountains",
+      "usage": "Kartari Swastika is lifted high to show mountain peaks."
+     },
+     {
+      "name": "Vruksha",
+      "meaning": "Trees",
+      "usage": "Kartari Swastika is raised and moved to show trees."
+     }
+    ]
+   },
+   {
+    "name": "Shakata",
+    "meaning": "The cart",
+    "code": "11111x",
+    "shloka": "Raakshasaabhinayechaayam / Niyukto Bharatadibhihi",
+    "viniyogas": [
+     {
+      "name": "Rakshasa",
+      "meaning": "Demons",
+      "usage": "Shakata is held at the mouth with a fierce face and a heavy stance to show demons with their fangs, as for Ravana's army."
+     }
+    ]
+   },
+   {
+    "name": "Shankha",
+    "meaning": "The conch",
+    "code": "20111",
+    "shloka": "Shankhaadishuniyujyoya / Mityevam Bharataadayaha",
+    "viniyogas": [
+     {
+      "name": "Shankha",
+      "meaning": "Conch",
+      "usage": "The hands are joined in Shankha and held at the side of the body to show the conch carried by Vishnu, or raised to the lips to show it being blown."
+     }
+    ]
+   },
+   {
+    "name": "Chakra",
+    "meaning": "The wheel",
+    "code": "11000",
+    "shloka": "Chakrahastassa vigneyachakrarthe viniyujyate",
+    "viniyogas": [
+     {
+      "name": "Chakra",
+      "meaning": "Chakra, the weapon of Vishnu",
+      "usage": "The palms are crossed in Chakra and turned to show Vishnu's spinning discus, as in the Gajendra Moksha story where it is sent to save the elephant."
+     }
+    ]
+   },
+   {
+    "name": "Samputa",
+    "meaning": "The casket",
+    "code": "22222",
+    "shloka": "Vastvaacchchade Samputecha / Samputahkara Eeritaha",
+    "viniyogas": [
+     {
+      "name": "Vastvacchadana",
+      "meaning": "Covering things",
+      "usage": "One hand closes over the other in Samputa to show covering or hiding an object."
+     },
+     {
+      "name": "Samputa",
+      "meaning": "Sacred box for idols",
+      "usage": "Samputa is held closed in front of the chest to show the sacred casket in which idols are kept, then opened to reveal the deity."
+     }
+    ]
+   },
+   {
+    "name": "Pasha",
+    "meaning": "The noose",
+    "code": "01000",
+    "shloka": "Anyonyakalahe Paashe / Shynkhalaayaam Niyujyate",
+    "viniyogas": [
+     {
+      "name": "Anyonya Kalaha",
+      "meaning": "Playful quarrel",
+      "usage": "The interlocked fingers in Pasha pull to show a playful quarrel."
+     },
+     {
+      "name": "Pasha",
+      "meaning": "Rope",
+      "usage": "Pasha shows a rope or noose, such as the noose of Yama."
+     },
+     {
+      "name": "Shrinkhala",
+      "meaning": "Chains",
+      "usage": "The interlocked fingers are pulled apart with effort to show chains, as for Krishna's parents in prison."
+     }
+    ]
+   },
+   {
+    "name": "Kilaka",
+    "meaning": "The bond",
+    "code": "01000",
+    "shloka": "Snehecha Narmalaapecha / Viniyogosya Sammataha",
+    "viniyogas": [
+     {
+      "name": "Sneha / Narmalapa",
+      "meaning": "Friendly talk",
+      "usage": "The little fingers are hooked together in Kilaka to show affection and light talk between friends or lovers."
+     }
+    ]
+   },
+   {
+    "name": "Matsya",
+    "meaning": "The fish",
+    "code": "21111",
+    "shloka": "Etasya Viniyogastu / Matsyarthe Sammatobhavet",
+    "viniyogas": [
+     {
+      "name": "Matsya",
+      "meaning": "Fish",
+      "usage": "Matsya moves forward with a wave to show a fish, as for the Matsya avatar."
+     }
+    ]
+   },
+   {
+    "name": "Kurma",
+    "meaning": "The tortoise",
+    "code": "00000",
+    "shloka": "Koormahastasyavigneyaha / Koormarthe Viniyujyate",
+    "viniyogas": [
+     {
+      "name": "Koorma",
+      "meaning": "Turtle",
+      "usage": "Koorma is held low and still to show a turtle, as for the Kurma avatar that holds up Mount Mandara."
+     },
+     {
+      "name": "Koorma",
+      "meaning": "Tortoise",
+      "usage": "Koorma moves slowly forward to show a tortoise."
+     }
+    ]
+   },
+   {
+    "name": "Varaha",
+    "meaning": "The boar",
+    "code": "20100",
+    "shloka": "Etasyaviniyogastu Varaharthe tu Yujyate",
+    "viniyogas": [
+     {
+      "name": "Varaha",
+      "meaning": "Boar",
+      "usage": "Varaha is pushed forward to show a boar, as for the Varaha avatar."
+     }
+    ]
+   },
+   {
+    "name": "Garuda",
+    "meaning": "The eagle",
+    "code": "20000",
+    "shloka": "Garudo Garudarthe cha Yujyate Baratagame",
+    "viniyogas": [
+     {
+      "name": "Garuda",
+      "meaning": "Garuda",
+      "usage": "The arms spread in Garuda to show Vishnu's eagle mount flying."
+     }
+    ]
+   },
+   {
+    "name": "Nagabandha",
+    "meaning": "The serpent knot",
+    "code": "21111x",
+    "shloka": "Bhujagadampatee Bhaave / Nikunchanaamcha darshane / Athrvanasya mantreshu / Yojyo Bharatakovidhihi",
+    "viniyogas": [
+     {
+      "name": "Bhujaga Dampati",
+      "meaning": "Snakes",
+      "usage": "Nagabandha is twined to show a pair of snakes."
+     },
+     {
+      "name": "Nikunja",
+      "meaning": "Creeper",
+      "usage": "Nagabandha is raised to show creepers and a bower."
+     },
+     {
+      "name": "Nikunja",
+      "meaning": "Chamber",
+      "usage": "Nagabandha shows a hidden bower or chamber."
+     },
+     {
+      "name": "Atharvana Mantra",
+      "meaning": "Atharva Veda slokas",
+      "usage": "Nagabandha is used while chanting the Atharva Veda mantras."
+     }
+    ]
+   },
+   {
+    "name": "Khatva",
+    "meaning": "The cot",
+    "code": "11111",
+    "shloka": "Khatvahastobhavedeshaha / Khatvaadishu Niyujyate",
+    "viniyogas": [
+     {
+      "name": "Khatva",
+      "meaning": "Bed",
+      "usage": "Khatva shows a cot or bed."
+     }
+    ]
+   },
+   {
+    "name": "Bherunda",
+    "meaning": "The pair of birds",
+    "code": "20011x",
+    "shloka": "Bherundhapakshi Dampatyorbherundhaka Eteeritaha",
+    "viniyogas": [
+     {
+      "name": "Bherunda Dampati",
+      "meaning": "A pair of birds",
+      "usage": "Bherunda is held with both wrists joined and the hands facing each other to show a pair of birds, often a symbol of a devoted couple."
+     }
+    ]
+   }
+  ]
+ }
+]
