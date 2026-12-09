@@ -85,15 +85,27 @@ nonisolated struct TaalBeat: Identifiable, Sendable {
 
 /// Everything the wheel and the lane need to draw one tala.
 nonisolated struct TaalPattern: Sendable {
-    /// Stomp beads around the wheel.
+    /// Hand beats around the wheel.
     var beats: [TaalBeat]
     /// Bead indices that begin a new anga (a divider is drawn before them).
     var separators: [Int] = []
-    /// Syllables per group in the lane.
-    var groupWidths: [Int]
+    /// Syllables the beats' words are taken from, in order.
     var syllables: [String]
-    /// Syllable indices that carry the accent sound.
-    var accents: Set<Int> = [0]
+}
+
+/// One beat in the lane: its hand action and the words said on it.
+nonisolated struct TaalLaneBeat: Identifiable, Sendable {
+    let id: Int
+    let action: BeatAction
+    /// "Clap", "Finger 2", "Wave".
+    let label: String
+    let words: [String]
+}
+
+/// The kalam lane: each beat holds `wordsPerBeat` words.
+nonisolated struct TaalWords: Sendable {
+    let wordsPerBeat: Int
+    let beats: [TaalLaneBeat]
 }
 
 nonisolated enum TaalCatalog {
@@ -119,13 +131,17 @@ nonisolated enum TaalCatalog {
     static let adiTala = 4
     static let adiJati = 1
 
-    /// Bowl speed multipliers, labels and spoken names.
+    /// Kalams: words said on each beat, their names and spoken descriptions.
     static let speedMultipliers = [1, 2, 4]
-    static let speedLabels = ["1×", "2×", "4×"]
-    static let speedNames = ["Normal speed", "Double speed", "Four times speed"]
+    static let speedLabels = ["Vilambita", "Madhya", "Druta"]
+    static let speedNames = [
+        "Vilambita, slow: one word on each beat",
+        "Madhya, medium: two words on each beat",
+        "Druta, fast: four words on each beat"
+    ]
 
-    /// The stomp clock is fixed; only the bowl lane follows the speed segment.
-    static let stompMilliseconds = 620.0
+    /// One clock: the hand beat is steady; the words split each beat into 1, 2 or 4.
+    static let beatMilliseconds = 1000.0
 
     // MARK: Patterns
 
@@ -133,7 +149,6 @@ nonisolated enum TaalCatalog {
     static func jatiPattern(_ jati: TaalJati) -> TaalPattern {
         TaalPattern(
             beats: (0..<jati.beats).map { TaalBeat(id: $0, action: $0 == 0 ? .clap : .finger) },
-            groupWidths: [jati.beats],
             syllables: jati.syllables
         )
     }
@@ -142,12 +157,9 @@ nonisolated enum TaalCatalog {
     static func talaPattern(_ tala: TaalTala, jati: TaalJati) -> TaalPattern {
         var beats: [TaalBeat] = []
         var separators: [Int] = []
-        var widths: [Int] = []
         var syllables: [String] = []
-        var accents: Set<Int> = []
         for anga in tala.angas {
             separators.append(beats.count)
-            accents.insert(syllables.count)
             beats.append(TaalBeat(id: beats.count, action: .clap))
             switch anga {
             case .laghu:
@@ -159,33 +171,33 @@ nonisolated enum TaalCatalog {
             case .anudrutam:
                 syllables += ["Ta"]
             }
-            widths.append(anga.length(jati: jati.beats))
         }
-        return TaalPattern(beats: beats, separators: separators, groupWidths: widths, syllables: syllables, accents: accents)
+        return TaalPattern(beats: beats, separators: separators, syllables: syllables)
     }
 
-    /// Nadai: `nadai` syllables run on in a loop, `speed` multiplier per stomp.
-    static func nadaiPattern(jati: TaalJati, nadai: TaalJati, speed: Int, avartan: Int) -> TaalPattern {
-        TaalPattern(
-            beats: jatiPattern(jati).beats,
-            groupWidths: Array(repeating: speed, count: jati.beats),
-            syllables: nadaiSyllables(jati: jati, nadai: nadai, speed: speed, avartan: avartan)
-        )
+    /// Nadai: the jati's beats, each split by the nadai's syllables.
+    static func nadaiPattern(jati: TaalJati, nadai: TaalJati) -> TaalPattern {
+        TaalPattern(beats: jatiPattern(jati).beats, syllables: nadai.syllables)
     }
 
-    static func nadaiSyllables(jati: TaalJati, nadai: TaalJati, speed: Int, avartan: Int) -> [String] {
-        let perCycle = jati.beats * speed
-        return (0..<perCycle).map { nadai.syllables[(avartan * perCycle + $0) % nadai.beats] }
+    /// Words for each beat: beat `i` says syllables `i*r ..< i*r + r` of the
+    /// pattern, looping. Fingers are counted from the last clap.
+    static func words(for pattern: TaalPattern, wordsPerBeat r: Int) -> TaalWords {
+        let base = pattern.syllables
+        var lastClap = 0
+        let beats = pattern.beats.map { beat -> TaalLaneBeat in
+            if beat.action == .clap { lastClap = beat.id }
+            let label: String
+            switch beat.action {
+            case .clap: label = "Clap"
+            case .wave: label = "Wave"
+            case .finger: label = "Finger \(beat.id - lastClap)"
+            }
+            let words = base.isEmpty ? [] : (0..<r).map { base[(beat.id * r + $0) % base.count] }
+            return TaalLaneBeat(id: beat.id, action: beat.action, label: label, words: words)
+        }
+        return TaalWords(wordsPerBeat: r, beats: beats)
     }
-
-    /// Avartans until the nadai loop lines up with the beat again.
-    static func avartanCount(jati: TaalJati, nadai: TaalJati, speed: Int) -> Int {
-        let perCycle = jati.beats * speed
-        return lcm(perCycle, nadai.beats) / perCycle
-    }
-
-    private static func gcd(_ a: Int, _ b: Int) -> Int { b == 0 ? a : gcd(b, a % b) }
-    private static func lcm(_ a: Int, _ b: Int) -> Int { a / gcd(a, b) * b }
 }
 
 /// What is chosen on the Taal screens.

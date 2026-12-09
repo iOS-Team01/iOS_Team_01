@@ -18,6 +18,7 @@ struct TaalPlayerView: View {
 
     var body: some View {
         let pattern = viewModel.pattern(for: route)
+        let words = viewModel.words(for: route)
 
         ZStack(alignment: .top) {
             palette.bg
@@ -29,26 +30,32 @@ struct TaalPlayerView: View {
                     .padding(.horizontal, 24)
                     .padding(.top, 14)
 
-                SpeedSegmentedControl(
-                    options: TaalCatalog.speedLabels,
-                    selection: Binding(
-                        get: { viewModel.selection.speed },
-                        set: { viewModel.selectSpeed($0) }
-                    ),
-                    buttonHeight: 32,
-                    fontSize: 15
-                )
-                .padding(.horizontal, 16)
-                .padding(.top, 12)
+                // Nadai's words follow the nadai count, so it has no kalam control.
+                if !isNadai {
+                    SpeedSegmentedControl(
+                        options: TaalCatalog.speedLabels,
+                        selection: Binding(
+                            get: { viewModel.selection.speed },
+                            set: { viewModel.selectSpeed($0) }
+                        ),
+                        buttonHeight: 32,
+                        fontSize: 15
+                    )
+                    .padding(.horizontal, 16)
+                    .padding(.top, 12)
+                    .accessibilityLabel("Bowl speed")
+                    .accessibilityValue(TaalCatalog.speedNames[viewModel.selection.speed])
+                }
 
                 TaalWheelView(
                     pattern: pattern,
                     activeIndex: playing ? viewModel.stompIndex : nil,
                     stompCount: viewModel.stompCount,
                     isPlaying: playing,
-                    idleCaption: wheelCaption,
                     idleTitle: wheelTitle,
-                    idleNumber: wheelNumber,
+                    idleDetail: wheelDetail,
+                    words: words,
+                    activeWord: playing ? viewModel.wordIndex : nil,
                     size: route == .jati ? 250 : 200,
                     compact: route != .jati
                 ) { index in
@@ -56,13 +63,15 @@ struct TaalPlayerView: View {
                 }
                 .padding(.top, 14)
 
-                VStack(spacing: 10) {
+                VStack(spacing: isNadai ? 8 : 10) {
+                    Spacer(minLength: 0)
                     TaalSyllableLane(
-                        pattern: pattern,
-                        activeIndex: playing ? viewModel.bowlIndex : nil,
-                        interval: TaalCatalog.stompMilliseconds / 1000 / Double(viewModel.speedMultiplier)
+                        words: words,
+                        heading: laneHeading,
+                        activeBeat: playing ? viewModel.stompIndex : nil,
+                        activeWord: playing ? viewModel.wordIndex : nil
                     )
-                    .frame(maxHeight: .infinity)
+                    Spacer(minLength: 0)
 
                     pickers
                 }
@@ -160,22 +169,26 @@ struct TaalPlayerView: View {
         }
     }
 
-    // MARK: Wheel centre
-
-    private var wheelCaption: String {
-        route == .saptaTala ? viewModel.jati.name : "Hands"
-    }
+    // MARK: Wheel centre and lane
 
     private var wheelTitle: String {
         switch route {
         case .saptaTala: viewModel.tala.name
-        case .nadai: "\(viewModel.jati.beats) × \(viewModel.nadai.beats)"
+        case .nadai: "\(viewModel.nadai.name) nadai"
         default: viewModel.jati.name
         }
     }
 
-    private var wheelNumber: Int {
-        route == .saptaTala ? viewModel.tala.counts(jati: viewModel.jati) : viewModel.jati.beats
+    private var wheelDetail: String {
+        switch route {
+        case .saptaTala: "\(viewModel.tala.counts(jati: viewModel.jati)) beats"
+        case .nadai: "\(viewModel.nadai.beats) in each beat"
+        default: "\(viewModel.jati.beats) beats"
+        }
+    }
+
+    private var laneHeading: String {
+        isNadai ? "\(viewModel.nadai.name) nadai" : TaalCatalog.speedLabels[viewModel.selection.speed]
     }
 
     // MARK: Pickers
@@ -187,6 +200,12 @@ struct TaalPlayerView: View {
             TaalTalaChips(selected: viewModel.selection.tala, onSelect: viewModel.selectTala)
             TaalJatiPills(selected: viewModel.selection.jati, onSelect: viewModel.selectJati)
         case .nadai:
+            Text("Every beat is split into \(viewModel.nadai.beats): \(viewModel.nadai.syllables.joined(separator: " "))")
+                .font(.system(size: 14))
+                .foregroundStyle(palette.tx2)
+                .multilineTextAlignment(.center)
+                .frame(maxWidth: .infinity)
+                .padding(.horizontal, 16)
             Text("Jati · beats in the cycle")
                 .taalSectionLabel()
             TaalJatiPills(selected: viewModel.selection.jati, compact: true, onSelect: viewModel.selectJati)
@@ -299,10 +318,9 @@ struct TaalTalaChips: View {
 }
 
 private extension Text {
-    /// `.lb`: 12px, 0.1em, uppercase caption above a picker row.
+    /// `.tl .lb`: 13px sentence-case caption above a picker row.
     func taalSectionLabel() -> some View {
-        self.textCase(.uppercase)
-            .cssFont(12, .regular, tracking: 0.1)
+        self.font(.system(size: 13))
             .foregroundStyle(.white.opacity(0.7))
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 20)

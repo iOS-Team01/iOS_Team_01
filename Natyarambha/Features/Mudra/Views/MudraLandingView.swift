@@ -129,43 +129,56 @@ struct MudraLandingView: View {
                     bronzeInPractice: true
                 )
                 .frame(width: width, height: height)
-                .overlay(alignment: isTop ? .bottom : .top) {
-                    Text("\(family.mudras.count)")
-                        .font(.system(size: 130, weight: .ultraLight))
-                        .foregroundStyle(Color.white.opacity(0.055))
-                        .offset(y: isTop ? 12 : -12)
-                        .allowsHitTesting(false)
-                }
                 .clipShape(InnerDiscClip(isTop: isTop, width: width, height: height, radius: 164, gap: 12))
                 .shadow(color: Color.black.opacity(0.55), radius: 22, y: 12)
 
                 // Outer solid arc, dotted arc, and 19 lotus petals sitting outside r=164
                 semiCircleOrnament(isTop: isTop, width: width, height: height)
 
-                // Content stack inside the filled disc
-                VStack(spacing: 2) {
-                    Image(isTop ? "AsamyuktaHand" : "SamyuktaHand")
-                        .resizable()
-                        .scaledToFit()
-                        .frame(height: isTop ? 68 : 74)
-                        .shadow(color: Color.black.opacity(0.45), radius: 6, y: 3)
-                        .padding(.bottom, 2)
-
-                    Text(family.key)
-                        .cssFont(28, .light, tracking: -0.01)
-                        .foregroundStyle(.white)
-
-                    Text(family.caption.uppercased())
-                        .font(.system(size: 11, weight: .semibold))
-                        .tracking(1.6)
-                        .foregroundStyle(palette.acc)
+                // Content stack inside the filled disc: hand above the name.
+                if isTop {
+                    VStack(spacing: 2) {
+                        familyHand("AsamyuktaHand", height: 68)
+                            .padding(.bottom, 2)
+                        familyText(family)
+                    }
+                    .offset(y: 12)
+                } else {
+                    // Samyukta sits 8pt below the seam (`.semi.bot .sct{top:8px}`).
+                    VStack(spacing: 0) {
+                        familyHand("SamyuktaHand", height: 58)
+                            .padding(.bottom, 2)
+                        familyText(family)
+                    }
+                    .padding(.top, 8)
+                    .frame(width: width, height: height, alignment: .top)
                 }
-                .offset(y: isTop ? 12 : -14)
             }
             .frame(width: width, height: height)
             .contentShape(OuterRingHitShape(isTop: isTop))
         }
         .buttonStyle(PressScaleStyle(scale: 0.975))
+    }
+
+    private func familyHand(_ imageName: String, height: CGFloat) -> some View {
+        Image(imageName)
+            .resizable()
+            .scaledToFit()
+            .frame(height: height)
+            .shadow(color: Color.black.opacity(0.45), radius: 6, y: 3)
+    }
+
+    private func familyText(_ family: MudraFamily) -> some View {
+        VStack(spacing: 2) {
+            Text(family.key)
+                .cssFont(28, .light, tracking: -0.01)
+                .foregroundStyle(.white)
+
+            Text(family.caption.uppercased())
+                .font(.system(size: 11, weight: .semibold))
+                .tracking(1.6)
+                .foregroundStyle(palette.acc)
+        }
     }
 
     private func semiCircleOrnament(isTop: Bool, width: CGFloat, height: CGFloat) -> some View {

@@ -2,8 +2,8 @@
 //  TheoryHubView.swift
 //  Natyarambha
 //
-//  Theory hub (#th1): search, the level menu, Test Mode and a carousel of
-//  parts, each an orbit of its sections around a progress ring.
+//  Theory hub (#th1): search, Test Mode and a carousel of parts, each an
+//  orbit of its sections around a progress ring.
 //
 
 import SwiftUI
@@ -45,13 +45,7 @@ struct TheoryHubView: View {
             ScreenNavBar(isScrolled: isScrolled) {
                 GlassIconButton(icon: .back, accessibilityLabel: "Back to Home") { viewModel.back() }
             } trailing: {
-                GlassIconButton(icon: .info, accessibilityLabel: "About Theory") { viewModel.showInfo() }
-            }
-
-            if viewModel.isLevelMenuOpen {
-                Color.black.opacity(0.001)
-                    .ignoresSafeArea()
-                    .onTapGesture { viewModel.isLevelMenuOpen = false }
+                NavBarSpacer()
             }
         }
         .onChange(of: searchFocused) { _, focused in
@@ -194,10 +188,6 @@ struct TheoryHubView: View {
 
     private var mainContent: some View {
         VStack(alignment: .leading, spacing: 0) {
-            levelRow
-                .padding(.top, 14)
-                .zIndex(2)
-
             testModeCard
                 .padding(.top, 14)
 
@@ -223,91 +213,6 @@ struct TheoryHubView: View {
 
             SyllabusFootnote()
         }
-    }
-
-    // MARK: Level menu
-
-    private var levelRow: some View {
-        HStack(spacing: 12) {
-            Button {
-                withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.2)) {
-                    viewModel.isLevelMenuOpen.toggle()
-                }
-            } label: {
-                HStack(spacing: 6) {
-                    Text("\(Text("Level ").foregroundStyle(palette.tx2))\(Text(viewModel.levelName).fontWeight(.semibold).foregroundStyle(palette.acc))")
-                        .font(.system(size: 15))
-                    AppIcon(kind: .scroll, size: 16, color: palette.tx2)
-                }
-                .padding(.leading, 14)
-                .padding(.trailing, 10)
-                .frame(height: 44)
-                .background(
-                    Capsule()
-                        .fill(palette.glass)
-                        .background(.ultraThinMaterial, in: Capsule())
-                        .overlay(Capsule().stroke(palette.glassLine, lineWidth: 1))
-                )
-            }
-            .buttonStyle(PressScaleStyle())
-            .accessibilityLabel("Level \(viewModel.levelName)")
-            .accessibilityHint("Choose which level Test Mode and the journey follow")
-
-            Text("Test Mode follows this level")
-                .font(.system(size: 13))
-                .foregroundStyle(palette.tx2)
-                .lineSpacing(1)
-        }
-        .overlay(alignment: .topLeading) {
-            if viewModel.isLevelMenuOpen {
-                levelMenu
-                    .offset(y: 52)
-                    .transition(.scale(scale: 0.92, anchor: UnitPoint(x: 0.2, y: 0)).combined(with: .opacity))
-            }
-        }
-    }
-
-    private var levelMenu: some View {
-        ScrollView(showsIndicators: false) {
-            VStack(spacing: 0) {
-                menuRow("All Levels", selected: viewModel.level == .all) { viewModel.setLevel(.all) }
-                Rectangle().fill(Color.white.opacity(0.1)).frame(height: 1).padding(.horizontal, 8).padding(.vertical, 4)
-                ForEach(viewModel.catalog.parts) { part in
-                    menuRow("\(part.number). \(part.name)", selected: viewModel.level == .part(part.number)) {
-                        viewModel.setLevel(.part(part.number))
-                    }
-                }
-            }
-            .padding(6)
-        }
-        .frame(width: 260)
-        .frame(maxHeight: 420)
-        .fixedSize(horizontal: false, vertical: true)
-        .background(
-            RoundedRectangle(cornerRadius: 16)
-                .fill(Color(r: 48, g: 43, b: 44, a: 0.97))
-                .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16))
-                .overlay(RoundedRectangle(cornerRadius: 16).stroke(palette.line, lineWidth: 1))
-                .shadow(color: .black.opacity(0.55), radius: 20, y: 18)
-        )
-    }
-
-    private func menuRow(_ title: String, selected: Bool, action: @escaping () -> Void) -> some View {
-        Button(action: action) {
-            HStack {
-                Text(title)
-                    .font(.system(size: 17))
-                    .foregroundStyle(selected ? palette.acc : .white)
-                Spacer()
-                if selected { AppIcon(kind: .tick, size: 18, color: palette.acc) }
-            }
-            .padding(.horizontal, 12)
-            .frame(minHeight: 44)
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(RowPressStyle())
-        .clipShape(RoundedRectangle(cornerRadius: 10))
-        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
     // MARK: Test Mode

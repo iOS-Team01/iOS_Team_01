@@ -16,6 +16,19 @@ protocol TheoryStudyHost: AnyObject {
     func studyExamStarted(_ study: TheoryStudyViewModel)
     func studyExamEnded()
     func studyToast(_ message: String)
+    /// Levels Test Mode can draw from, for the brief's level menu.
+    func studyExamLevels() -> [TheoryExamLevel]
+    /// Switches Test Mode to another level and rebuilds the brief.
+    func studySelectExamLevel(_ level: TheoryExamLevel)
+}
+
+/// One entry in Test Mode's level menu.
+struct TheoryExamLevel: Identifiable, Equatable {
+    /// 0 for All Levels, otherwise the part number.
+    let id: Int
+    /// "All Levels" or "Level 2 · Madhyama Pratham".
+    let title: String
+    let questionCount: Int
 }
 
 @Observable
@@ -29,9 +42,9 @@ final class TheoryFlowViewModel: TheoryStudyHost {
     let speech = SpeechReader()
 
     // Hub
-    var level: Level = .all
+    /// The level Test Mode draws from; chosen on the Test Mode brief.
+    private(set) var level: Level = .all
     private(set) var selectedPartIndex: Int?
-    var isLevelMenuOpen = false
     var searchText = ""
     var isSearchActive = false
     private(set) var recentSearches: [String] = []
@@ -98,12 +111,8 @@ final class TheoryFlowViewModel: TheoryStudyHost {
         }
     }
 
-    var visibleParts: [TheoryPart] {
-        switch level {
-        case .all: catalog.parts
-        case .part(let n): catalog.part(n).map { [$0] } ?? catalog.parts
-        }
-    }
+    /// The journey carousel always shows every level.
+    var visibleParts: [TheoryPart] { catalog.parts }
 
     /// Question indices the exam draws from at the chosen level.
     var examQuestionIDs: [Int] {
@@ -117,6 +126,12 @@ final class TheoryFlowViewModel: TheoryStudyHost {
         }
     }
 
+    /// 0 for All Levels, otherwise the part number.
+    var levelID: Int {
+        if case .part(let n) = level { return n }
+        return 0
+    }
+
     var examMinutes: Int { max(10, Int(ceil(Double(examQuestionIDs.count) * 0.75))) }
 
     var isExamLive: Bool {
@@ -124,15 +139,14 @@ final class TheoryFlowViewModel: TheoryStudyHost {
         return exam.examSecondsLeft > 0
     }
 
+    /// Sets Test Mode's level and brings that part to the front of the carousel.
     func setLevel(_ newLevel: Level) {
         level = newLevel
-        isLevelMenuOpen = false
         if case .part(let n) = newLevel { selectedPartIndex = n - 1 }
     }
 
     /// The carousel's selected card, defaulting to the first unfinished part.
     var selectedIndex: Int {
-        if case .part(let n) = level { return n - 1 }
         if let selectedPartIndex { return selectedPartIndex }
         return catalog.parts.firstIndex { !isComplete($0) } ?? 0
     }
@@ -144,13 +158,7 @@ final class TheoryFlowViewModel: TheoryStudyHost {
 
     // MARK: Navigation
 
-    func showInfo() {
-        isLevelMenuOpen = false
-        sheets.present("About Theory") { TheoryInfoSheet() }
-    }
-
     func back() {
-        isLevelMenuOpen = false
         navigator?.popTheory()
     }
 
@@ -262,7 +270,7 @@ final class TheoryFlowViewModel: TheoryStudyHost {
             return
         }
         study = makeStudy()
-        study?.configureExam(levelName: levelName, ids: examQuestionIDs, minutes: examMinutes)
+        study?.configureExam(levelName: levelName, levelID: levelID, ids: examQuestionIDs, minutes: examMinutes)
         navigator?.presentTheoryStudy()
     }
 
@@ -304,4 +312,24 @@ final class TheoryFlowViewModel: TheoryStudyHost {
     func studyExamStarted(_ started: TheoryStudyViewModel) { exam = started }
     func studyExamEnded() { exam = nil }
     func studyToast(_ message: String) { toasts.show(message) }
+
+    func studyExamLevels() -> [TheoryExamLevel] {
+        let all = TheoryExamLevel(
+            id: 0,
+            title: "All Levels",
+            questionCount: catalog.parts.reduce(0) { $0 + $1.sections.count }
+        )
+        return [all] + catalog.parts.map { part in
+            TheoryExamLevel(
+                id: part.number,
+                title: "Level \(part.number) · \(part.name)",
+                questionCount: catalog.testQuestions(part: part).count
+            )
+        }
+    }
+
+    func studySelectExamLevel(_ choice: TheoryExamLevel) {
+        level = choice.id == 0 ? .all : .part(choice.id)
+        study?.configureExam(levelName: levelName, levelID: levelID, ids: examQuestionIDs, minutes: examMinutes)
+    }
 }

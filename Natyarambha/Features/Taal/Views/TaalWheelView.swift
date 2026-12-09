@@ -15,10 +15,12 @@ struct TaalWheelView: View {
     let activeIndex: Int?
     let stompCount: Int
     let isPlaying: Bool
-    /// Small caption, serif title and big number in the middle when idle.
-    let idleCaption: String
+    /// Serif title and the line under it in the middle when idle.
     let idleTitle: String
-    let idleNumber: Int
+    let idleDetail: String
+    /// While playing the centre shows the beat's hand action and current word.
+    let words: TaalWords
+    let activeWord: Int?
     var size: CGFloat = 250
     var compact = false
     let onTapBead: (Int) -> Void
@@ -155,32 +157,39 @@ struct TaalWheelView: View {
     // MARK: Centre
 
     private var centre: some View {
-        let caption = isPlaying ? (activeBeat?.action.label ?? idleCaption) : idleCaption
-        let number = isPlaying ? (activeIndex.map { $0 + 1 } ?? idleNumber) : idleNumber
-        return VStack(spacing: 2) {
-            Text(caption.uppercased())
-                .cssFont(11, .regular, tracking: 0.2)
+        let laneBeat = activeIndex.flatMap { index in words.beats.first { $0.id == index } }
+        let caption = isPlaying && activeIndex != nil
+            ? "Beat \((activeIndex ?? 0) + 1) of \(pattern.beats.count)"
+            : "Tap Play to start"
+        let title = isPlaying ? (laneBeat?.label ?? idleTitle) : idleTitle
+        let detail = isPlaying
+            ? (activeWord.flatMap { laneBeat?.words.indices.contains($0) == true ? laneBeat?.words[$0] : nil } ?? "")
+            : idleDetail
+        return VStack(spacing: 0) {
+            Text(caption)
+                .font(.system(size: compact ? 13 : 14, weight: .medium))
+                .foregroundStyle(palette.tx2)
+            Text(title)
+                .font(.system(size: compact ? 24 : 30, weight: .semibold, design: .serif))
                 .foregroundStyle(palette.acc)
-            Text(idleTitle)
-                .font(.system(size: compact ? 20 : 26, weight: .semibold, design: .serif))
-                .foregroundStyle(.white)
                 .lineLimit(1)
                 .minimumScaleFactor(0.6)
-            Text("\(number)")
-                .font(.system(size: compact ? 34 : 48, weight: .ultraLight))
-                .foregroundStyle(palette.acc)
+                .padding(.top, 4)
+                .padding(.bottom, 2)
                 .keyframeAnimator(initialValue: 1.0, trigger: stompCount) { content, scale in
                     content.scaleEffect(isPlaying ? scale : 1)
                 } keyframes: { _ in
-                    LinearKeyframe(1.18, duration: 0.001)
-                    LinearKeyframe(1.0, duration: 0.18)
+                    LinearKeyframe(1.15, duration: 0.001)
+                    LinearKeyframe(1.0, duration: 0.22)
                 }
+            Text(detail)
+                .font(.system(size: compact ? 20 : 26, weight: .medium))
+                .foregroundStyle(.white)
+                .lineLimit(1)
+                .minimumScaleFactor(0.6)
+                .frame(minHeight: compact ? 24 : 30)
         }
-        .frame(width: 150)
-    }
-
-    private var activeBeat: TaalBeat? {
-        guard let activeIndex, pattern.beats.indices.contains(activeIndex) else { return nil }
-        return pattern.beats[activeIndex]
+        .multilineTextAlignment(.center)
+        .frame(width: compact ? 140 : 172)
     }
 }

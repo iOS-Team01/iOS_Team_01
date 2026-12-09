@@ -143,30 +143,10 @@ struct TaalLandingView: View {
 
 }
 
-/// A braided red rope segment.
+/// A braided rope segment, using the same braid as the Home rope.
 private struct RopeStrand: View {
     var body: some View {
-        RoundedRectangle(cornerRadius: 6)
-            .fill(
-                LinearGradient(
-                    colors: [Color(hex: 0x6E1510), Color(hex: 0xC03A2E), Color(hex: 0x6E1510)],
-                    startPoint: .leading,
-                    endPoint: .trailing
-                )
-            )
-            .overlay {
-                Canvas { ctx, size in
-                    var y: CGFloat = -size.width
-                    while y < size.height {
-                        var p = Path()
-                        p.move(to: CGPoint(x: 0, y: y + size.width))
-                        p.addLine(to: CGPoint(x: size.width, y: y))
-                        ctx.stroke(p, with: .color(.black.opacity(0.22)), lineWidth: 1.2)
-                        y += 5
-                    }
-                }
-                .clipShape(RoundedRectangle(cornerRadius: 6))
-            }
+        BraidedRopeView.vertical(thickness: 12)
             .shadow(color: .black.opacity(0.45), radius: 3, x: 3)
     }
 }

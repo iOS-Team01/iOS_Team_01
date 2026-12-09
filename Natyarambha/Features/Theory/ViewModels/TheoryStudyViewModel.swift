@@ -57,6 +57,9 @@ final class TheoryStudyViewModel {
     private(set) var endsAt: Date?
     var showTimer = true
     var hapticsOn = true
+    /// The brief's level menu, and the chosen level (0 = All Levels).
+    var isLevelMenuOpen = false
+    private(set) var examLevelID = 0
     var reviewFilter: ReviewFilter = .attention
 
     // Result
@@ -134,9 +137,18 @@ final class TheoryStudyViewModel {
         go(.overview)
     }
 
-    func configureExam(levelName: String, ids: [Int], minutes: Int) {
+    /// Levels the brief's menu offers.
+    var examLevels: [TheoryExamLevel] { host?.studyExamLevels() ?? [] }
+
+    func selectExamLevel(_ level: TheoryExamLevel) {
+        isLevelMenuOpen = false
+        host?.studySelectExamLevel(level)
+    }
+
+    func configureExam(levelName: String, levelID: Int? = nil, ids: [Int], minutes: Int) {
         kind = .exam
         self.levelName = levelName
+        if let levelID { examLevelID = levelID }
         self.ids = ids
         totalSeconds = minutes * 60
         endsAt = nil

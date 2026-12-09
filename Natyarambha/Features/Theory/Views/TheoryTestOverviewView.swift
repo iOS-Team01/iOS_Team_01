@@ -89,6 +89,10 @@ struct TheoryTestOverviewView: View {
             SubtitleText(text: "\(n) questions · \(minutes) minutes")
                 .padding(.top, 4)
 
+            levelRow
+                .padding(.top, 16)
+                .zIndex(2)
+
             LazyVGrid(columns: [GridItem(.flexible(), spacing: 10), GridItem(.flexible())], spacing: 10) {
                 factTile(.clock, "Duration", "\(minutes) Minutes")
                 factTile(.list, "Questions", "\(n) Questions")
@@ -143,6 +147,110 @@ struct TheoryTestOverviewView: View {
 
             SmallPrint(text: "Practice questions based on the syllabus.")
         }
+        .background {
+            // Tapping anywhere else closes the level menu.
+            if study.isLevelMenuOpen {
+                Color.black.opacity(0.001)
+                    .onTapGesture { withAnimation(.easeOut(duration: 0.2)) { study.isLevelMenuOpen = false } }
+            }
+        }
+    }
+
+    // MARK: Level menu
+
+    /// `.t-lvr`: the level pill and its menu; questions come from this level.
+    private var levelRow: some View {
+        HStack(spacing: 12) {
+            Button {
+                withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.2)) {
+                    study.isLevelMenuOpen.toggle()
+                }
+            } label: {
+                HStack(spacing: 6) {
+                    Text("\(Text("Level ").foregroundStyle(palette.tx2))\(Text(study.levelName).fontWeight(.semibold).foregroundStyle(palette.acc))")
+                        .font(.system(size: 15))
+                    AppIcon(kind: .scroll, size: 16, color: palette.tx2)
+                }
+                .padding(.leading, 14)
+                .padding(.trailing, 10)
+                .frame(height: 44)
+                .background(
+                    Capsule()
+                        .fill(palette.glass)
+                        .background(.ultraThinMaterial, in: Capsule())
+                        .overlay(Capsule().stroke(palette.glassLine, lineWidth: 1))
+                )
+            }
+            .buttonStyle(PressScaleStyle())
+            .accessibilityLabel("Test level, \(study.levelName). Change level")
+
+            Text("Questions come from this level")
+                .font(.system(size: 13))
+                .foregroundStyle(palette.tx2)
+                .lineSpacing(1)
+        }
+        .overlay(alignment: .topLeading) {
+            if study.isLevelMenuOpen {
+                levelMenu
+                    .offset(y: 52)
+                    .transition(.scale(scale: 0.92, anchor: UnitPoint(x: 0.2, y: 0)).combined(with: .opacity))
+            }
+        }
+    }
+
+    private var levelMenu: some View {
+        let levels = study.examLevels
+        return ScrollView(showsIndicators: false) {
+            VStack(spacing: 0) {
+                ForEach(levels) { level in
+                    menuRow(level)
+                    if level.id == 0 {
+                        Rectangle().fill(Color.white.opacity(0.1)).frame(height: 1).padding(.horizontal, 8).padding(.vertical, 4)
+                    }
+                }
+            }
+            .padding(6)
+        }
+        .frame(width: 272)
+        .frame(maxHeight: 380)
+        .fixedSize(horizontal: false, vertical: true)
+        .background(
+            RoundedRectangle(cornerRadius: 16)
+                .fill(Color(r: 48, g: 43, b: 44, a: 0.97))
+                .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16))
+                .overlay(RoundedRectangle(cornerRadius: 16).stroke(palette.line, lineWidth: 1))
+                .shadow(color: .black.opacity(0.55), radius: 20, y: 18)
+        )
+    }
+
+    private func menuRow(_ level: TheoryExamLevel) -> some View {
+        let selected = level.id == study.examLevelID
+        return Button {
+            withAnimation(.timingCurve(0.2, 0.8, 0.2, 1, duration: 0.2)) {
+                study.selectExamLevel(level)
+            }
+        } label: {
+            HStack {
+                VStack(alignment: .leading, spacing: 0) {
+                    Text(level.title)
+                        .font(.system(size: 17))
+                        .foregroundStyle(selected ? palette.acc : .white)
+                    Text("\(level.questionCount) questions")
+                        .font(.system(size: 12))
+                        .foregroundStyle(palette.tx2)
+                }
+                .multilineTextAlignment(.leading)
+                Spacer()
+                if selected { AppIcon(kind: .tick, size: 18, color: palette.acc) }
+            }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 6)
+            .frame(minHeight: 44)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(RowPressStyle())
+        .clipShape(RoundedRectangle(cornerRadius: 10))
+        .accessibilityAddTraits(selected ? .isSelected : [])
     }
 
     /// Question groups in the order they first appear.

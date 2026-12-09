@@ -2,9 +2,9 @@
 //  TaalFlowViewModel.swift
 //  Natyarambha
 //
-//  State of the Taal flow and its player. Two clocks run from one start
-//  time: the stomp clock is fixed at 620 ms per count, the bowl clock follows
-//  the speed segment (1×, 2×, 4×).
+//  State of the Taal flow and its player. One clock: the hand beat stays
+//  steady at 1 s, and the words split each beat into 1, 2 or 4 (Vilambita,
+//  Madhya, Druta), or into the nadai count on the Nadai screen.
 //
 
 import SwiftUI
@@ -16,14 +16,12 @@ final class TaalFlowViewModel {
 
     /// Screen whose Play button is running, if any.
     private(set) var playing: TaalRoute?
-    /// Bead lit on the wheel.
+    /// Beat lit on the wheel and in the lane.
     private(set) var stompIndex: Int?
-    /// Stomps since Play, so the sweeper keeps turning.
+    /// Beats since Play, so the sweeper keeps turning.
     private(set) var stompCount = 0
-    /// Syllable lit in the lane; earlier ones are "done".
-    private(set) var bowlIndex: Int?
-    /// Nadai only: which avartan the lane is showing.
-    private(set) var avartan = 0
+    /// Word lit inside the current beat.
+    private(set) var wordIndex: Int?
 
     private weak var navigator: TaalNavigating?
     private let progress: ProgressStore
@@ -36,12 +34,8 @@ final class TaalFlowViewModel {
 
     private struct Clock {
         var start = Date()
-        /// Bowl position at the last speed change, and when that was (ms).
-        var basePosition = 0.0
-        var changedAt = 0.0
-        var multiplier = 1.0
-        var lastStomp = -1
-        var lastBowl = -1
+        var lastBeat = -1
+        var lastWord = -1
     }
 
     init(navigator: TaalNavigating, progress: ProgressStore, sheets: SheetCenter,
@@ -60,17 +54,22 @@ final class TaalFlowViewModel {
     var nadai: TaalJati { TaalCatalog.jatis[selection.nadai] }
     var speedMultiplier: Int { TaalCatalog.speedMultipliers[selection.speed] }
 
-    var avartanTotal: Int {
-        TaalCatalog.avartanCount(jati: jati, nadai: nadai, speed: speedMultiplier)
-    }
-
-    /// The wheel's pattern for a screen. The lane differs for Nadai while playing.
+    /// The wheel's pattern for a screen.
     func pattern(for route: TaalRoute) -> TaalPattern {
         switch route {
         case .saptaTala: TaalCatalog.talaPattern(tala, jati: jati)
-        case .nadai: TaalCatalog.nadaiPattern(jati: jati, nadai: nadai, speed: speedMultiplier, avartan: avartan)
+        case .nadai: TaalCatalog.nadaiPattern(jati: jati, nadai: nadai)
         default: TaalCatalog.jatiPattern(jati)
         }
+    }
+
+    /// Words said on each beat: the kalam's 1, 2 or 4, or the nadai count.
+    func wordsPerBeat(for route: TaalRoute) -> Int {
+        route == .nadai ? nadai.beats : speedMultiplier
+    }
+
+    func words(for route: TaalRoute) -> TaalWords {
+        TaalCatalog.words(for: pattern(for: route), wordsPerBeat: wordsPerBeat(for: route))
     }
 
     func isPlaying(_ route: TaalRoute) -> Bool { playing == route }
@@ -81,10 +80,10 @@ final class TaalFlowViewModel {
         case .saptaTala:
             return tala.angas.map { "\($0.name) \($0.length(jati: jati.beats))" }.joined(separator: " · ")
         case .nadai:
-            let r = speedMultiplier
-            return "\(jati.beats) stomps · \(r) note\(r > 1 ? "s" : "") on each stomp"
+            return "\(jati.beats) beats in the cycle · \(nadai.beats) syllables inside each beat"
         default:
-            return "Clap, then \(jati.beats - 1) finger counts"
+            let fingers = jati.beats - 1
+            return "Clap on beat 1, then count \(fingers) finger\(fingers > 1 ? "s" : "")"
         }
     }
 
@@ -117,20 +116,13 @@ final class TaalFlowViewModel {
         if let route { start(route) }
     }
 
+    /// A kalam change restarts Jati or Sapta Tala from the first beat.
     func selectSpeed(_ index: Int) {
         selection.speed = index
         haptics.tick()
-        guard let route = playing else { return }
-        if route == .nadai {
-            stop()
-            start(.nadai)
-        } else {
-            // Re-base the bowl clock so the lane does not jump.
-            let elapsed = Date().timeIntervalSince(clock.start) * 1000
-            clock.basePosition += (elapsed - clock.changedAt) * clock.multiplier / TaalCatalog.stompMilliseconds
-            clock.changedAt = elapsed
-            clock.multiplier = Double(speedMultiplier)
-        }
+        let route = playing
+        stop()
+        if let route, route != .nadai { start(route) }
     }
 
     /// Strikes a bead from the wheel.
@@ -158,7 +150,6 @@ final class TaalFlowViewModel {
     func start(_ route: TaalRoute) {
         stop()
         playing = route
-        avartan = 0
         let key: String
         switch route {
         case .saptaTala: key = "t\(selection.tala)"
@@ -167,7 +158,7 @@ final class TaalFlowViewModel {
         }
         progress.markTaalSeen(key)
 
-        clock = Clock(start: Date(), multiplier: Double(speedMultiplier))
+        clock = Clock(start: Date())
         task = Task { [weak self] in
             while !Task.isCancelled {
                 self?.tick(route)
@@ -181,46 +172,33 @@ final class TaalFlowViewModel {
         task = nil
         playing = nil
         stompIndex = nil
-        bowlIndex = nil
+        wordIndex = nil
         stompCount = 0
-        avartan = 0
     }
 
     private func tick(_ route: TaalRoute) {
         guard playing == route else { return }
-        let stompMs = TaalCatalog.stompMilliseconds
-        let elapsed = Date().timeIntervalSince(clock.start) * 1000
-        let stompStep = Int(elapsed / stompMs)
-        let bowlStep = Int(floor(clock.basePosition + (elapsed - clock.changedAt) * clock.multiplier / stompMs))
         let pattern = pattern(for: route)
         let count = pattern.beats.count
         guard count > 0 else { return }
+        let r = wordsPerBeat(for: route)
+        let position = Date().timeIntervalSince(clock.start) * 1000 / TaalCatalog.beatMilliseconds
+        let beat = Int(position)
+        let word = min(r - 1, Int((position - Double(beat)) * Double(r)))
 
-        // Stomp clock: fixed, never scaled.
-        if stompStep != clock.lastStomp {
-            clock.lastStomp = stompStep
-            let index = stompStep % count
+        if beat != clock.lastBeat {
+            clock.lastBeat = beat
+            let index = beat % count
             stompIndex = index
-            stompCount = stompStep
+            stompCount = beat
             sound.stomp(pattern.beats[index].action)
         }
 
-        // Bowl clock: follows the speed segment.
-        if bowlStep != clock.lastBowl {
-            clock.lastBowl = bowlStep
-            let lane: Int
-            if route == .nadai {
-                let perCycle = count * speedMultiplier
-                let cycle = (bowlStep / perCycle) % avartanTotal
-                lane = bowlStep % perCycle
-                if cycle != avartan { avartan = cycle }
-                sound.bowl(accent: lane % speedMultiplier == 0)
-            } else {
-                let size = pattern.syllables.count
-                lane = ((bowlStep % size) + size) % size
-                sound.bowl(accent: pattern.accents.contains(lane))
-            }
-            bowlIndex = lane
+        // Words inside the beat; the first rides on the stomp, the rest ring softly.
+        if beat * r + word != clock.lastWord {
+            clock.lastWord = beat * r + word
+            wordIndex = word
+            if word > 0 { sound.strike(frequency: 1760, velocity: 0.05, ring: 0.18) }
         }
     }
 }
